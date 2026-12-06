@@ -1,0 +1,147 @@
+/* 스토릿 커뮤니티 첫 진입 튜토리얼 (G-1 환영 · G-2~G-5 코치마크)
+ * 클래스명에 "-overlay" / "-coach" 를 넣어 frame-scale.js 가 모달 상태(has-open-modal)를 켜게 한다.
+ * → 하단 네비가 프레임 안으로 들어와 딤 아래에 깔림.
+ */
+
+/* 탭 차단 + G-1 전체 딤(72%) */
+.cmt-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 80;
+  background: transparent;
+}
+.cmt-overlay.is-dim {
+  background: rgba(0, 0, 0, 0.72);
+}
+
+/* G-1 환영 카드 */
+.cmt-welcome {
+  position: absolute;
+  left: 32px;
+  /* Figma 812 기준 top 225.77 ≈ 세로 중앙. 폰 폭 맞춤 모드에서 화면 높이가 달라도 중앙 유지 */
+  top: calc(50% - 4px);
+  transform: translateY(-50%);
+  z-index: 82;
+  width: 311px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 28px 24px 20px;
+  border-radius: 24px;
+  background: var(--cm-bg);
+  text-align: center;
+}
+.cmt-welcome-illust {
+  width: 120px;
+  height: 120.468px;
+  margin-bottom: 14px; /* Figma: 일러스트 → 8 + 6 + 8 → 제목 */
+}
+.cmt-welcome h2 {
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.cmt-welcome p {
+  font-size: 13px;
+  line-height: 19px;
+  font-weight: 500;
+  color: var(--cm-text-2);
+  white-space: nowrap;
+}
+.cmt-welcome .cm-btn-row {
+  width: 100%;
+  padding-top: 16px;
+}
+
+/* G-2~G-5 스포트라이트: 강조 영역만 뚫린 검정 딤(72%) + 노란 점선 테두리 */
+.cmt-spot-coach {
+  position: absolute;
+  z-index: 81;
+  border-radius: 16px;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.72);
+  pointer-events: none;
+}
+.cmt-spot-coach::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px dashed var(--cm-bg-brand);
+  border-radius: inherit;
+}
+.cmt-spot-coach.is-circle {
+  border-radius: 50%;
+}
+
+/* 코치마크 말풍선 (Figma Coachmark 2006:6015) */
+.cmt-coachmark {
+  position: absolute;
+  z-index: 82;
+  width: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.cmt-coachmark.is-bottom {
+  flex-direction: column-reverse;
+}
+.cmt-arrow {
+  width: 20px;
+  height: 10px;
+}
+.cmt-coachmark.is-bottom .cmt-arrow {
+  transform: rotate(180deg);
+}
+.cmt-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px 14px;
+  border-radius: 16px;
+  background: var(--cm-bg);
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.2));
+}
+.cmt-step {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--cm-text-brand);
+}
+.cmt-title {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.cmt-desc {
+  font-size: 13px;
+  line-height: 19px;
+  font-weight: 500;
+  color: var(--cm-text-2);
+  white-space: pre-line;
+}
+.cmt-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+}
+.cmt-skip {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--cm-text-3);
+}
+.cmt-foot.is-last {
+  justify-content: flex-start;
+}
+
+/* 제거 직전 hidden 신호가 display:flex 등에 묻히지 않도록 */
+.cmt-overlay[hidden],
+.cmt-welcome[hidden],
+.cmt-spot-coach[hidden],
+.cmt-coachmark[hidden] {
+  display: none !important;
+}

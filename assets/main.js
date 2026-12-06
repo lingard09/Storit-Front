@@ -466,11 +466,11 @@ return Date.now() < end;
     openLevelUp(parseInt(lvParams.get("levelup"), 10) || curLevel + 1);
   }
 
-  // 헤더 알림(종) → 알림 페이지로 이동
+  // 헤더 알림(종) → 커뮤니티 편지함 (L-1': 홈에서 들어옴 — 필터 "전체", 뒤로 = 홈)
   const bell = document.querySelector(".mn-bell");
   if (bell) {
     bell.addEventListener("click", () => {
-      window.location.href = "notifications.html";
+      window.location.href = "community_inbox.html?from=home";
     });
   }
 

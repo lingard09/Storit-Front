@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>스토릿 - 편지함</title>
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
+    />
+    <link rel="stylesheet" href="assets/base.css" />
+    <link rel="stylesheet" href="assets/community.css?v=8" />
+    <link rel="stylesheet" href="assets/community_inbox.css?v=4" />
+    <meta name="storit-frame" content="fit-width" />
+    <script src="assets/frame-scale.js?v=4"></script>
+  </head>
+  <body>
+    <div class="frame cm-page cmi-page">
+      <header class="cm-head cmi-head">
+        <div class="cm-topbar cm-topbar--title cmi-topbar">
+          <button type="button" class="cm-icon-btn cmi-back" aria-label="뒤로 가기">
+            <img src="assets/cm/icon_back.svg" alt="" />
+          </button>
+          <p class="cm-topbar-title">편지함</p>
+          <span class="cmi-topbar-spacer"></span>
+        </div>
+      </header>
+
+      <div class="cm-scroll cmi-scroll">
+        <div class="cmi-body">
+          <div class="cmi-hero">
+            <div class="cmi-tabs" role="tablist">
+              <button type="button" class="cmi-tab" data-tab="new">새 소식</button>
+              <button type="button" class="cmi-tab" data-tab="done">확인 완료</button>
+              <button type="button" class="cmi-tab" data-tab="notice">공지사항</button>
+            </div>
+          </div>
+          <section class="cmi-panel">
+            <div class="cm-chips cmi-chips"></div>
+            <div class="cmi-list-head">
+              <p class="cmi-count"><span class="cmi-count-label"></span><span class="cmi-count-num"></span></p>
+              <button type="button" class="cmi-mark-all">
+                <img src="assets/cm/g_icon_check14.svg" alt="" />모두 확인
+              </button>
+            </div>
+            <div class="cmi-list"></div>
+            <p class="cmi-foot">확인한 소식은 "확인 완료"로 옮겨지며, 15일이 지나면 자동으로 이동돼요.</p>
+          </section>
+          <img class="cmi-deco" src="assets/cm/g_deco_cloud.svg" alt="" />
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/community-store.js?v=4"></script>
+    <script src="assets/community_inbox.js?v=4"></script>
+  </body>
+</html>

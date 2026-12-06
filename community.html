@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>스토릿 - 커뮤니티</title>
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
+    />
+    <link rel="stylesheet" href="assets/base.css" />
+    <link rel="stylesheet" href="assets/community.css?v=8" />
+    <link rel="stylesheet" href="assets/community_main.css?v=5" />
+    <link rel="stylesheet" href="assets/community_tutorial.css?v=5" />
+    <meta name="storit-frame" content="fit-width" />
+    <script src="assets/frame-scale.js?v=4"></script>
+  </head>
+  <body>
+    <div class="frame cm-page cmm-page has-nav">
+      <header class="cm-head">
+        <div class="cm-topbar cm-topbar--main">
+          <p class="cm-topbar-title">커뮤니티</p>
+          <div class="cm-topbar-side cm-topbar-side--right">
+            <button
+              type="button"
+              class="cm-icon-btn cmm-mailbox"
+              aria-label="편지함"
+              onclick="location.href = 'community_inbox.html?from=community'"
+            >
+              <img src="assets/cm/icon_mailbox.svg" alt="" />
+            </button>
+          </div>
+        </div>
+        <nav class="cm-tabs" role="tablist">
+          <button type="button" class="cm-tab" data-tab="all">전체</button>
+          <button type="button" class="cm-tab" data-tab="work">작품</button>
+          <button type="button" class="cm-tab" data-tab="free">자유</button>
+          <button
+            type="button"
+            class="cm-tab"
+            onclick="location.href = 'community_my.html'"
+          >
+            MY
+          </button>
+        </nav>
+      </header>
+
+      <div class="cm-scroll cm-scroll--tabs has-nav">
+        <!-- 전체 탭 상단: 정렬 칩 · 오늘의 HOT · 이용 안내 배너 -->
+        <section class="cmm-board-head" data-for="all">
+          <div class="cm-chips cmm-sort-chips">
+            <button type="button" class="cm-chip" data-sort="latest">최신순</button>
+            <button type="button" class="cm-chip" data-sort="popular">인기순</button>
+          </div>
+          <div class="cmm-hot">
+            <p class="cmm-hot-head">
+              <span class="t-heading">🔥</span>
+              <span class="t-heading">오늘의 HOT</span>
+              <span class="t-caption-m cmm-hot-sub">24시간 인기글</span>
+            </p>
+            <div class="cmm-hot-list"></div>
+          </div>
+          <div class="cmm-notice-wrap">
+            <button
+              type="button"
+              class="cmm-notice"
+              onclick="location.href = 'community_guide.html'"
+            >
+              <img src="assets/cm/icon_megaphone.svg" alt="" />
+              <span class="cmm-notice-text">
+                <b>스토릿 커뮤니티 이용 안내</b>
+                <small>모두가 즐겁게 소통하기 위한 이용 규칙</small>
+              </span>
+              <img
+                class="cmm-notice-chev"
+                src="assets/cm/icon_chevron_right.svg"
+                alt=""
+              />
+            </button>
+          </div>
+          <div class="cm-divider"></div>
+        </section>
+
+        <!-- 작품/자유 탭 상단: 카테고리 칩 + 정렬 텍스트 -->
+        <section class="cmm-board-head cmm-board-head--cats" data-for="board">
+          <div class="cm-chips cmm-cat-chips"></div>
+          <div class="cmm-sort-row">
+            <div class="cm-sort">
+              <button type="button" data-sort="latest">최신순</button>
+              <i></i>
+              <button type="button" data-sort="popular">인기순</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="cmm-feed"></div>
+      </div>
+
+      <button type="button" class="cm-fab cmm-fab">
+        <img src="assets/cm/icon_pencil.svg" alt="" />글쓰기
+      </button>
+
+      <nav class="mn-nav">
+        <div class="mn-nav-items">
+          <button
+            type="button"
+            class="mn-nav-item mn-nav-item--home"
+            onclick="location.href = 'main.html'"
+          >
+            <span class="mn-nav-icon"></span>
+            홈
+          </button>
+          <button
+            type="button"
+            class="mn-nav-item mn-nav-item--ranking"
+            onclick="
+              location.href = localStorage.getItem('rankObSeen')
+                ? 'ranking.html'
+                : 'rank_onboarding1.html'
+            "
+          >
+            <span class="mn-nav-icon"></span>
+            랭킹
+          </button>
+          <button
+            type="button"
+            class="mn-nav-item mn-nav-item--community is-active"
+          >
+            <span class="mn-nav-icon"></span>
+            커뮤니티
+          </button>
+          <button
+            type="button"
+            class="mn-nav-item mn-nav-item--shop"
+            onclick="location.href = 'shop.html'"
+          >
+            <span class="mn-nav-icon"></span>
+            상점
+          </button>
+          <button
+            type="button"
+            class="mn-nav-item mn-nav-item--profile"
+            onclick="location.href = 'mypage.html'"
+          >
+            <span class="mn-nav-icon"></span>
+            마이페이지
+          </button>
+        </div>
+        <span class="mn-nav-indicator"></span>
+      </nav>
+    </div>
+
+    <script src="assets/community-store.js?v=4"></script>
+    <script src="assets/community-restrict.js?v=4"></script>
+    <script>
+      // 글쓰기 FAB 전 이용 제한 확인 (community-restrict.js 가 없으면 통과)
+      window.CMMainHooks = {
+        beforeWrite: () => typeof CMRestrict === "undefined" || CMRestrict.guard(),
+      };
+    </script>
+    <script src="assets/community.js?v=5"></script>
+    <script src="assets/community_tutorial.js?v=6"></script>
+  </body>
+</html>

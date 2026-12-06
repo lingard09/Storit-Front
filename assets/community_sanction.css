@@ -1,0 +1,165 @@
+/* 스토릿 커뮤니티 - 운영 조치 안내 (J-4 · J-5 · J-6) */
+
+/* Top Bar · Title (Figma: 뒤로 + 6 + 16 Bold 제목) */
+.cms-topbar {
+  justify-content: flex-start;
+  gap: 6px;
+}
+.cms-topbar-title {
+  flex: 1;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.cms-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 20px 40px;
+}
+
+/* 헤더 카드 */
+.cms-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 18px;
+  border-radius: 16px;
+  background: #ffe0e0;
+}
+.cms-header-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  white-space: nowrap;
+}
+.cms-header-title {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+}
+.cms-header-desc {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--cm-text-2);
+}
+.cms-header-illust {
+  width: 67.315px;
+  height: 84px;
+  flex: 0 0 auto;
+}
+
+/* 조치 내용 / 재검토 카드 */
+.cms-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 16px;
+  background: #fefaf4;
+}
+.cms-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.cms-card-title img {
+  width: 20px;
+  height: 20px;
+}
+.cms-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.cms-row-key {
+  flex: 0 0 72px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--cm-text-2);
+  white-space: nowrap;
+}
+.cms-row-val {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 19px;
+  font-weight: 500;
+  color: var(--cm-text);
+  word-break: keep-all;
+}
+.cms-row-val .is-danger {
+  color: var(--cm-text-danger);
+}
+.cms-origin {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--cm-text-brand);
+  text-decoration: none;
+}
+.cms-limit {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #ffe0e0;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--cm-text-danger);
+  white-space: nowrap;
+}
+.cms-foot {
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 500;
+  color: var(--cm-text-3);
+}
+
+.cms-review {
+  gap: 10px;
+}
+.cms-review-desc {
+  font-size: 13px;
+  line-height: 19px;
+  font-weight: 500;
+  color: var(--cm-text-2);
+  white-space: nowrap;
+}
+.cms-page .cms-review-btn {
+  background: #fff;
+  color: var(--cm-text-brand);
+}
+.cms-page .cms-review-btn:disabled {
+  color: var(--cm-text-disabled);
+  cursor: default;
+}
+
+.cms-policy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  color: var(--cm-text-brand);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.cms-policy img {
+  width: 16px;
+  height: 16px;
+}

@@ -1,0 +1,547 @@
+/* 스토릿 커뮤니티 글쓰기 / 게시글 수정 (B-1 ~ B-12, B-7 · B-9) */
+
+/* Top Bar (Title): 뒤로 + 왼쪽 제목 16 Bold, 간격 6 */
+.cmw-topbar {
+  justify-content: flex-start;
+  gap: 6px;
+}
+.cmw-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.cmw-topbar-right {
+  width: 72px;
+  height: 24px;
+}
+
+/* 스크롤 본문: 하단 고정 영역(안내줄 28 + CTA 102) 위까지 */
+.cmw-scroll {
+  bottom: calc(130px - var(--sheet-pull, 0px));
+}
+.cmw-body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 8px 20px 32px;
+}
+.cmw-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cmw-field[hidden],
+.cmw-spoiler[hidden] {
+  display: none;
+}
+.cmw-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cmw-label {
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.cmw-counter {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--cm-text-3);
+  white-space: nowrap;
+}
+
+/* Segmented Control (작품 / 자유) */
+.cmw-seg {
+  display: flex;
+  gap: 4px;
+  height: 44px;
+  padding: 2px 0;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.45);
+}
+.cmw-seg-item {
+  flex: 1 1 0;
+  height: 40px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  color: var(--cm-text-2);
+}
+.cmw-page .cmw-seg-item.is-active {
+  background: var(--cm-bg-tonal);
+  color: var(--cm-text-brand);
+  filter: drop-shadow(0 2px 4px rgba(92, 51, 0, 0.08));
+}
+
+.cmw-cats {
+  display: flex;
+  gap: 8px;
+}
+
+/* Text Field / Text Area */
+.cmw-input {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--cm-fill);
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 500;
+  color: var(--cm-text);
+  text-align: left;
+  outline: none;
+  white-space: nowrap;
+}
+.cmw-page .cmw-input {
+  background: var(--cm-fill);
+}
+.cmw-input::placeholder,
+.cmw-textarea::placeholder {
+  color: var(--cm-text-disabled);
+}
+.cmw-page .cmw-webtoon-open {
+  color: var(--cm-text-disabled);
+}
+.cmw-webtoon-open[hidden] {
+  display: none;
+}
+.cmw-textarea {
+  display: block;
+  width: 100%;
+  height: 160px;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--cm-fill);
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 500;
+  color: var(--cm-text);
+  resize: none;
+  outline: none;
+}
+
+/* 선택된 관련 웹툰 태그 (X로 해제, 탭하면 검색 시트) */
+.cmw-webtoon-tag {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--cm-bg-tonal);
+}
+.cmw-webtoon-tag[hidden] {
+  display: none;
+}
+.cmw-page .cmw-webtoon-name {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--cm-text-brand);
+  white-space: nowrap;
+}
+.cmw-webtoon-clear,
+.cmw-webtoon-clear img {
+  width: 14px;
+  height: 14px;
+}
+
+/* 스포일러 포함 행 + Switch */
+.cmw-spoiler {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--cm-fill);
+  cursor: pointer;
+}
+.cmw-spoiler-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  white-space: nowrap;
+}
+.cmw-spoiler-text b {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+}
+.cmw-spoiler-text small {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--cm-text-2);
+}
+.cmw-spoiler-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.cmw-switch {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 27px;
+  margin-bottom: -1px; /* SVG 27 = 트랙 26 + 그림자 */
+}
+.cmw-switch--on,
+.cmw-spoiler.is-on .cmw-switch--off {
+  display: none;
+}
+.cmw-spoiler.is-on .cmw-switch--on {
+  display: block;
+}
+
+/* 사진 첨부: 80 타일 가로 줄 (넘치면 스와이프) */
+.cmw-photos {
+  display: flex;
+  gap: 8px;
+  margin-right: -20px;
+  padding-right: 20px;
+  overflow-x: auto;
+}
+.cmw-photo-add {
+  flex: 0 0 auto;
+  width: 80px;
+  height: 80px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--cm-text-3);
+}
+.cmw-page .cmw-photo-add {
+  background: var(--cm-fill);
+}
+.cmw-photo-add img {
+  width: 24px;
+  height: 24px;
+}
+.cmw-photo {
+  position: relative;
+  flex: 0 0 auto;
+  width: 80px;
+  height: 80px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.cmw-photo > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cmw-photo-del {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cmw-page .cmw-photo-del {
+  background: var(--cm-bg-inverse);
+}
+.cmw-photo-del img {
+  width: 14px;
+  height: 14px;
+}
+.cmw-help {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--cm-text-3);
+  white-space: nowrap;
+}
+
+/* 하단 고정: 이용 안내 줄 + 등록 CTA */
+.cmw-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--sheet-pull, 0px);
+  z-index: 5;
+  background: var(--cm-bg);
+}
+.cmw-guide {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px 2px;
+  border-top: 1px solid var(--cm-border);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--cm-text-2);
+  white-space: nowrap;
+}
+.cmw-guide img {
+  width: 16px;
+  height: 16px;
+}
+.cmw-guide span {
+  flex: 1;
+}
+.cmw-guide-link {
+  font-weight: 600;
+  color: var(--cm-text-brand);
+  text-decoration: none;
+}
+.cmw-cta {
+  padding: 12px 20px 34px;
+}
+/* Primary 비활성: 연노랑 면 + 연앰버 글씨 (text/primary-disabled #f2c98a) */
+.cmw-page .cmw-submit:disabled {
+  color: #f2c98a;
+}
+
+/* ── 관련 웹툰 검색 시트 (B-2 · B-3) ─────────────────────── */
+.cmw-search-wrap {
+  padding: 8px 20px;
+}
+.cmw-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 12px 0 16px;
+  border-radius: 12px;
+  background: var(--cm-fill);
+}
+.cmw-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  outline: none;
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 500;
+  color: var(--cm-text);
+}
+.cmw-search input::placeholder {
+  color: var(--cm-text-disabled);
+}
+.cmw-search img {
+  width: 20px;
+  height: 20px;
+}
+/* 관련 웹툰 시트: 화면이 짧으면 검색 결과 목록만 줄어들고 검색창·버튼은 유지 */
+.cm-sheet:has(.cmw-results) .cm-sheet-body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.cm-sheet:has(.cmw-results) .cm-sheet-body > div {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.cmw-search-wrap,
+.cmw-sheet-btns {
+  flex-shrink: 0;
+}
+.cmw-results {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 0 1 auto; /* Figma B-2/B-3: 결과 수만큼 시트 높이가 맞춰짐 (4개 = 432, 넘치면 스크롤) */
+  max-height: 432px;
+  min-height: 0;
+  padding: 8px 20px;
+  overflow-y: auto;
+}
+.cmw-wt {
+  flex: 0 0 auto;
+  width: 100%;
+  height: 101px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+}
+.cmw-wt-thumb {
+  flex: 0 0 auto;
+  width: 64px;
+  height: 85px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+.cmw-wt-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cmw-wt-text b {
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 700;
+  color: var(--cm-text);
+  white-space: nowrap;
+}
+.cmw-wt-text small {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--cm-text-3);
+  white-space: nowrap;
+}
+.cmw-wt-check {
+  width: 24px;
+  height: 24px;
+  visibility: hidden;
+}
+.cmw-wt.is-selected .cmw-wt-check {
+  visibility: visible;
+}
+/* 직접 추가 (Webtoon Item Add) */
+.cmw-wt-add-thumb {
+  flex: 0 0 auto;
+  width: 64px;
+  height: 85px;
+  border-radius: 14px;
+  background: var(--cm-bg-tonal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cmw-wt-add-thumb img {
+  width: 15.8px;
+  height: 15.8px;
+}
+.cmw-wt-add b {
+  color: var(--cm-text-brand);
+}
+.cmw-sheet-btns {
+  display: flex;
+  gap: 8px;
+  padding: 12px 20px 0;
+}
+.cmw-sheet-btns .cm-btn {
+  flex: 1 1 0;
+}
+.cmw-page .cmw-sheet-btns .cm-btn--primary:disabled {
+  color: #f2c98a;
+}
+
+/* ── 첫 글쓰기 이용 안내 동의 시트 (B-11 · B-12) ──────────── */
+.cmw-agree-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 4px 20px 12px;
+}
+.cmw-agree-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.cmw-agree-icon {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--cm-bg-tonal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cmw-agree-icon img {
+  width: 18px;
+  height: 18px;
+}
+.cmw-agree-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  white-space: nowrap;
+}
+.cmw-agree-text b {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+}
+.cmw-agree-text small {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--cm-text-2);
+}
+.cmw-agree-more {
+  display: block;
+  padding: 0 20px 16px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--cm-text-brand);
+  text-decoration: none;
+}
+.cmw-agree-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 20px;
+  border-top: 1px solid var(--cm-border);
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 700;
+  text-align: left;
+}
+.cmw-checkbox {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 1.5px solid var(--cm-border-strong);
+  background: var(--cm-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cmw-checkbox img {
+  width: 16px;
+  height: 16px;
+  display: none;
+}
+.cmw-agree-check.is-checked .cmw-checkbox {
+  border-color: var(--cm-bg-primary);
+  background: var(--cm-bg-primary);
+}
+.cmw-agree-check.is-checked .cmw-checkbox img {
+  display: block;
+}
+.cmw-agree-cta {
+  padding: 4px 20px 0;
+}
+.cmw-page .cmw-agree-cta .cm-btn--primary:disabled {
+  color: #f2c98a;
+}
+
+/* Figma B-8/B-10: 토스트 하단 = 화면 하단에서 119 (이용 안내 줄 위에 살짝 걸침) */
+.cmw-page {
+  --cm-toast-bottom: 119px;
+}

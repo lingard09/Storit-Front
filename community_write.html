@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>스토릿 - 글쓰기</title>
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
+    />
+    <link rel="stylesheet" href="assets/base.css" />
+    <link rel="stylesheet" href="assets/community.css?v=8" />
+    <link rel="stylesheet" href="assets/community_write.css?v=6" />
+    <meta name="storit-frame" content="fit-width" />
+    <script src="assets/frame-scale.js?v=4"></script>
+  </head>
+  <body>
+    <div class="frame cm-page cmw-page">
+      <header class="cm-head">
+        <div class="cm-topbar cmw-topbar">
+          <button type="button" class="cm-icon-btn cmw-back" aria-label="뒤로 가기">
+            <img src="assets/cm/icon_back.svg" alt="" />
+          </button>
+          <p class="cmw-title">글쓰기</p>
+          <span class="cmw-topbar-right"></span>
+        </div>
+      </header>
+
+      <div class="cm-scroll cmw-scroll">
+        <form class="cmw-body" novalidate onsubmit="return false">
+          <!-- 게시판 선택 -->
+          <section class="cmw-field">
+            <p class="cmw-label">게시판 선택</p>
+            <div class="cmw-seg" role="radiogroup" aria-label="게시판 선택">
+              <button type="button" class="cmw-seg-item" data-board="work" role="radio">작품</button>
+              <button type="button" class="cmw-seg-item" data-board="free" role="radio">자유</button>
+            </div>
+          </section>
+
+          <!-- 카테고리 -->
+          <section class="cmw-field">
+            <p class="cmw-label">카테고리</p>
+            <div class="cmw-cats"></div>
+          </section>
+
+          <!-- 관련 웹툰 (작품 게시판만) -->
+          <section class="cmw-field" data-work-only>
+            <p class="cmw-label">관련 웹툰 (선택)</p>
+            <button type="button" class="cmw-input cmw-webtoon-open">
+              작품명을 검색해 주세요.
+            </button>
+            <div class="cmw-webtoon-tag" hidden>
+              <button type="button" class="cmw-webtoon-name"></button>
+              <button type="button" class="cmw-webtoon-clear" aria-label="관련 웹툰 해제">
+                <img src="assets/cm/w_icon_close_brand.svg" alt="" />
+              </button>
+            </div>
+          </section>
+
+          <!-- 스포일러 포함 (작품 게시판만) -->
+          <label class="cmw-spoiler" data-work-only>
+            <span class="cmw-spoiler-text">
+              <b>스포일러 포함</b>
+              <small>작품의 중요한 전개나 결말이 있다면 켜주세요</small>
+            </span>
+            <input type="checkbox" class="cmw-spoiler-input" />
+            <img class="cmw-switch cmw-switch--off" src="assets/cm/w_switch_off.svg" alt="" />
+            <img class="cmw-switch cmw-switch--on" src="assets/cm/w_switch_on.svg" alt="" />
+          </label>
+
+          <!-- 제목 -->
+          <section class="cmw-field">
+            <div class="cmw-label-row">
+              <p class="cmw-label">제목</p>
+              <span class="cmw-counter" data-count="title">0/40</span>
+            </div>
+            <input
+              type="text"
+              class="cmw-input cmw-title-input"
+              maxlength="40"
+              placeholder="제목을 입력해 주세요."
+            />
+          </section>
+
+          <!-- 내용 -->
+          <section class="cmw-field">
+            <div class="cmw-label-row">
+              <p class="cmw-label">내용</p>
+              <span class="cmw-counter" data-count="body">0/3,000</span>
+            </div>
+            <textarea class="cmw-textarea" maxlength="3000"></textarea>
+          </section>
+
+          <!-- 사진 첨부 -->
+          <section class="cmw-field">
+            <div class="cmw-label-row">
+              <p class="cmw-label">사진 첨부</p>
+              <span class="cmw-counter" data-count="photo">0/8</span>
+            </div>
+            <div class="cmw-photos">
+              <button type="button" class="cmw-photo-add">
+                <img src="assets/cm/icon_image.svg" alt="" />
+                <span data-count="photo-tile">0/8</span>
+              </button>
+            </div>
+            <p class="cmw-help">최대 8장 · JPG, PNG, WebP · 장당 10MB 이하</p>
+            <input
+              type="file"
+              class="cmw-file"
+              accept="image/jpeg,image/png,image/webp"
+              multiple
+              hidden
+            />
+          </section>
+        </form>
+      </div>
+
+      <div class="cmw-bottom">
+        <div class="cmw-guide">
+          <img src="assets/cm/w_icon_megaphone_16.svg" alt="" />
+          <span>서로를 존중하는 글을 작성해 주세요.</span>
+          <a class="cmw-guide-link" href="community_guide.html">이용 안내 ›</a>
+        </div>
+        <div class="cmw-cta">
+          <button type="button" class="cm-btn cm-btn--primary cm-btn--block cmw-submit" disabled>
+            등록하기
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/community-store.js?v=4"></script>
+    <script src="assets/community-restrict.js?v=4"></script>
+    <script src="assets/community_write.js?v=4"></script>
+  </body>
+</html>
