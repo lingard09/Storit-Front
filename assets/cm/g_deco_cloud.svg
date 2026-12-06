@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="375" height="64" viewBox="0 0 375 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Deco/&#234;&#181;&#172;&#235;&#166;&#132; &#235;&#172;&#188;&#234;&#178;&#176;" clip-path="url(#clip0_0_93)">
+<circle id="Cloud" cy="46" r="46" fill="#FFD95E"/>
+<circle id="Cloud_2" cx="75" cy="46" r="46" fill="#FFD95E"/>
+<circle id="Cloud_3" cx="150" cy="46" r="46" fill="#FFD95E"/>
+<circle id="Cloud_4" cx="225" cy="46" r="46" fill="#FFD95E"/>
+<circle id="Cloud_5" cx="300" cy="46" r="46" fill="#FFD95E"/>
+<circle id="Cloud_6" cx="375" cy="46" r="46" fill="#FFD95E"/>
+<rect id="Base" y="40" width="375" height="24" fill="#FFD95E"/>
+</g>
+<defs>
+<clipPath id="clip0_0_93">
+<rect width="375" height="64" fill="white"/>
+</clipPath>
+</defs>
+</svg>

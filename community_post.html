@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>스토릿 - 게시글</title>
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
+    />
+    <link rel="stylesheet" href="assets/base.css" />
+    <link rel="stylesheet" href="assets/community.css?v=8" />
+    <link rel="stylesheet" href="assets/community_post.css?v=6" />
+    <meta name="storit-frame" content="fit-width" />
+    <script src="assets/frame-scale.js?v=4"></script>
+  </head>
+  <body>
+    <div class="frame cm-page cmp-page">
+      <header class="cm-head">
+        <div class="cm-topbar">
+          <div class="cm-topbar-side">
+            <button type="button" class="cm-icon-btn cmp-back" aria-label="뒤로 가기">
+              <img src="assets/cm/icon_back.svg" alt="" />
+            </button>
+          </div>
+          <div class="cm-topbar-side cm-topbar-side--right cmp-top-actions">
+            <button type="button" class="cm-icon-btn cmp-share" aria-label="공유하기">
+              <img src="assets/cm/icon_share.svg" alt="" />
+            </button>
+            <button type="button" class="cm-icon-btn cmp-more" aria-label="게시글 옵션">
+              <img src="assets/cm/icon_more.svg" alt="" />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="cm-scroll cmp-scroll">
+        <div class="cmp-content"></div>
+      </div>
+
+      <!-- 댓글 입력바 (C-3 입력 중 · C-4 답글 · C-5 수정 · C-7 사진 첨부) -->
+      <div class="cmp-input" hidden>
+        <div class="cmp-input-context" hidden>
+          <p class="cmp-input-context-text"></p>
+          <button type="button" class="cmp-input-context-x" aria-label="취소">
+            <img src="assets/cm/p_icon_x_gray.svg" alt="" />
+          </button>
+        </div>
+        <div class="cmp-input-attach" hidden>
+          <div class="cmp-photo-tile">
+            <img class="cmp-photo-tile-img" src="" alt="" />
+            <button type="button" class="cmp-photo-tile-x" aria-label="사진 삭제">
+              <img src="assets/cm/p_icon_x_white.svg" alt="" />
+            </button>
+          </div>
+        </div>
+        <div class="cmp-input-row">
+          <button type="button" class="cmp-input-image" aria-label="사진 첨부">
+            <img src="assets/cm/icon_image.svg" alt="" />
+          </button>
+          <label class="cmp-input-field">
+            <textarea rows="1" placeholder="댓글을 입력해 주세요." aria-label="댓글"></textarea>
+          </label>
+          <button type="button" class="cmp-input-send" aria-label="등록" disabled>
+            <img class="cmp-send-off" src="assets/cm/icon_send.svg" alt="" />
+            <img class="cmp-send-on" src="assets/cm/p_icon_send_on.svg" alt="" />
+          </button>
+          <input class="cmp-input-file" type="file" accept="image/jpeg,image/png,image/webp" hidden />
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/community-store.js?v=4"></script>
+    <script src="assets/community-restrict.js?v=4"></script>
+    <script src="assets/community_post.js?v=7"></script>
+  </body>
+</html>

@@ -1,0 +1,214 @@
+/* 스토릿 편지함 · 새 소식 (L-1' 홈에서 / L-1'' 커뮤니티에서) */
+
+body:has(.cmi-page) {
+  --page-fill: var(--cm-bg-brand);
+  background: var(--cm-bg-brand);
+}
+.frame.cmi-page {
+  background: var(--cm-bg-brand);
+}
+.cmi-head,
+.cmi-topbar {
+  background: transparent;
+}
+.cmi-topbar.cm-topbar--title {
+  gap: 6px;
+}
+.cmi-topbar .cm-topbar-title {
+  font-size: 16px;
+  line-height: 24px;
+}
+.cmi-topbar-spacer {
+  width: 72px;
+  height: 24px;
+  flex: 0 0 auto;
+}
+
+.cmi-body {
+  position: relative;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 세그먼트 탭 */
+.cmi-hero {
+  padding: 8px 20px 20px;
+}
+.cmi-tabs {
+  height: 44px;
+  display: flex;
+  gap: 4px;
+  padding: 2px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.45);
+}
+.cmi-tab {
+  flex: 1 1 0;
+  height: 100%;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  color: var(--cm-text-on-brand);
+  white-space: nowrap;
+}
+.cmi-tab.is-active {
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(92, 51, 0, 0.08);
+}
+
+/* 패널 */
+.cmi-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 20px 88px;
+  border-radius: 24px 24px 0 0;
+  background: #fefaf4;
+}
+.cmi-chips {
+  padding: 0;
+}
+.cmi-chips[hidden] {
+  display: none;
+}
+.cmi-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 28px;
+}
+.cmi-count {
+  display: flex;
+  gap: 4px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.cmi-count-num {
+  color: var(--cm-text-brand);
+}
+.cmi-mark-all {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px 6px 10px;
+  border-radius: 999px;
+  background: var(--cm-bg-tonal);
+  color: var(--cm-text-brand);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.cmi-page .cmi-mark-all {
+  color: var(--cm-text-brand);
+}
+.cmi-mark-all[hidden] {
+  display: none;
+}
+.cmi-mark-all img {
+  width: 14px;
+  height: 14px;
+}
+
+.cmi-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cmi-letter {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(92, 51, 0, 0.08);
+  text-align: left;
+}
+.cmi-letter.is-read {
+  box-shadow: none;
+}
+.cmi-letter-icon {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  background: var(--cm-bg-tonal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cmi-letter.is-read .cmi-letter-icon {
+  background: var(--cm-fill);
+}
+.cmi-letter-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cmi-letter-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cmi-letter-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  color: var(--cm-text);
+  white-space: nowrap;
+}
+.cmi-letter-time {
+  flex: 0 0 auto;
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 500;
+  color: var(--cm-text-3);
+  white-space: nowrap;
+}
+.cmi-letter-desc {
+  font-size: 13px;
+  line-height: 19px;
+  font-weight: 500;
+  color: var(--cm-text-2);
+  white-space: nowrap;
+}
+.cmi-letter.is-read .cmi-letter-title {
+  color: var(--cm-text-2);
+}
+
+.cmi-empty {
+  padding: 40px 0 24px;
+}
+.cmi-foot {
+  margin-top: 16px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--cm-text-3);
+  text-align: center;
+  white-space: nowrap;
+}
+.cmi-foot[hidden] {
+  display: none;
+}
+
+/* 하단 구름 물결 장식 (패널 아래 88 여백 위에 겹침) */
+.cmi-deco {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 375px;
+  height: 64px;
+  pointer-events: none;
+}

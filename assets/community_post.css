@@ -1,0 +1,807 @@
+/* 스토릿 커뮤니티 - 게시글 상세 (섹션 4 게시글 보기·관리 / 섹션 6 댓글·대화) */
+
+.cmp-page {
+  --cm-toast-bottom: 108px; /* 입력바(92) 위 16 — JS 가 입력바 높이에 맞춰 갱신 */
+}
+.cmp-scroll {
+  bottom: var(--cmp-input-h, 92px);
+}
+.cmp-page.is-noinput .cmp-scroll {
+  bottom: 0;
+}
+
+/* ── 게시글 본문 ─────────────────────────────────────── */
+.cmp-post {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 8px 20px 16px;
+}
+.cmp-crumb {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--cm-text-2);
+  white-space: nowrap;
+}
+.cmp-crumb img {
+  width: 14px;
+  height: 14px;
+}
+.cmp-author {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cmp-author-who {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cmp-title {
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 700;
+  word-break: break-all;
+}
+.cmp-body {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.cmp-meta {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--cm-text-3);
+  white-space: nowrap;
+}
+.cmp-reacts {
+  display: flex;
+  gap: 16px;
+}
+
+/* 이미지 슬라이더 (335x240, 가로 스와이프) */
+.cmp-slider {
+  position: relative;
+  width: 335px;
+  height: 240px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.cmp-slider-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+.cmp-slider-track img {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scroll-snap-align: start;
+  cursor: zoom-in;
+}
+.cmp-slider-count {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--cm-bg-inverse);
+  color: #fff;
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* 스포일러 가림 (C-17) */
+.cmp-spoiler {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 24px 20px 20px;
+  border-radius: 16px;
+  background: #fefaf4;
+  text-align: center;
+}
+.cmp-spoiler > img {
+  width: 28px;
+  height: 28px;
+}
+.cmp-spoiler b {
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 700;
+}
+.cmp-spoiler p {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--cm-text-2);
+  white-space: pre-line;
+}
+.cmp-spoiler .cm-btn {
+  margin-top: 12px; /* Figma Spoiler Cover: 설명 → 8 + Spacer 4 + 8 → 버튼 */
+}
+
+/* 운영 조치 배너 (J-3, 작성자 본인에게만) */
+.cmp-sanction {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 20px 4px;
+}
+.cmp-sanction-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 16px;
+  background: #ffe0e0;
+}
+.cmp-sanction-card > img {
+  width: 22px;
+  height: 22px;
+}
+.cmp-sanction-card b {
+  display: block;
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 700;
+  white-space: pre-line;
+}
+.cmp-sanction-card small {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--cm-text-2);
+  white-space: pre-line;
+}
+
+/* ── 댓글 ────────────────────────────────────────────── */
+.cmp-comments-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px 4px;
+}
+.cmp-comments-head p {
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 700;
+}
+.cmp-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 40px 20px;
+  text-align: center;
+}
+.cmp-empty img {
+  width: 128px;
+  height: 128.499px;
+}
+.cmp-empty p {
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 500;
+  color: var(--cm-text-3);
+  white-space: pre-line;
+}
+
+.cmp-comment {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 20px;
+  background: var(--cm-bg);
+  transition: background 0.2s;
+}
+.cmp-comment.is-reply {
+  padding-left: 56px;
+}
+.cmp-comment.is-target {
+  background: var(--cm-bg-tonal);
+}
+.cmp-comment-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.cmp-comment-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cmp-comment-nick {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.cmp-comment-time {
+  flex: 1;
+  min-width: 0;
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 500;
+  color: var(--cm-text-3);
+  white-space: nowrap;
+}
+.cmp-comment-more {
+  width: 18px;
+  height: 18px;
+}
+.cmp-comment-more img {
+  width: 18px;
+  height: 18px;
+}
+.cmp-comment-body {
+  width: 100%;
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 500;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.cmp-comment-photo {
+  width: 120px;
+  height: 120px;
+  border-radius: 12px;
+  object-fit: cover;
+  cursor: zoom-in;
+}
+.cmp-comment-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 4px;
+}
+.cmp-reply-btn {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--cm-text-2);
+  white-space: nowrap;
+}
+.cmp-page .cm-react--s {
+  color: var(--cm-text-2);
+}
+.cmp-page .cm-react--s.is-on {
+  color: var(--cm-text-brand);
+}
+
+/* 삭제·숨김·차단 댓글 상자 */
+.cmp-comment-box-row {
+  padding: 8px 20px;
+}
+.cmp-comment-box-row.is-reply {
+  padding-left: 56px;
+}
+.cmp-comment-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--cm-bg-tonal);
+  color: var(--cm-text-on-brand);
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.cmp-comment-box img {
+  width: 18px;
+  height: 18px;
+}
+
+/* ── 관련 게시글 (C-8) ───────────────────────────────── */
+.cmp-related {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 20px 20px 24px;
+}
+.cmp-related-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8px;
+}
+.cmp-related-head p {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.cmp-related-more {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--cm-text-3);
+  text-decoration: none; /* Figma C-8: 밑줄 없음 */
+}
+.cmp-related-more img {
+  width: 14px;
+  height: 14px;
+}
+.cmp-related-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--cm-border);
+  text-align: left;
+}
+.cmp-related-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cmp-related-text b {
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cmp-related-text small {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--cm-text-3);
+}
+.cmp-related-item .cm-react--s img {
+  width: 18px;
+  height: 18px;
+}
+
+/* ── 댓글 입력바 ─────────────────────────────────────── */
+.cmp-input {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 34px;
+  border-top: 1px solid var(--cm-border);
+  background: var(--cm-bg);
+}
+.cmp-input[hidden],
+.cmp-input-context[hidden],
+.cmp-input-attach[hidden] {
+  display: none;
+}
+.cmp-input-context {
+  display: flex;
+  align-items: center;
+  padding: 8px 20px;
+  background: var(--cm-bg-muted);
+}
+.cmp-input-context-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--cm-text-2);
+  white-space: nowrap;
+}
+.cmp-input-context-x,
+.cmp-input-context-x img {
+  width: 16px;
+  height: 16px;
+}
+.cmp-input-attach {
+  padding: 10px 16px 2px;
+}
+.cmp-photo-tile {
+  position: relative;
+  width: 56px;
+  height: 56px;
+}
+.cmp-photo-tile-img {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+.cmp-photo-tile-x {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  background: var(--cm-bg-inverse);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cmp-photo-tile-x img {
+  width: 14px;
+  height: 14px;
+}
+.cmp-input-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 8px 16px;
+}
+.cmp-input-image {
+  width: 24px;
+  height: 24px;
+  margin-bottom: 6px;
+}
+.cmp-input-image img {
+  width: 24px;
+  height: 24px;
+}
+.cmp-input-field {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  padding: 10px 16px;
+  border-radius: 20px;
+  background: var(--cm-fill);
+}
+.cmp-input-field textarea {
+  width: 100%;
+  height: 21px;
+  max-height: 84px; /* 최대 4줄, 이후 안에서 스크롤 */
+  padding: 0;
+  border: 0;
+  outline: 0;
+  resize: none;
+  background: transparent;
+  color: var(--cm-text);
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 500;
+  overflow-y: auto;
+}
+.cmp-input-field textarea::placeholder {
+  color: var(--cm-text-disabled);
+}
+.cmp-input-send {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 2.5px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cmp-page .cmp-input-send {
+  background: var(--cm-bg-primary);
+}
+.cmp-page .cmp-input-send:disabled {
+  background: var(--cm-fill-strong);
+  cursor: default;
+}
+.cmp-input-send img {
+  width: 20px;
+  height: 20px;
+}
+.cmp-input-send .cmp-send-off,
+.cmp-input-send:disabled .cmp-send-on {
+  display: none;
+}
+.cmp-input-send:disabled .cmp-send-off {
+  display: block;
+}
+
+/* 300자 안내 (C-15: 배지 없는 토스트) */
+.cmp-limit-toast {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--cmp-input-h, 92px) + 16px);
+  z-index: 70;
+  transform: translate(-50%, 8px);
+  padding: 14px 20px 14px 16px;
+  border-radius: 16px;
+  background: var(--cm-bg-inverse);
+  color: #fff;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  white-space: nowrap;
+  filter: drop-shadow(0 6px 8px rgba(61, 33, 0, 0.25));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.cmp-limit-toast.is-show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ── 바텀시트: 신고 (D-6/D-7/D-9) ───────────────────── */
+.cm-sheet.cmp-report-sheet {
+  max-height: min(622px, calc(var(--frame-h, 812px) - 24px));
+}
+.cmp-report-sheet .cm-sheet-body {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.cmp-guide-link {
+  display: block;
+  width: 100%;
+  padding-bottom: 8px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--cm-text-brand);
+}
+.cmp-page .cmp-guide-link {
+  color: var(--cm-text-brand);
+}
+/* Figma D-7: 사유 목록이 스크롤돼도 '이용 안내 보기' 링크는 헤더처럼 고정 */
+.cmp-report-sheet .cmp-guide-link {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--cm-bg);
+}
+.cmp-reasons {
+  padding: 0 20px;
+}
+.cmp-radio {
+  width: 100%;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.cmp-radio img {
+  width: 20px;
+  height: 20px;
+}
+.cmp-etc {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 20px 0;
+}
+.cmp-etc[hidden] {
+  display: none;
+}
+.cmp-etc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  white-space: nowrap;
+}
+.cmp-etc-head b {
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 700;
+}
+.cmp-etc-head small {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--cm-text-3);
+}
+.cmp-etc textarea {
+  width: 100%;
+  height: 160px;
+  padding: 12px 16px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  outline: 0;
+  resize: none;
+  background: var(--cm-fill);
+  color: var(--cm-text);
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 500;
+}
+.cmp-etc textarea:focus {
+  border-color: var(--cm-bg-primary);
+}
+.cmp-etc textarea::placeholder {
+  color: var(--cm-text-disabled);
+}
+.cmp-sheet-btns {
+  padding: 16px 20px 0;
+}
+/* 디자인: Primary 비활성 글자색 #f2c98a */
+.cmp-page .cm-btn--primary:disabled {
+  color: #f2c98a;
+}
+
+/* ── 바텀시트: 첫 댓글 이용 안내 동의 (B-11 과 동일 구성) ── */
+.cmp-agree-rules {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 4px 20px 12px;
+}
+.cmp-agree-rule {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.cmp-agree-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--cm-bg-tonal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cmp-agree-icon img {
+  width: 18px;
+  height: 18px;
+}
+.cmp-agree-rule b {
+  display: block;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.cmp-agree-rule small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--cm-text-2);
+  white-space: nowrap;
+}
+.cmp-agree-all {
+  display: block;
+  padding: 0 20px 16px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  text-align: left;
+}
+.cmp-page .cmp-agree-all {
+  color: var(--cm-text-brand);
+}
+.cmp-agree-check {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--cm-border);
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 700;
+  text-align: left;
+}
+.cmp-checkbox {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--cm-border-strong);
+  border-radius: 6px;
+  background: var(--cm-bg);
+}
+.cmp-agree-check.is-on .cmp-checkbox {
+  border-color: var(--cm-bg-primary);
+  background: var(--cm-bg-primary);
+}
+.cmp-agree-check.is-on .cmp-checkbox::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 6px;
+  height: 11px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.cmp-agree-btn {
+  padding: 4px 20px 0;
+}
+
+/* ── 이미지 크게 보기 (C-9) ──────────────────────────── */
+.cmp-viewer {
+  position: absolute;
+  inset: 0;
+  z-index: 80;
+  background: #120d08;
+}
+.cmp-viewer-bar {
+  position: absolute;
+  left: 0;
+  top: var(--cm-status, 44px);
+  width: 375px;
+  height: 52px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #fff;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+}
+.cmp-viewer-bar button,
+.cmp-viewer-bar button img,
+.cmp-viewer-bar i {
+  width: 24px;
+  height: 24px;
+}
+.cmp-viewer-track {
+  position: absolute;
+  left: 0;
+  top: 218.5px;
+  width: 375px;
+  height: 375px;
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+.cmp-viewer-track img {
+  flex: 0 0 375px;
+  width: 375px;
+  height: 375px;
+  object-fit: contain;
+  scroll-snap-align: start;
+}
+.cmp-viewer-dots {
+  position: absolute;
+  left: 50%;
+  top: 613.5px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+}
+.cmp-viewer-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #888880;
+}
+.cmp-viewer-dots i.is-on {
+  background: #fff;
+}
+
+/* 삭제·숨김 게시글 접근 시 (E-1/E-2) 본문 비움 */
+.cmp-page.is-gone .cmp-top-actions {
+  visibility: hidden;
+}

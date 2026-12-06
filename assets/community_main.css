@@ -1,0 +1,188 @@
+/* 스토릿 커뮤니티 메인 (A-1 전체 · A-2 작품 · A-5 자유 · 빈 상태 A-4/6~11) */
+
+.cmm-board-head {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 12px;
+  background: var(--cm-bg);
+}
+.cmm-board-head[hidden] {
+  display: none;
+}
+.cmm-board-head[data-for="all"] {
+  padding-bottom: 16px; /* Figma A-1: 배너 → 14 → 구분선 8 → 16 → 첫 글 */
+}
+
+/* 오늘의 HOT */
+.cmm-hot[hidden] {
+  display: none;
+}
+.cmm-hot {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 20px;
+}
+.cmm-hot-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.cmm-hot-sub {
+  color: var(--cm-text-3);
+}
+.cmm-hot-list {
+  display: flex;
+  gap: 8px;
+}
+.cmm-hot-card {
+  position: relative;
+  width: 106px;
+  height: 150px;
+  padding: 8px;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  text-align: left;
+  background: var(--cm-bg-tonal);
+}
+.cmm-hot-card > .cmm-hot-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cmm-hot-card.has-image::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, 0.72) 100%);
+}
+.cmm-hot-tag {
+  position: relative;
+  z-index: 2;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--cm-bg);
+  color: var(--cm-text-brand);
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.cmm-hot-illust {
+  position: absolute;
+  left: 25px;
+  top: 30px;
+  width: 56px;
+  height: 56.218px;
+}
+.cmm-hot-bottom {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cmm-hot-title {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--cm-text);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  word-break: break-all;
+}
+.cmm-hot-card.has-image .cmm-hot-title,
+.cmm-hot-card.has-image .cmm-hot-stats {
+  color: #fff;
+}
+.cmm-hot-stats {
+  display: flex;
+  gap: 6px;
+  color: var(--cm-text-2);
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 500;
+}
+.cmm-hot-stats span {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.cmm-hot-stats img {
+  width: 12px;
+  height: 12px;
+}
+
+/* 이용 안내 배너 */
+.cmm-notice-wrap {
+  padding: 0 20px;
+}
+.cmm-notice {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 14px 14px 16px;
+  border-radius: 14px;
+  background: var(--cm-bg-tonal);
+  text-align: left;
+}
+.cmm-notice > img {
+  width: 22px;
+  height: 22px;
+}
+.cmm-notice > .cmm-notice-chev {
+  width: 18px;
+  height: 18px;
+}
+.cmm-notice-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  white-space: nowrap;
+}
+.cmm-notice-text b {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  color: var(--cm-text);
+}
+.cmm-notice-text small {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--cm-text-2);
+}
+
+/* 작품 / 자유 탭: 카테고리 칩 + 우측 정렬 텍스트 */
+.cmm-board-head--cats {
+  gap: 0;
+  padding-bottom: 8px;
+}
+.cmm-sort-row {
+  display: flex;
+  justify-content: flex-end;
+  padding: 10px 20px 0; /* Figma A-2: 칩 → 10 → 정렬 → 8 → 첫 글 */
+}
+
+/* 빈 상태 */
+.cmm-sort-row[hidden] {
+  display: none;
+}
+.cmm-feed .cm-empty {
+  padding-top: 46px; /* Figma: 칩 하단 191 → 일러스트 241 (헤드 하단 여백 8 포함) */
+}

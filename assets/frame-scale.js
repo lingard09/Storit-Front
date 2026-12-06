@@ -9,6 +9,15 @@
   var DESIGN_H = 812;
   var MAX_SCALE = 1.5; // 큰 화면(데스크톱)에서 과도한 확대 방지 — 폰 범위엔 영향 없음
 
+  /* 폭 맞춤 모드 (<meta name="storit-frame" content="fit-width">, 커뮤니티 페이지):
+     세로 스크롤 피드형 페이지는 contain 으로 줄이면 좌우 여백이 커 보인다.
+     폰 세로 폭(≤ FIT_MAX_W)에서는 폭 기준으로 스케일하고 프레임 높이를 화면 높이에
+     맞춰 늘린다(--frame-h). 스크롤 영역만 길어지므로 컴포넌트는 잘리지 않는다.
+     데스크톱·가로 화면은 기존 contain 유지. */
+  var FIT_MAX_W = 500;
+  var fitMeta = document.querySelector('meta[name="storit-frame"]');
+  var FIT_WIDTH = !!fitMeta && fitMeta.getAttribute("content") === "fit-width";
+
   /* 세로 높이 기준 통일:
      CSS 의 100vh 는 "주소창이 숨겨졌다고 가정한" 큰 뷰포트라 실제 보이는 높이
      (window.innerHeight)와 다르다. 스케일은 innerHeight 로 잡는데 레이아웃은 100vh 로
@@ -43,15 +52,25 @@
 
     var scale = Math.min(w / DESIGN_W, h / DESIGN_H);
     scale = Math.min(scale, MAX_SCALE);
+    var frameH = DESIGN_H;
+    var fit = FIT_WIDTH && w <= FIT_MAX_W;
+    if (fit) {
+      scale = w / DESIGN_W;
+      frameH = h / scale;
+    }
 
     var root = document.documentElement.style;
+    if (FIT_WIDTH) {
+      document.documentElement.classList.toggle("is-fit-width", fit);
+      root.setProperty("--frame-h", frameH + "px");
+    }
     root.setProperty("--frame-scale", scale);
     root.setProperty("--vh", h + "px");
     // 프레임(중앙정렬)이 화면 높이를 다 못 채울 때 위쪽에 생기는 여백(화면 px).
     // 화면 상단에 붙는 고정 배경 바가 프레임 안 헤더와 아래변을 맞출 때 사용.
     root.setProperty(
       "--frame-top-gap",
-      Math.max(0, (h - DESIGN_H * scale) / 2) + "px"
+      Math.max(0, (h - frameH * scale) / 2) + "px"
     );
   }
 
@@ -100,6 +119,8 @@
     }
     new MutationObserver(update).observe(frame, {
       subtree: true,
+      // 시트/다이얼로그를 DOM 에 붙였다 떼는 방식(커뮤니티 CM.openSheet 등)도 감지
+      childList: true,
       attributes: true,
       attributeFilter: ["hidden", "class", "style"],
     });
