@@ -2,7 +2,7 @@
  * 스토릿 커뮤니티 - 목업 데이터 저장소 + 공통 UI 헬퍼 (window.CM)
  * TODO: 백엔드 연동 시 load/save 와 각 CRUD 를 API 호출로 교체
  *
- * 상태는 localStorage "storit.cm.v1" 한 곳에 저장한다.
+ * 상태는 localStorage "storit.cm.v2" 한 곳에 저장한다.
  *  posts[]    { id, board:"work"|"free", cat, title, body, images[], webtoon, spoiler,
  *               authorId, createdAt, editedAt, views, likes, liked, status:"ok"|"deleted"|"hidden" }
  *  comments[] { id, postId, parentId, authorId, body, image, createdAt, editedAt,
@@ -14,7 +14,8 @@
  * 페이지 간 이동 후 토스트: CM.flash("메시지") → 다음 페이지 로드 시 자동 표시.
  */
 (function () {
-  const KEY = "storit.cm.v1";
+  // v2: 댓글 예시 순서를 Figma(등록순 — 삭제·숨김 댓글이 맨 아래)에 맞춰 시드 갱신
+  const KEY = "storit.cm.v2";
   const MIN = 60 * 1000;
   const HOUR = 60 * MIN;
   const DAY = 24 * HOUR;
@@ -88,11 +89,11 @@
     const comments = [
       { id: "c1", postId: "p1", parentId: null, authorId: "u3", body: "무조건 제육이죠. 돈까스는 저녁에 드세요", createdAt: now - HOUR, likes: 1 },
       { id: "c2", postId: "p1", parentId: "c1", authorId: "me", body: "@햄찌대장 오 설득당했습니다 ㅋㅋ", createdAt: now - 10 * 1000, likes: 0 },
-      { id: "c3", postId: "p5", parentId: null, authorId: "u5", body: "저도 아무것도 안 나왔어요… 확률 박살 난 듯", createdAt: now - 5 * MIN, likes: 3, liked: true },
+      { id: "c3", postId: "p5", parentId: null, authorId: "u5", body: "저도 아무것도 안 나왔어요… 확률 박살 난 듯", createdAt: now - 2 * HOUR, likes: 3, liked: true },
       { id: "c4", postId: "p5", parentId: "c3", authorId: "u1", body: "@츠키노우사기 ㄹㅇ 저도요 ㅠㅠ 공지 기다려 봐요", createdAt: now - 20 * 1000, likes: 0 },
       { id: "c5", postId: "p5", parentId: null, authorId: "u6", body: "고객센터에 문의하니까 오늘 중으로 복구된다고 하네요!", createdAt: now - 70 * MIN, editedAt: now - 30 * MIN, likes: 8 },
-      { id: "c6", postId: "p5", parentId: null, authorId: "u2", body: "", createdAt: now - 2 * HOUR, likes: 0, status: "deleted" },
-      { id: "c7", postId: "p5", parentId: null, authorId: "u7", body: "", createdAt: now - 3 * HOUR, likes: 0, status: "hidden" },
+      { id: "c6", postId: "p5", parentId: null, authorId: "u2", body: "", createdAt: now - 30 * MIN, likes: 0, status: "deleted" },
+      { id: "c7", postId: "p5", parentId: null, authorId: "u7", body: "", createdAt: now - 20 * MIN, likes: 0, status: "hidden" },
       { id: "c8", postId: "p2", parentId: null, authorId: "u5", body: "30화 반전 진짜 인정합니다", createdAt: now - 2 * HOUR, likes: 4 },
       { id: "c9", postId: "p2", parentId: null, authorId: "me", body: "덕분에 정주행 시작했어요!", createdAt: now - 40 * MIN, likes: 1 },
       { id: "c10", postId: "p4", parentId: null, authorId: "u3", body: "와 금손이시네요…", createdAt: now - 4 * HOUR, likes: 5 },
@@ -381,8 +382,64 @@
       if (e.target.closest(".cm-post-images")) {
         // 사진 줄은 가로 스와이프 영역 — 탭하면 상세로
       }
-      location.href = `community_post.html?id=${encodeURIComponent(id)}`;
+      openPost(id);
     });
+  }
+
+  /** 게시판에서 글 열기: 그새 삭제·숨김·차단됐으면 게시판 위에서 바로 안내 (Figma E-1/E-2) */
+  async function openPost(id) {
+    load(); // 다른 탭·서버에서 바뀐 상태 반영
+    const p = getPost(id);
+    if (!p || p.status === "deleted") {
+      await dialog({ icon: "deleted", title: "삭제된 게시글이에요", desc: "게시글이 삭제되어 더 이상 볼 수 없어요.\n확인을 누르면 게시판으로 돌아가요.", cancel: null, closeX: false });
+      location.reload();
+      return;
+    }
+    if (!isMine(p) && (p.status === "hidden" || isBlocked(p.authorId))) {
+      const ok = await dialog({ icon: "alert", title: "확인할 수 없는 게시글이에요", desc: "운영 정책에 따라 볼 수 없는 게시글이에요.\n확인을 누르면 게시판으로 돌아가요.", cancel: "이용 안내 보기", ok: "확인", closeX: false });
+      if (ok) location.reload();
+      else location.href = "community_guide.html";
+      return;
+    }
+    location.href = `community_post.html?id=${encodeURIComponent(id)}`;
+  }
+
+  /** 첫 글쓰기 이용 안내 동의 시트 (Figma B-11/B-12) → Promise<boolean> (동의하면 true) */
+  function openAgreeSheet() {
+    const body = document.createElement("div");
+    const items = [
+      ["w_icon_comment_brand.svg", "서로 존중해요", "욕설·비방·혐오 표현은 숨김 처리돼요"],
+      ["w_icon_eye_off_brand.svg", "스포일러는 미리 알려주세요", '글쓰기에서 "스포일러 포함"을 켜주세요'],
+      ["w_icon_megaphone_brand.svg", "광고·사칭·개인정보 공유는 안 돼요", "위반하면 커뮤니티 이용이 제한될 수 있어요"],
+    ];
+    body.innerHTML = `
+      <div class="cmw-agree-list">${items.map(([icon, t, d]) => `
+        <div class="cmw-agree-item">
+          <span class="cmw-agree-icon"><img src="assets/cm/${icon}" alt="" /></span>
+          <span class="cmw-agree-text"><b>${esc(t)}</b><small>${esc(d)}</small></span>
+        </div>`).join("")}</div>
+      <a class="cmw-agree-more" href="community_guide.html">이용 안내 전체 보기 ›</a>
+      <button type="button" class="cmw-agree-check" aria-pressed="false">
+        <span class="cmw-checkbox"><img src="assets/cm/w_icon_check_white.svg" alt="" /></span>
+        이용 안내를 확인했고, 지킬게요
+      </button>
+      <div class="cmw-agree-cta">
+        <button type="button" class="cm-btn cm-btn--primary cm-btn--block cmw-agree-go" disabled>동의하고 시작하기</button>
+      </div>`;
+    const sheet = openSheet({ title: "커뮤니티 이용 안내", desc: "첫 글을 쓰기 전에 꼭 확인해 주세요", body, actions: false });
+    const check = body.querySelector(".cmw-agree-check");
+    const go = body.querySelector(".cmw-agree-go");
+    check.addEventListener("click", () => {
+      const on = !check.classList.contains("is-checked");
+      check.classList.toggle("is-checked", on);
+      check.setAttribute("aria-pressed", on ? "true" : "false");
+      go.disabled = !on;
+    });
+    go.addEventListener("click", () => {
+      set("agreed", true);
+      sheet.close("agreed");
+    });
+    return sheet.then((v) => v === "agreed");
   }
 
   /* ── 토스트 ────────────────────────────────────────── */
@@ -533,7 +590,7 @@
     addComment, updateComment, deleteComment, toggleCommentLike,
     reportPost, reportComment, block, unblock,
     fmtDate, fmtDateTime, fmtRelative, edited, esc, boardName,
-    avatarHTML, reactHTML, postCardHTML, bindFeed,
+    avatarHTML, reactHTML, postCardHTML, bindFeed, openPost, openAgreeSheet,
     toast, flash, consumeFlash, openSheet, dialog, qs,
   };
 

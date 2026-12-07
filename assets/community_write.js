@@ -314,47 +314,9 @@
 
   /* ── 첫 글쓰기 이용 안내 동의 (B-11 · B-12) ─────────────── */
   function openAgreeSheet() {
-    const body = document.createElement("div");
-    const items = [
-      ["w_icon_comment_brand.svg", "서로 존중해요", "욕설·비방·혐오 표현은 숨김 처리돼요"],
-      ["w_icon_eye_off_brand.svg", "스포일러는 미리 알려주세요", '글쓰기에서 "스포일러 포함"을 켜주세요'],
-      ["w_icon_megaphone_brand.svg", "광고·사칭·개인정보 공유는 안 돼요", "위반하면 커뮤니티 이용이 제한될 수 있어요"],
-    ];
-    body.innerHTML = `
-      <div class="cmw-agree-list">${items.map(([icon, t, d]) => `
-        <div class="cmw-agree-item">
-          <span class="cmw-agree-icon"><img src="assets/cm/${icon}" alt="" /></span>
-          <span class="cmw-agree-text"><b>${CM.esc(t)}</b><small>${CM.esc(d)}</small></span>
-        </div>`).join("")}</div>
-      <a class="cmw-agree-more" href="community_guide.html">이용 안내 전체 보기 ›</a>
-      <button type="button" class="cmw-agree-check" aria-pressed="false">
-        <span class="cmw-checkbox"><img src="assets/cm/w_icon_check_white.svg" alt="" /></span>
-        이용 안내를 확인했고, 지킬게요
-      </button>
-      <div class="cmw-agree-cta">
-        <button type="button" class="cm-btn cm-btn--primary cm-btn--block cmw-agree-go" disabled>동의하고 시작하기</button>
-      </div>`;
-    const sheet = CM.openSheet({
-      title: "커뮤니티 이용 안내",
-      desc: "첫 글을 쓰기 전에 꼭 확인해 주세요",
-      body,
-      actions: false,
-    });
-    const check = $(".cmw-agree-check", body);
-    const go = $(".cmw-agree-go", body);
-    check.addEventListener("click", () => {
-      const on = !check.classList.contains("is-checked");
-      check.classList.toggle("is-checked", on);
-      check.setAttribute("aria-pressed", on ? "true" : "false");
-      go.disabled = !on;
-    });
-    go.addEventListener("click", () => {
-      CM.set("agreed", true);
-      sheet.close("agreed");
-    });
     // 동의하지 않고 닫으면(딤 탭) 글쓰기에 들어가지 않고 돌아감
-    sheet.then((v) => {
-      if (v !== "agreed") leave();
+    CM.openAgreeSheet().then((ok) => {
+      if (!ok) leave();
     });
   }
 

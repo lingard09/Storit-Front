@@ -143,15 +143,17 @@
   });
   $(".cmm-hot-list").addEventListener("click", (e) => {
     const card = e.target.closest("[data-post]");
-    if (card) location.href = `community_post.html?id=${encodeURIComponent(card.dataset.post)}`;
+    if (card) CM.openPost(card.dataset.post);
   });
   CM.bindFeed(feed, () => {
     if (view.tab === "all") renderHot();
   });
 
   // 글쓰기 FAB: 진입한 게시판·카테고리가 기본 선택됨
-  $(".cmm-fab").addEventListener("click", () => {
+  $(".cmm-fab").addEventListener("click", async () => {
     if (window.CMMainHooks && window.CMMainHooks.beforeWrite && window.CMMainHooks.beforeWrite() === false) return;
+    // Figma B-11/B-12: 첫 글쓰기면 게시판 위에서 이용 안내 동의 → 동의하면 글쓰기로
+    if (!CM.state.agreed && !(await CM.openAgreeSheet())) return;
     const q = new URLSearchParams();
     if (view.tab !== "all") q.set("board", view.tab);
     if (view.cat) q.set("cat", view.cat);
