@@ -351,6 +351,10 @@ body > .mn-nav .mn-nav-item {
 body > .mn-nav .mn-nav-indicator {
   left: 50%;
   transform: translateX(-50%);
+  /* 바 높이(84×scale)와 같은 비율로 — 고정 70px 이면 작은 화면(scale<0.84)·가로 화면에서
+     바 아래로 밀려 안 보이고, 큰 화면에선 바닥에서 떠 보임 */
+  top: calc(70px * var(--frame-scale, 1));
+  width: calc(72px * var(--frame-scale, 1));
 }
 
 /* 공통 하단 스캘럽 장식(노란 원 띠)을 화면 전체 폭으로 확장.

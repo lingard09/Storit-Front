@@ -368,6 +368,9 @@
   font-size: 14px;
   line-height: 21px;
   font-weight: 700;
+  /* 프레임의 -0.02em 이 부모 글자 크기 기준 px(-0.27px)로 상속돼 14px 제목엔 덜 좁혀짐
+     → 자기 크기 기준으로 다시 지정. 샘플 최장 제목이 1px 넘쳐 말줄임되던 문제 해결 */
+  letter-spacing: -0.02em;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
