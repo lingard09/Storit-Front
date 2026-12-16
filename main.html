@@ -103,7 +103,6 @@
               src="assets/icon_cookie_lg.svg"
               alt=""
             />
-            <!-- 제목이 아래 뱃지의 가로 중앙에 오도록 한 묶음으로 (뱃지 폭이 상태마다 달라짐) -->
             <div class="mn-quizbar-today">
               <p class="mn-quizbar-title">오늘의 퀴즈</p>
               <span class="mn-quizbar-free">보유 하트 2/2</span>
@@ -433,7 +432,7 @@
       </div>
     </div>
 
-    <!-- 경험치 획득 모달 (body 레벨 — 프레임 밖 전체 화면 딤) -->
+    <!-- 경험치 획득 모달 (프레임 밖) -->
     <div class="mn-exp" hidden>
       <button
         type="button"
@@ -472,7 +471,7 @@
       </div>
     </div>
 
-    <!-- 레벨업 모달 (?levelup 프리뷰 / 레벨업 시) -->
+    <!-- 레벨업 모달 -->
     <div class="mn-levelup" hidden>
       <button
         type="button"
@@ -481,19 +480,19 @@
         aria-label="닫기"
       ></button>
       <div class="mn-levelup-card" role="dialog" aria-modal="true" aria-label="레벨 업">
-        <!-- 상단 컨페티 배경 (경험치 모달과 동일한 exp_bg.svg) -->
+        <!-- 상단 컨페티 배경 -->
         <img
           class="mn-levelup-green"
           src="assets/exp_bg.svg"
           alt=""
           aria-hidden="true"
         />
-        <!-- 경험치 모달과 동일한 보라 스캘럽 -->
+        <!-- 보라 스캘럽 -->
         <div class="mn-exp-scallop" aria-hidden="true">
           <span></span><span></span><span></span><span></span><span></span
           ><span></span>
         </div>
-        <!-- 경험치 모달과 동일한 닫기 버튼 -->
+        <!-- 닫기 버튼 -->
         <button
           type="button"
           class="mn-exp-close"
@@ -502,7 +501,7 @@
         >
           <img src="assets/icon_close.svg" alt="" />
         </button>
-        <!-- 캐릭터 + 양옆 쿠키 (쿠키는 5레벨 배수 달성 시에만 노출 — JS 가 표시/숨김) -->
+        <!-- 캐릭터 + 양옆 쿠키 (쿠키는 5레벨 배수 달성 시에만) -->
         <img
           class="mn-levelup-cookie mn-levelup-cookie--l"
           src="assets/levelup_cookie.svg"
@@ -520,7 +519,7 @@
         />
         <div class="mn-levelup-text">
           <h2 class="mn-levelup-title">레벨업 되었습니다!!!</h2>
-          <!-- 매 5레벨 달성 보너스 (JS 가 표시/숨김) -->
+          <!-- 5레벨 달성 보너스 -->
           <p class="mn-levelup-bonus" hidden>5레벨 달성 보너스 쿠키 1개 지급</p>
           <div class="mn-levelup-levels">
             <span class="mn-levelup-lv mn-levelup-lv--from">LV 8</span>

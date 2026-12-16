@@ -1,5 +1,5 @@
 (function () {
-  // ── 데이터 (백엔드 연동 시 교체) ─────────────────
+  // 데이터 (백엔드 연동 시 교체)
   const REWARDS = {
     available: [
       {
@@ -38,8 +38,7 @@
     { key: "done", label: "사용 완료" },
   ];
 
-  // 프리뷰 라우트: storage.html?empty → 사용 가능 보상이 없는 빈 상태 화면
-  // ("사용 가능한 보상이 없어요!"). 백엔드 연동 전 디자인 확인용.
+  // 프리뷰: storage.html?empty → 두 탭 모두 빈 상태
   const EMPTY_PREVIEW = new URLSearchParams(location.search).has("empty");
 
   const listEl = document.querySelector(".st-list");
@@ -69,7 +68,6 @@
 
   function render(tabKey) {
     const tab = TABS.find((t) => t.key === tabKey) || TABS[0];
-    // ?empty 프리뷰: 두 탭(사용 가능/사용 완료) 모두 비워 빈 상태로 렌더
     const items = EMPTY_PREVIEW ? [] : REWARDS[tab.key] || [];
 
     // 개수

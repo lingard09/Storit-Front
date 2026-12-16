@@ -1,4 +1,4 @@
-/* 스토릿 - 마이페이지 */
+/* 마이페이지 */
 
 .mp-page {
   display: flex;
@@ -22,7 +22,7 @@
   z-index: 1;
 }
 
-/* ── 헤더 ─────────────────────────────── */
+/* 헤더 */
 .mp-header {
   flex-shrink: 0;
   height: 60px;
@@ -56,14 +56,14 @@
   height: 25px;
 }
 
-/* ── 스크롤 영역 ──────────────────────── */
+/* 스크롤 영역 */
 .mp-scroll {
   flex: 1;
   overflow-y: auto;
   padding: 0 21px 100px;
 }
 
-/* ── 프로필 ───────────────────────────── */
+/* 프로필 */
 .mp-profile {
   display: flex;
   align-items: center;
@@ -76,7 +76,7 @@
   height: 77px;
   flex-shrink: 0;
   box-sizing: border-box;
-  padding: 12px; /* 크림 원이 아바타를 감싸도록 링 여백 */
+  padding: 12px;
   border-radius: 50%;
   background: var(--cta-bg);
   object-fit: contain;
@@ -176,7 +176,7 @@
   background: url("mp_ar_next.svg") center / contain no-repeat;
 }
 
-/* ── 카드 공통 ────────────────────────── */
+/* 카드 공통 */
 .mp-card {
   padding: 16px;
   background: #fff;
@@ -191,7 +191,7 @@
   color: #1f2937;
 }
 
-/* ── 나의 업적 ────────────────────────── */
+/* 나의 업적 */
 .mp-stats {
   margin-top: 16px;
   display: flex;
@@ -221,7 +221,7 @@
   color: rgba(136, 136, 128, 0.8);
 }
 
-/* ── 쿠키 내역 관리 ───────────────────── */
+/* 쿠키 내역 관리 */
 .mp-cookie {
   width: 100%;
   margin-top: 16px;
@@ -288,7 +288,7 @@
   background: url("mp_ar_chevron.svg") center / contain no-repeat;
 }
 
-/* ── 인생 웹툰 / 좋아하는 장르 ─────────── */
+/* 인생 웹툰 / 좋아하는 장르 */
 .mp-pref {
   margin-top: 16px;
   display: flex;
@@ -333,7 +333,7 @@
   color: #5d3300;
 }
 
-/* ── 내 보관함 / 내 퀴즈 ──────────────── */
+/* 내 보관함 / 내 퀴즈 */
 .mp-links {
   margin-top: 16px;
   display: flex;
@@ -381,7 +381,7 @@
   bottom: 13px;
   height: 35px;
   display: inline-flex;
-  align-items: center; /* 글자와 화살표의 세로 중앙(center-Y)을 일치시킴 */
+  align-items: center; /* 글자와 화살표의 세로 중앙을 맞춤 */
   justify-content: center;
   gap: 5px;
   border: 0;
@@ -397,17 +397,13 @@
   width: 5px;
   height: 9px;
   background: url("mp_ar_link.svg") center / contain no-repeat;
-  /* 글자와 화살표의 '시각적' 세로 중앙을 맞추는 보정.
-     flex align-items:center 는 박스만 맞추는데, 두 가지 이유로 잉크가 어긋난다.
-       1) 에셋: path 가 viewBox(0~9) 안에서 y −0.0625~8.7375 라 잉크 중심이 0.1625 위쪽
-       2) 폰트: Noto Sans KR 글자 잉크가 라인박스 중앙보다 약간 아래에 앉음
-     실제 화면(16배 확대)에서 잉크 중심을 재서 맞춘 값. */
+  /* 화살표와 글자가 눈에 보이는 중심끼리 맞도록 미세 보정 */
   position: relative;
   top: 0.78px;
 }
 
 
-/* ── EXP / 시즌 레벨 안내 모달 ─────────── */
+/* EXP / 시즌 레벨 안내 모달 */
 .mp-next {
   cursor: pointer;
 }
@@ -482,9 +478,7 @@
   border-radius: 4px;
   overflow: hidden;
 }
-/* 120px 고정폭이면 "레벨 달성 (최대 30)"(내용폭 96px 에 약 3px 부족)만 두 줄로 깨졌다.
-   nowrap 으로 한 줄을 보장하고, width 는 최소치로만 쓰이게 둔다(table-layout:auto 라
-   내용이 더 넓으면 그 열만 늘어남). 카드 안쪽 폭 290px 대비 여유가 충분하다. */
+/* 긴 항목이 두 줄로 깨지지 않게 nowrap */
 .mp-reward-table th,
 .mp-reward-table td {
   width: 120px;
@@ -507,7 +501,7 @@
   font-weight: 500;
 }
 
-/* ── 프로필 수정 바텀시트 ─────────────── */
+/* 프로필 수정 바텀시트 */
 .mp-edit-modal[hidden] {
   display: none;
 }
@@ -527,18 +521,15 @@
 .mp-edit-sheet {
   position: relative;
   z-index: 1;
-  /* 기기 화면 전체 폭 — 프레임이 --frame-scale 로 스케일되므로 렌더 폭이 실제
-     뷰포트 폭(100vw)이 되도록 역보정 (mn-iv-sheet 와 동일 방식).
-     모달 열림 시 has-open-modal 로 프레임 overflow:visible → 375 밖으로 확장 가능 */
-  /* +4px 는 서브픽셀 반올림 여유 — 딱 맞추면 가장자리 1~2px 이 비어 배경이 비친다
-     (넘치는 부분은 html{overflow:hidden} 이 잘라내므로 무해) */
+  /* 프레임 스케일을 역보정해 화면 전체 폭으로 */
+  /* +4px: 가장자리 틈 방지 */
   width: calc(100vw / var(--frame-scale, 1) + 4px);
   align-self: center;
   box-sizing: border-box;
-  margin-bottom: var(--sheet-pull); /* 뷰포트 바닥에 붙임(프레임 여백 보정) */
+  margin-bottom: var(--sheet-pull); /* 화면 바닥에 붙임 */
   padding: 0 10px 20px;
   background: #fff;
-  border-radius: 28px 28px 0 0; /* 전체 폭이므로 하단은 각지게 */
+  border-radius: 28px 28px 0 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -713,7 +704,7 @@
   cursor: not-allowed;
 }
 
-/* ── 선호 웹툰 장르 선택 바텀시트 ── */
+/* 선호 웹툰 장르 선택 바텀시트 */
 .mp-genre-modal {
   position: absolute;
   inset: 0;
@@ -733,16 +724,13 @@
 .mp-genre-sheet {
   position: relative;
   z-index: 1;
-  margin-bottom: var(--sheet-pull); /* 뷰포트 바닥에 붙임 */
-  /* 기기 화면 전체 폭 — 프레임이 --frame-scale 로 스케일되므로 렌더 폭이 실제
-     뷰포트 폭(100vw)이 되도록 역보정 (mn-iv-sheet 와 동일 방식).
-     모달 열림 시 has-open-modal 로 프레임 overflow:visible → 375 밖으로 확장 가능 */
-  /* +4px 는 서브픽셀 반올림 여유 — 딱 맞추면 가장자리 1~2px 이 비어 배경이 비친다
-     (넘치는 부분은 html{overflow:hidden} 이 잘라내므로 무해) */
+  margin-bottom: var(--sheet-pull); /* 화면 바닥에 붙임 */
+  /* 프레임 스케일을 역보정해 화면 전체 폭으로 */
+  /* +4px: 가장자리 틈 방지 */
   width: calc(100vw / var(--frame-scale, 1) + 4px);
   align-self: center;
   background: #fff;
-  border-radius: 28px 28px 0 0; /* 전체 폭이므로 하단은 각지게 */
+  border-radius: 28px 28px 0 0;
   padding: 0 0 20px;
   display: flex;
   flex-direction: column;
@@ -785,7 +773,7 @@
   margin: 8px 20px 4px;
   display: flex;
   flex-direction: column;
-  align-items: stretch; /* 각 행을 같은 폭으로 늘림 */
+  align-items: stretch; /* 각 행을 같은 폭으로 */
   gap: 11px;
 }
 .mp-genre-row {
@@ -811,7 +799,7 @@
   color: #fff;
 }
 
-/* ── 나의 인생 웹툰 바텀시트 ── */
+/* 나의 인생 웹툰 바텀시트 */
 .mp-webtoon-modal {
   position: absolute;
   inset: 0;
@@ -831,16 +819,13 @@
 .mp-webtoon-sheet {
   position: relative;
   z-index: 1;
-  margin-bottom: var(--sheet-pull); /* 뷰포트 바닥에 붙임 */
-  /* 기기 화면 전체 폭 — 프레임이 --frame-scale 로 스케일되므로 렌더 폭이 실제
-     뷰포트 폭(100vw)이 되도록 역보정 (mn-iv-sheet 와 동일 방식).
-     모달 열림 시 has-open-modal 로 프레임 overflow:visible → 375 밖으로 확장 가능 */
-  /* +4px 는 서브픽셀 반올림 여유 — 딱 맞추면 가장자리 1~2px 이 비어 배경이 비친다
-     (넘치는 부분은 html{overflow:hidden} 이 잘라내므로 무해) */
+  margin-bottom: var(--sheet-pull); /* 화면 바닥에 붙임 */
+  /* 프레임 스케일을 역보정해 화면 전체 폭으로 */
+  /* +4px: 가장자리 틈 방지 */
   width: calc(100vw / var(--frame-scale, 1) + 4px);
   align-self: center;
   background: #fff;
-  border-radius: 28px 28px 0 0; /* 전체 폭이므로 하단은 각지게 */
+  border-radius: 28px 28px 0 0;
   padding: 0 0 20px;
   display: flex;
   flex-direction: column;

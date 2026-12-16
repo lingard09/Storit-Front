@@ -6,7 +6,7 @@
       ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])
     );
 
-  // ── STEP 1: 초기 노출 웹툰 ────────────────────
+  // STEP 1: 초기 노출 웹툰
   // platform: 1~3 (플랫폼 아이콘) · genres: 장르 태그
   const WEBTOONS = [
     { title: "AI. 닥터", thumb: "assets/webtoon_ai_doctor.png", platform: 3, genres: ["의학", "드라마"] },
@@ -30,7 +30,7 @@
   let items = WEBTOONS.slice();
   let selectedTitle = null;
 
-  // ── 검증 필드 ─────────────────────────────────
+  // 검증 필드
   const episode = $(".qc-episode");
   const question = $(".qc-question");
   const correct = $(".qc-correct");
@@ -47,14 +47,14 @@
     );
   }
 
-  // ── 더 보기 화살표 / 끝이면 + ─────────────────
+  // 더 보기 화살표 / 끝이면 +
   const atEnd = () =>
     wrap.scrollLeft + wrap.clientWidth >= wrap.scrollWidth - 1;
   const syncBtn = () => {
     if (scrollBtn) scrollBtn.classList.toggle("is-plus", atEnd());
   };
 
-  // ── 웹툰 카드 렌더 ────────────────────────────
+  // 웹툰 카드 렌더
   function renderWebtoons() {
     wrap.innerHTML = items
       .map(
@@ -81,7 +81,7 @@
   wrap.addEventListener("scroll", syncBtn);
   window.addEventListener("resize", syncBtn);
 
-  // ── 웹툰 추가 검색 바텀시트 ───────────────────
+  // 웹툰 추가 검색 바텀시트
   const modal = $(".qc-search-modal");
   const searchInput = $(".qc-search-input");
   const resultsEl = $(".qc-search-results");
@@ -160,13 +160,13 @@
     });
   }
 
-  // ── 입력 검증 바인딩 ──────────────────────────
+  // 입력 검증 바인딩
   [episode, question, correct, ...wrongs].forEach((el) => {
     if (el) el.addEventListener("input", updateSubmit);
   });
   updateSubmit();
 
-  // ── 작성 중단 확인 팝업 ───────────────────────
+  // 작성 중단 확인 팝업
   // 뒤로가기 시 작성 내용이 있으면 확인, 없으면 바로 이동
   const backBtn = $(".qc-back");
   const leaveModal = $(".qc-leave-modal");
@@ -185,7 +185,7 @@
     if (goBtn) goBtn.addEventListener("click", () => (location.href = "myquiz.html"));
   }
 
-  // ── 등록 ──────────────────────────────────────
+  // 등록
   $("#qc-form").addEventListener("submit", (e) => {
     e.preventDefault();
     if (submit.disabled) return;

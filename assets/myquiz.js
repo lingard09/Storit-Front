@@ -2,13 +2,10 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
-  /* 프리뷰: 화면 상태를 파라미터로 지정 (main.html?hearts=N · result.html?score=N 과 동일한 용도)
-       myquiz.html?state=empty   → 등록한 퀴즈가 하나도 없는 초기 상태
-       myquiz.html?state=review  → 심사중 퀴즈 1개만 있는 상태 (아직 플레이 없음)
-       myquiz.html               → 기본 샘플(승인·심사중·반려 각 1개)
-     ?empty 는 ?state=empty 의 축약. 빈/대기 화면 렌더링은 원래 있던 분기를 그대로 타므로
-     데이터만 바꿔 끼우면 된다.
-     TODO: 백엔드 연동 시 이 프리뷰 분기는 제거 */
+  /* 프리뷰
+     myquiz.html?state=empty   등록한 퀴즈가 없는 상태 (?empty 와 동일)
+     myquiz.html?state=review  심사중 퀴즈 1개만 있는 상태
+     TODO: 백엔드 연동 시 제거 */
   const qs = new URLSearchParams(location.search);
   const state = qs.has("empty") ? "empty" : qs.get("state") || "";
 
@@ -22,7 +19,7 @@
     timeRank: "상위 0%",
   };
 
-  // ── 집계 통계 (백엔드 연동 시 API 응답으로 교체) ──
+  // 집계 통계 (백엔드 연동 시 API 응답으로 교체)
   const STATS =
     state === "empty" || state === "review"
       ? ZERO_STATS
@@ -35,7 +32,7 @@
           timeRank: "상위 41%",
         };
 
-  // ── 내 퀴즈 데이터 ────────────────────────────
+  // 내 퀴즈 데이터
   // status: "approved"(승인) · "review"(심사중) · "rejected"(반려)
   // 승인: plays/correct/time 지표 / 심사중·반려: date
   const SAMPLE = [
@@ -70,19 +67,17 @@
       <span>평균 ${esc(q.time)}</span>
     </div>`;
 
-  /* 안내 박스(mq-info)는 "유저 참여 현황" 섹션이 아직 보여줄 게 없을 때만 노출.
-     기준은 등록 여부가 아니라 '플레이 기록'이다 — 심사중 퀴즈만 있으면 등록은 됐어도
-     통계가 전부 0이라 안내가 계속 필요하다.
-     (.mq-info 는 display:flex 라 hidden 속성이 안 먹혀 인라인 display 로 숨김) */
+  /* 안내 박스는 플레이 기록이 없을 때만 노출 (등록 여부가 아님).
+     .mq-info 는 display:flex 라 hidden 대신 인라인 display 로 숨긴다. */
   const hasPlays = QUIZZES.some((q) => (q.plays || 0) > 0);
   const infoEl = $(".mq-info");
   if (infoEl && hasPlays) infoEl.style.display = "none";
 
-  // ── 등록퀴즈 통계 ─────────────────────────────
+  // 등록퀴즈 통계
   $(".mq-reg-v").textContent = `${QUIZZES.length}개`;
   $(".mq-reg-sub").textContent = `심사중 ${countBy("review")}개`;
 
-  // ── 총 플레이 수 / 정답률 / 풀이 시간 ─────────
+  // 총 플레이 수 / 정답률 / 풀이 시간
   $(".mq-plays-v").textContent = `${STATS.plays} 회`;
   const d = STATS.playsDelta;
   $(".mq-plays-sub").innerHTML =
@@ -94,7 +89,7 @@
   $(".mq-time-v").textContent = STATS.avgTime;
   $(".mq-time-sub").textContent = STATS.timeRank;
 
-  // ── 필터 카운트 ───────────────────────────────
+  // 필터 카운트
   const counts = {
     all: QUIZZES.length,
     approved: countBy("approved"),
@@ -107,7 +102,7 @@
     if (n) n.textContent = counts[btn.dataset.filter] ?? 0;
   });
 
-  // ── 목록 아이템 카드 ──────────────────────────
+  // 목록 아이템 카드
   function quizCard(q) {
     const s = STATUS[q.status] || STATUS.review;
     const meta =
@@ -126,7 +121,7 @@
       </div>`;
   }
 
-  // ── 가장 많이 풀린 퀴즈 ───────────────────────
+  // 가장 많이 풀린 퀴즈
   const top = $(".mq-top");
   const emptyTop = (title, desc, img, w, h, btn) => `
     <div class="mq-empty">
@@ -167,7 +162,7 @@
       </div>`;
   }
 
-  // ── 내 퀴즈 목록 ──────────────────────────────
+  // 내 퀴즈 목록
   const listEl = $(".mq-list");
   function renderList(filter) {
     const items =
@@ -208,7 +203,7 @@
   });
   renderList("all");
 
-  // ── 퀴즈 만들기 (배너 버튼 · FAB) ──────────────
+  // 퀴즈 만들기 (배너 버튼 · FAB)
   $$(".mq-create").forEach((el) => {
     el.addEventListener("click", () => {
       location.href = "quizcreate.html";

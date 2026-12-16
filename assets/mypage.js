@@ -1,5 +1,5 @@
 (function () {
-  // ── 샘플 데이터 (백엔드 연동 시 API 응답으로 교체) ──
+  // 샘플 데이터 (백엔드 연동 시 API 응답으로 교체)
   // 값이 비어있으면(null/"") 빈 상태 문구를 유지한다.
   const FILLED = {
     name: "감자도리",
@@ -34,7 +34,7 @@
     quizCount: 0,
   };
 
-  // 프리뷰 라우트: mypage.html?init → 신규 가입 직후 초기 화면
+  // 프리뷰: mypage.html?init → 신규 가입 직후 화면
   const INIT_PREVIEW = new URLSearchParams(location.search).has("init");
   const DATA = INIT_PREVIEW ? INITIAL : FILLED;
 
@@ -52,7 +52,7 @@
   set($(".mp-exp-pct"), `${DATA.expPercent || 0}%`);
   set($(".mp-next-exp"), `${DATA.nextExp} EXP`);
 
-  // 나의 업적 (라벨 기준 매핑 — HTML 순서가 바뀌어도 안전)
+  // 나의 업적 (라벨 기준으로 매핑)
   const a = DATA.achievements;
   const achMap = {
     "최고 랭킹": a.rank,
@@ -87,7 +87,7 @@
   if (linkDescs[1])
     linkDescs[1].innerHTML = `퀴즈 심사 결과<br />확인 ${DATA.quizCount}건`;
 
-  // ── EXP / 시즌 레벨 안내 모달 ────────────────────
+  // EXP / 시즌 레벨 안내 모달
   const nextEl = $(".mp-next");
   const expModal = $(".mp-modal");
   if (nextEl && expModal) {
@@ -112,7 +112,7 @@
   let openGenreModal = null;
   let openWebtoonModal = null;
 
-  // ── 프로필 수정 바텀시트 (아바타 순서 = 회원가입과 동일) ──
+  // 프로필 수정 바텀시트 (아바타 순서 = 회원가입과 동일)
   const editBtn = $(".mp-edit");
   const editModal = $(".mp-edit-modal");
   const editGrid = $(".mp-edit-grid");
@@ -129,7 +129,7 @@
     const pageSrc = pageAvatar ? pageAvatar.getAttribute("src") : null;
     let selectedSrc = inList(pageSrc) ? pageSrc : AVATARS[0];
 
-    // ── 닉네임 유효성 검사 ──
+    // 닉네임 유효성 검사
     const nameInput = $(".mp-edit-name");
     const nameDivider = editModal.querySelector(".mp-edit-divider");
     const nameError = $(".mp-edit-error");
@@ -137,7 +137,7 @@
     // 데모: 이미 사용 중인 닉네임 (백엔드 중복 확인으로 교체)
     const TAKEN = ["김철수", "이영희", "베이커리왕", "쿠키몬스터", "막시무스"];
     const NAME_RE = /^[가-힣a-zA-Z0-9]{2,10}$/; // 특수문자 제외 2~10자
-    // 검증: 유효하면 true. 오류 시 빨간 문구 + 저장 비활성.
+    // 유효하면 true. 오류 시 문구 표시 + 저장 비활성
     const validateName = () => {
       if (!nameInput) return true;
       const v = nameInput.value.trim();
@@ -207,7 +207,6 @@
         if (nameInput && pageName)
           pageName.textContent = nameInput.value.trim();
         editModal.hidden = true;
-        // 수정하기 → 마이페이지로 돌아옴 (체이닝 없음)
       });
     }
 
@@ -219,7 +218,7 @@
     });
   }
 
-  // ── 선호 웹툰 장르 선택 바텀시트 (최대 3개) ──
+  // 선호 웹툰 장르 선택 바텀시트 (최대 3개)
   const genreModal = $(".mp-genre-modal");
   const genreGrid = $(".mp-genre-grid");
   if (genreModal && genreGrid) {
@@ -244,7 +243,7 @@
       "SF",
       "히어로",
     ];
-    const ROWS = [3, 4, 4, 4, 4]; // 한 줄에 3/4/4/4/4개
+    const ROWS = [3, 4, 4, 4, 4];
     const MAX_GENRE = 3;
     let gi = 0;
     genreGrid.innerHTML = ROWS.map((n) => {
@@ -300,7 +299,6 @@
         if (genrePref)
           genrePref.textContent = vals.length ? vals.join(", ") : "설정하기";
         genreModal.hidden = true;
-        // 수정하기 → 마이페이지로 돌아옴 (체이닝 없음)
       });
     }
 
@@ -312,7 +310,7 @@
     });
   }
 
-  // ── 나의 인생 웹툰 바텀시트 ──
+  // 나의 인생 웹툰 바텀시트
   const webtoonModal = $(".mp-webtoon-modal");
   if (webtoonModal) {
     const webtoonInput = $(".mp-webtoon-name");

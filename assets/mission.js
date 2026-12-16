@@ -1,17 +1,15 @@
 /**
- * 스토릿 - 오늘의 미션
- * 미션 카드 "바로가기" 버튼 동작.
- *   · 개발/데모: 누르면 해당 카드가 완료 상태로 전환(진행바 채움 + N/N + 완료 패널).
- *   · 출시(PRODUCTION=true): 실제 미션 화면(홈)으로 이동.
+ * 오늘의 미션
+ * PRODUCTION=false(데모): 바로가기를 누르면 해당 카드가 완료 상태로 바뀐다.
+ * PRODUCTION=true: 실제 미션 화면(홈)으로 이동한다.
  */
 (function () {
-  // 출시 시 true 로 바꾸면 바로가기 → 홈화면 이동
   const PRODUCTION = false;
   const HOME_URL = "main.html";
 
-  // ── 오늘 이미 쿠키를 구웠으면 "이미 구웠어요" 상태로 ──
-  // (쿠키 획득 완료 화면 도달 시 cookie_reward.js 가 오늘 날짜를 기록)
-  // 테스트: URL 파라미터 ?baked=1 (이미 구움) / ?baked=0 (일반) 로 강제 미리보기 가능.
+  // 오늘 이미 쿠키를 구웠으면 "이미 구웠어요" 상태로
+  // 쿠키 획득 완료 화면에서 cookie_reward.js 가 오늘 날짜를 기록한다
+  // 프리뷰: ?baked=1 (이미 구움) / ?baked=0 (일반)
   function today() {
     return new Date().toISOString().slice(0, 10);
   }
@@ -79,8 +77,7 @@
         '<span class="ms-done"><img src="assets/icon_check_green.svg" alt="" />완료</span>';
     }
 
-    // 대응하는 재료 원도 완료 표시 → ms-ingredients 진척도 상승
-    // (카드 순서 = 재료 원 순서: 버터·밀가루·우유·설탕·초콜릿)
+    // 대응하는 재료 원도 완료 표시 (카드 순서 = 재료 순서)
     const cards = Array.from(document.querySelectorAll(".ms-card"));
     const circle = document.querySelectorAll(".ms-ing-circle")[cards.indexOf(card)];
     if (circle) {
@@ -89,9 +86,8 @@
     }
     updateIngProgress();
 
-    // 재료 5개 모두 수집 완료 → 완료 페이지로 이동.
-    // 쿠키는 여기서 지급하지 않고 "대기"만 걸어둔다.
-    // 실제 지급은 "쿠키 획득 완료(cookie_reward)" 화면 도달 시에만 이뤄짐.
+    // 재료 5개를 모두 모으면 완료 페이지로 이동
+    // 쿠키는 여기서 지급하지 않고 대기 플래그만 설정한다 (지급은 cookie_reward 화면)
     if (document.querySelectorAll(".ms-card-status.is-todo").length === 0) {
       localStorage.setItem("storit.mission.rewardPending", "1");
       setTimeout(() => {
@@ -100,8 +96,8 @@
     }
   }
 
-  // ── 재료 진척도 유틸 ─────────────────────────────
-  // 재료 원에 완료 체크 배지 추가 (isBaked 블록과 동일한 마크업)
+  // 재료 진척도 유틸
+  // 재료 원에 완료 체크 배지 추가
   function addIngCheck(circle) {
     if (circle.querySelector(".ms-ing-check")) return;
     const chk = document.createElement("span");

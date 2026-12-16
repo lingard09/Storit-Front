@@ -1,4 +1,4 @@
-/* 스토릿 - 퀴즈 만들기 */
+/* 퀴즈 만들기 */
 
 .qc-page {
   display: flex;
@@ -21,7 +21,7 @@
   z-index: 1;
 }
 
-/* ── 헤더 ─────────────────────────────── */
+/* 헤더 */
 .qc-header {
   flex-shrink: 0;
   height: 60px;
@@ -56,7 +56,7 @@
   margin-right: 40px;
 }
 
-/* ── 본문 ─────────────────────────────── */
+/* 본문 */
 .qc-scroll {
   flex: 1;
   overflow-y: auto;
@@ -172,7 +172,7 @@
   text-overflow: ellipsis;
 }
 
-/* 선택 시 나머지는 적당히 투명하게 */
+/* 선택 시 나머지는 흐리게 */
 .qc-webtoons.has-selection .qc-webtoon:not(.is-selected) {
   opacity: 0.4;
 }
@@ -278,7 +278,7 @@
   color: #1c1000;
 }
 
-/* ── 웹툰 추가 검색 바텀시트 ───────────── */
+/* 웹툰 추가 검색 바텀시트 */
 .qc-search-modal {
   position: absolute;
   inset: 0;
@@ -298,20 +298,17 @@
 .qc-search-sheet {
   position: relative;
   z-index: 1;
-  margin-bottom: var(--sheet-pull); /* 뷰포트 바닥에 붙임 */
+  margin-bottom: var(--sheet-pull); /* 화면 바닥에 붙임 */
   display: flex;
   flex-direction: column;
   max-height: 72%;
   padding: 0 20px 24px;
-  /* 기기 화면 전체 폭 — 프레임이 --frame-scale 로 스케일되므로 렌더 폭이 실제
-     뷰포트 폭(100vw)이 되도록 역보정 (mn-iv-sheet 와 동일 방식).
-     모달 열림 시 has-open-modal 로 프레임 overflow:visible → 375 밖으로 확장 가능 */
-  /* +4px 는 서브픽셀 반올림 여유 — 딱 맞추면 가장자리 1~2px 이 비어 배경이 비친다
-     (넘치는 부분은 html{overflow:hidden} 이 잘라내므로 무해) */
+  /* 프레임 스케일을 역보정해 화면 전체 폭으로 */
+  /* +4px: 가장자리 틈 방지 */
   width: calc(100vw / var(--frame-scale, 1) + 4px);
   align-self: center;
   background: #fff;
-  border-radius: 28px 28px 0 0; /* 전체 폭이므로 하단은 각지게 */
+  border-radius: 28px 28px 0 0;
 }
 .qc-search-handle {
   align-self: center;
@@ -458,7 +455,7 @@
   cursor: not-allowed;
 }
 
-/* ── 작성 중단 확인 팝업 ───────────────── */
+/* 작성 중단 확인 팝업 */
 .qc-leave-modal {
   position: absolute;
   inset: 0;
@@ -555,7 +552,7 @@
   color: #ef9f27;
 }
 
-/* ── 등록 버튼 ─────────────────────────── */
+/* 등록 버튼 */
 .qc-bar {
   flex-shrink: 0;
   padding: 12px 20px 20px;

@@ -1,4 +1,4 @@
-/* 스토릿 - 환경설정 */
+/* 환경설정 */
 
 .se-page {
   display: flex;
@@ -22,7 +22,7 @@
   z-index: 1;
 }
 
-/* ── 헤더 ─────────────────────────────── */
+/* 헤더 */
 .se-header {
   flex-shrink: 0;
   height: 60px;
@@ -55,7 +55,7 @@
   margin-right: 40px;
 }
 
-/* ── 본문 ─────────────────────────────── */
+/* 본문 */
 .se-scroll {
   flex: 1;
   overflow-y: auto;
@@ -78,7 +78,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 0 10px 12px; /* se-link 과 동일한 좌측 들여쓰기 */
+  padding: 10px 0 10px 12px; /* se-link 와 같은 들여쓰기 */
 }
 .se-row-label {
   font-size: 14px;
@@ -123,12 +123,12 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 0 10px 12px; /* 섹션 제목 대비 좌측 들여쓰기 */
+  padding: 10px 0 10px 12px;
   border: 0;
   background: none;
   cursor: pointer;
   text-align: left;
-  font-family: inherit; /* 버튼은 폰트 상속 안 함 → 본문(Noto Sans KR) 강제. se-row 라벨과 두께 통일 */
+  font-family: inherit; /* 버튼은 폰트를 상속하지 않음 */
 }
 .se-link-label {
   font-size: 14px;
@@ -136,8 +136,7 @@
   line-height: 20px;
   color: #3d2000;
 }
-/* 행 이동 화살표. 에셋(15x15)은 도형이 박스를 넘겨 그려지고 clip 으로 잘린 형태라
-   박스를 15x15 그대로 두어야 시안과 같은 모양이 나온다. */
+/* 행 이동 화살표 (에셋이 잘린 형태라 15x15 유지) */
 .se-chevron {
   width: 15px;
   height: 15px;
@@ -145,7 +144,7 @@
   background: url("se_arrow.svg") center / contain no-repeat;
 }
 
-/* 기기 알림 권한 행만 별도 화살표 — 에셋 자체가 12x19 (도형이 박스를 꽉 채움) */
+/* 기기 알림 권한 화살표 */
 .se-perm .se-chevron {
   width: 12px;
   height: 19px;
@@ -159,15 +158,15 @@
   font-size: 14px;
   font-weight: 700;
   line-height: 20px;
-  color: rgba(136, 136, 128, 0.8); /* OFF 기본 회색 */
+  color: rgba(136, 136, 128, 0.8); /* OFF */
 }
 .se-perm.is-on .se-perm-status {
-  color: #3d2000; /* ON 진한색 */
+  color: #3d2000; /* ON */
 }
 
 /* 안내 문구 */
 .se-help {
-  margin: 5px 0 15px 12px; /* 다른 행들과 동일한 좌측 들여쓰기 */
+  margin: 5px 0 15px 12px;
   font-size: 10px;
   font-weight: 700;
   line-height: 14px;
@@ -192,7 +191,7 @@
 
 /* 앱 버전 (하단 고정) */
 .se-version {
-  padding: 10px 0 0 12px; /* 기타 섹션 링크들과 동일한 좌측 들여쓰기 */
+  padding: 10px 0 0 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -210,12 +209,11 @@
   color: rgba(136, 136, 128, 0.8);
 }
 
-/* ── 하단 스캘럽 장식 (콘텐츠 끝에 위치, 스크롤과 함께 이동) ── */
+/* 하단 스캘럽 장식 (스크롤과 함께 이동) */
 .se-scallop {
   position: relative;
   flex-shrink: 0;
-  /* margin-top:auto 로 남은 공간을 밀어 페이지 아랫변에 고정.
-     좌우(24px)·하단(20px) 패딩을 상쇄해 프레임 가장자리까지 확장 */
+  /* 페이지 아랫변에 고정하고, 패딩을 상쇄해 가장자리까지 확장 */
   margin: auto -24px -20px;
   height: 57px;
   overflow: hidden;
@@ -239,7 +237,7 @@
   margin-left: -22.2px;
 }
 
-/* ── 로그아웃 확인 모달 ─────────────────── */
+/* 로그아웃 확인 모달 */
 .se-logout-modal {
   position: absolute;
   inset: 0;

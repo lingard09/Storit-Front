@@ -1,6 +1,6 @@
-/* 스토릿 - 환영 화면 */
+/* 환영 화면 */
 
-/* 배경: 화면 전체를 채우는 별도 레이어 (컴포넌트와 분리, 선명하게 cover) */
+/* 배경: 화면 전체를 채우는 별도 레이어 */
 body::before {
   content: "";
   position: fixed;
@@ -10,16 +10,16 @@ body::before {
 }
 
 .wc-page {
-  background: transparent; /* 배경은 body::before가 담당 → 프레임은 투명 */
-  z-index: 2; /* 말풍선·텍스트·마스코트가 연기(z:1) 위에 (base .frame z:1 재정의) */
+  background: transparent; /* 배경은 body::before 가 담당 */
+  z-index: 2; /* 연기(z:1) 위 */
 }
 
-/* 배경: 이제 body::before 전체 레이어가 담당하므로 프레임 내부 이미지는 숨김 */
+/* body::before 가 담당하므로 프레임 내부 이미지는 숨김 */
 .wc-bg {
   display: none;
 }
 
-/* 로고 그룹 (Figma: 252.02 @ 66, 197, gap 20 — 로고가 위) */
+/* 로고 그룹 */
 .wc-brand {
   position: absolute;
   left: 66px;
@@ -49,7 +49,7 @@ body::before {
   animation: wc-headline-in 360ms ease 0ms forwards;
 }
 
-/* 말풍선 (Figma: 그룹 243x130 @ 70, 440 / 이미지 290x185 @ -23, -42) */
+/* 말풍선 */
 .wc-bubble {
   position: absolute;
   left: 47px;
@@ -64,8 +64,7 @@ body::before {
 
 .wc-bubble-text {
   position: absolute;
-  /* 페이지(프레임 375) 기준 수평 중앙. left/right:0 + text-align:center 라
-     이름 길이와 무관하게 항상 페이지 정중앙에 정렬. */
+  /* 이름 길이와 무관하게 항상 가운데 정렬 */
   left: 0;
   right: 0;
   top: 475px;
@@ -84,7 +83,7 @@ body::before {
   color: var(--orange);
 }
 
-/* 마스코트 (Figma: 115x159 @ 248, 520) */
+/* 마스코트 */
 .wc-mascot {
   position: absolute;
   left: 248px;
@@ -96,7 +95,7 @@ body::before {
   animation: wc-fade-up 520ms ease 620ms forwards;
 }
 
-/* CTA (Figma: 320x56 @ top 672, 갈색) */
+/* CTA */
 .wc-cta {
   position: absolute;
   left: 50%;
@@ -119,19 +118,18 @@ body::before {
   animation: wc-cta-in 360ms ease 950ms forwards;
 }
 
-/* ── 오븐 연기 (진입 시 1회 피어올랐다 사라짐) ──
-   프레임 밖 화면 전체 레이어 → 배경 오븐과 같은 좌표계 (작은/특이 비율에서도 안 갇힘) */
+/* 오븐 연기: 진입 시 1회 피어올랐다 사라짐 (프레임 밖 화면 전체 레이어) */
 .wc-smokes {
   position: fixed;
   inset: 0;
-  z-index: 1; /* 배경(body::before z:0) 위, 로고·말풍선(frame z:2) 아래 */
+  z-index: 1; /* 배경 위, 로고·말풍선 아래 */
   overflow: hidden;
   pointer-events: none;
 }
 
 .wc-smoke {
   position: absolute;
-  /* 뷰포트 중앙-하단(오븐 부근) 기준 */
+  /* 화면 중앙 하단(오븐 부근) 기준 */
   left: 50%;
   bottom: var(--yb);
   margin-left: calc(var(--mx) - var(--w) / 2);
@@ -140,11 +138,11 @@ body::before {
   opacity: 0;
   transform-origin: 50% 100%;
   will-change: transform, opacity;
-  /* 1회성 상승 (forwards) → 끝나면 opacity 0 으로 사라짐 */
+  /* 1회 재생 후 사라짐 */
   animation: wc-smoke-rise 1850ms ease-out var(--delay) forwards;
 }
 
-/* 각 뭉치마다 중앙 오프셋·바닥거리·크기 다르게, 시작시점만 스태거 → 뭉게뭉게 한 번 피어오름 */
+/* 뭉치마다 위치·크기·시작 시점을 다르게 */
 .wc-smoke:nth-child(1) { --mx: -60px;  --yb: 40%; --w: 440px; --delay: 0ms; }
 .wc-smoke:nth-child(2) { --mx: 70px;   --yb: 44%; --w: 400px; --delay: 160ms; }
 .wc-smoke:nth-child(3) { --mx: -120px; --yb: 46%; --w: 470px; --delay: 320ms; }
@@ -152,7 +150,6 @@ body::before {
 .wc-smoke:nth-child(5) { --mx: 60px;   --yb: 30%; --w: 380px; --delay: 640ms; }
 .wc-smoke:nth-child(6) { --mx: 0px;    --yb: 50%; --w: 455px; --delay: 800ms; }
 
-/* 피어올랐다가 완전히 사라짐 (참고본 auth-welcome-smoke-rise 와 동일 구조) */
 @keyframes wc-smoke-rise {
   0% {
     opacity: 0;
@@ -171,7 +168,7 @@ body::before {
   }
 }
 
-/* ── 진입 애니메이션 (userInfo → welcome staged 시퀀스) ────── */
+/* 진입 애니메이션 */
 @keyframes wc-headline-in {
   to {
     opacity: 1;
@@ -193,7 +190,7 @@ body::before {
   }
 }
 
-/* CTA 는 가로 중앙정렬(translateX(-50%)) 유지한 채 아래에서 올라옴 */
+/* 가로 중앙 정렬을 유지한 채 아래에서 올라옴 */
 @keyframes wc-cta-in {
   from {
     opacity: 0;
@@ -206,7 +203,7 @@ body::before {
   }
 }
 
-/* 모션 최소화 설정 존중 — 애니메이션 없이 즉시 표시 */
+/* 모션 최소화 설정 존중 */
 @media (prefers-reduced-motion: reduce) {
   .wc-tagline,
   .wc-bubble,

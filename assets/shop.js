@@ -1,7 +1,6 @@
 (function () {
-  // ── 데이터 (백엔드 연동 시 교체) ─────────────────
-  // iconOn: 활성(선택) 시 아이콘. 내부가 닫힌 외곽선 아이콘은 네거티브(갈색 채움+크림 디테일)
-  // 버전을 쓰고, 그 외(채움형·열린 외곽선)는 원본 유지.
+  // 데이터 (백엔드 연동 시 교체)
+  // iconOn: 선택 시 아이콘
   const CATEGORIES = [
     { key: "all", label: "전체", icon: "assets/icon_cat_all.svg", iconOn: "assets/icon_cat_all_active.svg" },
     { key: "voucher", label: "상품권", icon: "assets/icon_cat_coupon.svg", iconOn: "assets/icon_cat_coupon_active.svg" },
@@ -33,7 +32,7 @@
   const catsEl = document.querySelector(".sh-cats");
   if (catsEl) {
     catsEl.innerHTML = CATEGORIES.map((c, i) => {
-      // CSS 변수의 url()은 이를 사용하는 shop.css(assets/) 기준으로 해석되므로 assets/ 접두사 제거
+      // url() 은 shop.css(assets/) 기준으로 해석되므로 assets/ 접두사 제거
       const ico = c.icon
         ? `<span class="sh-cat-ico" style="--ico:url('${c.icon.replace("assets/", "")}');--ico-on:url('${(c.iconOn || c.icon).replace("assets/", "")}')"></span>`
         : `<span class="sh-cat-emoji">${c.emoji}</span>`;

@@ -1,5 +1,5 @@
 /**
- * 스토릿 - 유저 정보 입력
+ * 유저 정보 입력
  *  - 닉네임 / 출생연도: 필수
  *  - 성별: 선택 (다시 누르면 해제)
  *  - 필수 항목이 모두 유효해야 [다음] 활성화
@@ -20,7 +20,7 @@
     return /^\d{4}$/.test(v) && n >= MIN_YEAR && n <= MAX_YEAR;
   }
 
-  /* ── 닉네임 검증 ─────────────────────────── */
+  /* 닉네임 검증 */
   const nickMsg = document.querySelector(".ui-nick-msg");
 
   // 2~10자, 한글·영문·숫자만 (특수문자·공백 불가)
@@ -60,7 +60,7 @@
     sync();
   });
 
-  /* ── 출생연도 설정 모달 (휠 피커) ─────────── */
+  /* 출생연도 설정 모달 (휠 피커) */
   const byModal = document.querySelector(".by-modal");
   if (byModal) {
     const list = byModal.querySelector(".by-list");
@@ -145,7 +145,7 @@
     });
   });
 
-  /* ── 알림 권한 모달 ─────────────────────── */
+  /* 알림 권한 모달 */
   const ntModal = document.querySelector(".nt-modal");
 
   function collect() {
@@ -205,7 +205,7 @@
 
   sync();
 
-  /* ── 프로필 설정 모달 ────────────────────── */
+  /* 프로필 설정 모달 */
   const modal = document.querySelector(".ui-modal");
   const openBtn = document.querySelector(".ui-badge-edit");
   if (!modal || !openBtn) return;

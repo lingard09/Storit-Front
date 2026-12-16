@@ -1,6 +1,6 @@
-/* 스토릿 - 쿠키 완성 (baking.css 헤더/제목 + loading.css 배경 재사용) */
+/* 쿠키 완성 (baking.css, loading.css 재사용) */
 
-/* 오븐 창 안 완성 쿠키 (onboarding1 ob-cookie 와 동일 위치) */
+/* 오븐 창 안 완성 쿠키 */
 .cc-cookie {
   position: absolute;
   left: 151px;
@@ -9,7 +9,7 @@
   height: 81px;
 }
 
-/* 완성된 쿠키를 든 셰프 마스코트 (Figma: 150x225 @ 202,482 → 우하단) */
+/* 쿠키를 든 셰프 마스코트 */
 .cc-mascot {
   position: absolute;
   right: 22px;
@@ -18,7 +18,7 @@
   height: 203px;
 }
 
-/* 말풍선 (기존 에셋 speech_bubble.svg) + 텍스트 오버레이 — onboarding1 과 동일 위치 */
+/* 말풍선 */
 .cc-bubble {
   position: absolute;
   left: 66px;

@@ -1,16 +1,16 @@
-/* 스토릿 - 이용약관 (공통 시트는 sheet.css) */
+/* 이용약관 (공통 시트는 sheet.css) */
 
-/* 시트 (Figma: top 16, 상단 라운드 20) */
+/* 시트 */
 
 /* 헤더 */
 
-/* 아이콘 24x24 @ 9, 13 (Figma 좌표) */
+/* 아이콘 */
 
-/* 헤더 타이틀 (Figma: 272x22 @ 50, 19) */
+/* 헤더 타이틀 */
 
-/* ── 약관 전문 페이지 ────────────────────── */
+/* 약관 전문 페이지 */
 
-/* 스크롤 영역 (Figma: 324 @ 24, 78 — CTA 위까지) */
+/* 스크롤 영역 */
 .terms-doc {
   position: absolute;
   left: 24px;
@@ -41,7 +41,7 @@
   margin-top: 18px;
 }
 
-/* 제목 블록 (Figma: 194 @ 31, 97) */
+/* 제목 블록 */
 .terms-heading {
   position: absolute;
   left: 31px;
@@ -64,11 +64,11 @@
   font-weight: 700;
   line-height: 20px;
   color: var(--muted);
-  /* 컨테이너(194px)보다 길어 자동 줄바꿈되므로, <br> 위치에서만 끊기도록 */
+  /* 줄바꿈은 <br> 위치에서만 */
   white-space: nowrap;
 }
 
-/* 전체 동의 (Figma: 320 @ 22, 250) */
+/* 전체 동의 */
 .terms-all {
   position: absolute;
   left: 22px;
@@ -89,7 +89,7 @@
   color: var(--bg);
 }
 
-/* 개별 약관 목록 (Figma: 320 @ 22, 304) */
+/* 개별 약관 목록 */
 .terms-list {
   position: absolute;
   left: 22px;
@@ -122,7 +122,7 @@
   text-align: left;
 }
 
-/* 체크박스 25x25. 미체크: 뮤트 회색 ✓ / 체크: 체크마크 색이 #3D2000 으로 */
+/* 체크박스 */
 .terms-check {
   flex-shrink: 0;
   width: 25px;
@@ -130,7 +130,7 @@
   color: var(--muted);
   opacity: 0.4;
 }
-/* 원 없는 filled ✓ (터미널 인라인 SVG) — fill 이 currentColor 따라감 */
+/* 인라인 SVG (fill 이 currentColor 를 따름) */
 .terms-check svg {
   display: block;
   width: 100%;
@@ -138,14 +138,14 @@
   fill: currentColor;
   stroke: none;
 }
-/* 체크 시: 체크마크 자체 색만 #3D2000 으로 (배경 없음) */
+/* 체크 시 색상 */
 .terms-all.is-checked .terms-check,
 .terms-row.is-checked .terms-check {
   color: var(--brown-800);
   opacity: 1;
 }
 
-/* 체크 시: 라벨 · 체크 · 더보기 모두 #3D2000 */
+/* 체크 시: 라벨·더보기도 같은 색 */
 .terms-all.is-checked,
 .terms-row.is-checked .terms-row-main,
 .terms-row.is-checked .terms-more {
@@ -172,15 +172,13 @@
 /* 하단 CTA */
 
 /* 필수 약관 동의 완료 시 */
-/* 필수 약관 미충족 시: 비활성(눌러도 이동 안 함) — 커서로 표시 */
+/* 필수 약관 미충족 시 비활성 */
 .terms-cta:not(.is-active) {
   cursor: not-allowed;
 }
 
-/* ═══ 전체 폭 문서 페이지 (이용약관·개인정보처리방침 등) ═══════════════
-   .terms-doc 를 가진 상세 페이지(terms-service/privacy/age/marketing)만 대상.
-   접속 기기 폭에 맞춰 시트가 화면 너비로 유동 — 좌 24px / 우 27px 패딩만 유지.
-   (375 고정 프레임 스케일을 해제하고 뷰포트 전체를 사용) */
+/* 전체 폭 문서 페이지 (.terms-doc: 약관 상세)
+   프레임 스케일을 해제하고 시트를 화면 너비에 맞춘다. */
 body:has(.terms-doc) .frame {
   transform: none;
   width: 100%;
@@ -193,8 +191,7 @@ body:has(.terms-doc) .terms-sheet {
   right: 0;
   width: auto;
 }
-/* 헤더 타이틀 화면 중앙 정렬. 전체 폭이라 뒤로가기 버튼 위를 덮으므로
-   pointer-events:none 로 클릭이 버튼에 통과되게 함(타이틀은 장식 텍스트). */
+/* 헤더 타이틀 중앙 정렬. 뒤로가기 버튼을 덮으므로 pointer-events:none */
 body:has(.terms-doc) .terms-header-title {
   left: 0;
   right: 0;
@@ -202,7 +199,7 @@ body:has(.terms-doc) .terms-header-title {
   padding: 0 50px;
   pointer-events: none;
 }
-/* 본문: 화면 전체 폭, 좌 24 / 우 27 */
+/* 본문 */
 body:has(.terms-doc) .terms-doc {
   left: 24px;
   right: 27px;
@@ -210,7 +207,7 @@ body:has(.terms-doc) .terms-doc {
   top: 70px;
   bottom: 96px;
 }
-/* 하단 CTA: 화면 하단 고정, 좌 24 / 우 27 */
+/* 하단 CTA: 화면 하단 고정 */
 body:has(.terms-doc) .terms-cta {
   left: 24px;
   right: 27px;
@@ -220,9 +217,7 @@ body:has(.terms-doc) .terms-cta {
   transform: none;
 }
 
-/* terms.html 뒤로가기 버튼: frame-scale.js 가 body 직속으로 옮긴 뒤
-   화면 좌상단에 고정 — 약관 상세 페이지 백버튼과 동일 좌표(top 26 = 시트16+백10).
-   (크기 40·아이콘 ::before 는 sheet.css .terms-back 규칙을 그대로 사용) */
+/* terms.html 뒤로가기 버튼: 화면 좌상단 고정 (약관 상세와 동일 좌표) */
 body > .terms-back {
   position: fixed;
   left: 16px;

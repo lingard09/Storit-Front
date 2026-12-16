@@ -1,5 +1,5 @@
 (function () {
-  // ── 순위 데이터 (백엔드 연동 시 교체) ────────────
+  // 순위 데이터 (백엔드 연동 시 교체)
   // 전체 순위 목록 (1위 ~ )
   const RANKS = [
     { rank: 1, name: "무케대마왕", score: 850 },
@@ -69,15 +69,14 @@
   }
   renderList();
 
-  // ── 행운 구간 (시간이 지날수록 좁아짐) ────────────
-  // 초기 10~30위 → 자정에 가까울수록 좁혀져 최종 22위로 수렴.
-  // (예: 진행률 75% 지점에서 19~24위)
+  // 행운 구간 (시간이 지날수록 좁아짐)
+  // 초기 10~30위에서 시작해 자정에 가까울수록 22위로 좁혀진다
   const pieRange = document.querySelector(".rk-pie-range");
   const pieMin = document.querySelector(".rk-pie-min");
   const pieMax = document.querySelector(".rk-pie-max");
   const pieFill = document.querySelector(".rk-pie-fill");
   const piePin = document.querySelector(".rk-pie-pin");
-  // 위치 매핑: 10위→24%, 30위→72% (초기 디자인 유지)
+  // 위치 매핑: 10위→24%, 30위→72%
   const pct = (r) => 24 + 2.4 * (r - 10);
 
   const updatePie = (remaining, initial) => {
@@ -107,7 +106,7 @@
     }
   };
 
-  // ── 정산 카운트다운 ──────────────────────────────
+  // 정산 카운트다운
   const cdEl = document.getElementById("rk-countdown");
   if (cdEl) {
     // 03:41:29 → 초 단위
@@ -127,7 +126,7 @@
     setInterval(tick, 1000);
   }
 
-  // ── 탭 전환 ──────────────────────────────────────
+  // 탭 전환
   const tabs = document.querySelectorAll(".rk-tab");
   tabs.forEach((tab) => {
     tab.addEventListener("click", () => {
@@ -137,7 +136,7 @@
     });
   });
 
-  // ── 첫 진입 안내 바텀시트 + 스포트라이트 ─────────
+  // 첫 진입 안내 바텀시트 + 스포트라이트
   const modal = document.querySelector(".rk-modal");
   const frame = document.querySelector(".rk-page");
   if (modal && frame) {
@@ -146,7 +145,7 @@
     const openGuide = () => {
       modal.hidden = false;
       frame.classList.add("rk-guide-on");
-      // 파이 구간 복사본을 rk-list-head 의 시작 y 에 맞춰 띄움
+      // 파이 구간 복사본을 rk-list-head 시작 위치에 맞춤
       const pie = document.querySelector(".rk-pie");
       if (pie && !pieClone) {
         pieClone = pie.cloneNode(true);
@@ -154,8 +153,7 @@
         frame.insertBefore(pieClone, modal);
         const listHead = document.querySelector(".rk-list-head");
         if (listHead) {
-          // 프레임은 transform:scale(--frame-scale)로 렌더되므로 rect(렌더 좌표) 차이를
-          // 스케일로 나눠 프레임 로컬(언스케일) top 으로 변환해야 rk-list-head 와 정확히 일치.
+          // 렌더 좌표를 스케일로 나눠 프레임 좌표로 변환
           const frameRect = frame.getBoundingClientRect();
           const scale = frameRect.width / frame.offsetWidth || 1;
           const y = (listHead.getBoundingClientRect().top - frameRect.top) / scale;

@@ -1,4 +1,4 @@
-/* 스토릿 - 교환 신청 */
+/* 교환 신청 */
 
 .ex-page {
   display: flex;
@@ -23,7 +23,7 @@
   z-index: 1;
 }
 
-/* ── 헤더 ─────────────────────────────── */
+/* 헤더 */
 .ex-header {
   flex-shrink: 0;
   height: 60px;
@@ -59,7 +59,7 @@
   margin-right: 40px;
 }
 
-/* ── 스크롤 영역 ──────────────────────── */
+/* 스크롤 영역 */
 .ex-scroll {
   flex: 1;
   overflow-y: auto;
@@ -78,7 +78,7 @@
   border-radius: 10px;
 }
 
-/* ── 상품 카드 ────────────────────────── */
+/* 상품 카드 */
 .ex-product {
   display: flex;
   align-items: center;
@@ -110,9 +110,7 @@
   color: #1c1c1c;
 }
 
-/* 한 줄 안에서: 쿠키 수(아이콘+숫자)는 좌측, '쿠키' 라벨은 정중앙.
-   3열 그리드(1fr auto 1fr)로 가운데 열을 컨테이너 중앙에 고정하고,
-   쿠키는 좌측 열에 붙임. */
+/* 쿠키 수는 좌측, '쿠키' 라벨은 정중앙 (3열 그리드) */
 .ex-product-cost {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -157,7 +155,7 @@
   color: #1c1c1c;
 }
 
-/* ── 보유/잔여 쿠키 ───────────────────── */
+/* 보유/잔여 쿠키 */
 .ex-balance {
   display: flex;
   align-items: center;
@@ -166,7 +164,7 @@
 }
 
 .ex-balance-col {
-  flex: 1; /* divider 기준 양쪽 col 이 반반씩 점거 */
+  flex: 1; /* 양쪽을 반반씩 */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -188,20 +186,20 @@
 }
 
 .ex-balance-val small {
-  align-self: baseline; /* b 와 같은 y(베이스라인)에 앉힘 */
+  align-self: baseline;
   font-size: 10px;
   font-weight: 700;
   line-height: 14px;
 }
 
 .ex-balance-div {
-  flex-shrink: 0; /* 가운데 구분선은 1px 고정 */
+  flex-shrink: 0;
   width: 1px;
   height: 39px;
   background: #faefdf;
 }
 
-/* ── 섹션 공통 ────────────────────────── */
+/* 섹션 공통 */
 .ex-sec-title {
   margin-bottom: 7px;
   font-size: 14px;
@@ -210,7 +208,7 @@
   color: #3d2000;
 }
 
-/* ── 교환 안내 ────────────────────────── */
+/* 교환 안내 */
 .ex-guide {
   padding: 20px 29px;
   display: flex;
@@ -256,7 +254,7 @@
   color: #3d2000;
 }
 
-/* ── 꼭 확인해주세요 ──────────────────── */
+/* 꼭 확인해주세요 */
 .ex-notice {
   position: relative;
   overflow: hidden;
@@ -335,7 +333,7 @@
   height: 16px;
 }
 
-/* ── 하단 CTA ─────────────────────────── */
+/* 하단 CTA */
 .ex-submit-wrap {
   flex-shrink: 0;
   padding: 12px 20px 90px;
@@ -361,7 +359,7 @@
   cursor: default;
 }
 
-/* ── 하단 스캘럽 장식 ─────────────────── */
+/* 하단 스캘럽 장식 */
 .ex-scallop {
   position: absolute;
   left: -46.74px;
@@ -384,7 +382,7 @@
   margin-left: -22.2px;
 }
 
-/* ── 공용 모달 (실패 / 쿠키 부족) ─────── */
+/* 공용 모달 (실패 / 쿠키 부족) */
 .ex-modal[hidden] {
   display: none;
 }

@@ -1,4 +1,4 @@
-/* 스토릿 - 상품권 상세 */
+/* 상품권 상세 */
 
 .vc-page {
   display: flex;
@@ -23,7 +23,7 @@
   z-index: 1;
 }
 
-/* ── 헤더 ─────────────────────────────── */
+/* 헤더 */
 .vc-header {
   flex-shrink: 0;
   height: 60px;
@@ -59,7 +59,7 @@
   margin-right: 40px;
 }
 
-/* ── 스크롤 영역 ──────────────────────── */
+/* 스크롤 영역 */
 .vc-scroll {
   flex: 1;
   overflow-y: auto;
@@ -70,7 +70,7 @@
   gap: 16px;
 }
 
-/* ── 대표 상품 ────────────────────────── */
+/* 대표 상품 */
 .vc-hero {
   width: 200px;
   display: flex;
@@ -95,7 +95,7 @@
   color: #1c1c1c;
 }
 
-/* ── 바코드 카드 ──────────────────────── */
+/* 바코드 카드 */
 .vc-barcode {
   align-self: stretch;
   padding: 25px 21px;
@@ -147,7 +147,7 @@
   background: url("icon_paste_brown.svg") center / contain no-repeat;
 }
 
-/* ── 정보 표 ──────────────────────────── */
+/* 정보 표 */
 .vc-info {
   align-self: stretch;
   border-radius: 10px;
@@ -198,7 +198,7 @@
   color: #008032;
 }
 
-/* ── 하단 CTA ─────────────────────────── */
+/* 하단 CTA */
 .vc-submit-wrap {
   flex-shrink: 0;
   padding: 12px 20px 90px;
@@ -218,7 +218,7 @@
   cursor: pointer;
 }
 
-/* ── 복사 완료 토스트 ─────────────────── */
+/* 복사 완료 토스트 */
 .vc-toast[hidden] {
   display: none;
 }
@@ -264,7 +264,7 @@
   color: rgba(0, 12, 30, 0.8);
 }
 
-/* ── 하단 스캘럽 장식 ─────────────────── */
+/* 하단 스캘럽 장식 */
 .vc-scallop {
   position: absolute;
   left: -46.74px;

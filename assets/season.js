@@ -1,5 +1,5 @@
 (function () {
-  // ── 순위 데이터 (백엔드 연동 시 교체) ────────────
+  // 순위 데이터 (백엔드 연동 시 교체)
   // 4위부터 리스트 (1~3위는 포디움에서 노출)
   const RANKS = [
     { rank: 4, name: "웹툰도하", score: 22110 },
@@ -66,7 +66,7 @@
   }
   renderList();
 
-  // ── 남은 시간 카운트다운 (25일 03:41:29부터) ─────
+  // 남은 시간 카운트다운 (25일 03:41:29부터)
   const cdEl = document.getElementById("sn-countdown");
   if (cdEl) {
     const pad = (n) => String(n).padStart(2, "0");
@@ -83,7 +83,7 @@
     setInterval(tick, 1000);
   }
 
-  // ── 보상표 모달 ──────────────────────────────────
+  // 보상표 모달
   const infoIcon = document.querySelector(".sn-info-icon");
   const infoModal = document.querySelector(".sn-modal");
   if (infoIcon && infoModal) {
@@ -104,7 +104,7 @@
     });
   }
 
-  // ── 첫 진입 안내 바텀시트 + 스포트라이트 ─────────
+  // 첫 진입 안내 바텀시트 + 스포트라이트
   const guide = document.querySelector(".rk-modal");
   const frame = document.querySelector(".sn-page");
   if (guide && frame) {

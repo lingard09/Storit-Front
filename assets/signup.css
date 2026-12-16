@@ -1,10 +1,8 @@
-/* 스토릿 - 회원가입 */
+/* 회원가입 */
 
-/* 배경 장식(스캘럽 띠)을 화면 전체 폭으로 확장 → 좌우 여백 없이 꽉 참.
-   프레임(375px, overflow:hidden)에 갇히지 않도록 body::before 전체 레이어로 처리하고,
-   --frame-scale로 프레임 콘텐츠와 동일 비율로 스케일. */
+/* 배경 장식(스캘럽 띠)을 화면 전체 폭으로 확장 */
 .frame {
-  background: transparent; /* 배경은 body::before가 담당 → 프레임 투명 */
+  background: transparent; /* 배경은 body::before 가 담당 */
 }
 
 body::before {
@@ -14,7 +12,7 @@ body::before {
   left: 0;
   width: 100%;
   height: calc(79px * var(--frame-scale, 1));
-  z-index: 2; /* 프레임(z:1) 위 → 스캘럽이 su-mascot 위에 표시(램프 줄이 띠 뒤로) */
+  z-index: 2; /* 스캘럽이 마스코트 위에 보이도록 */
   background:
     /* 아래로 볼록한 스캘럽(원) 띠 */
     radial-gradient(
@@ -30,12 +28,12 @@ body::before {
       calc(30.71px * var(--frame-scale, 1)) no-repeat;
 }
 
-/* 기존 프레임 내부 스캘럽은 body::before가 대체하므로 숨김 */
+/* body::before 가 대체하므로 숨김 */
 .su-scallop {
   display: none;
 }
 
-/* 마스코트 (Figma: 95x201 @ 140, 30) */
+/* 마스코트 */
 .su-mascot {
   position: absolute;
   left: 140px;
@@ -44,7 +42,7 @@ body::before {
   height: 201px;
 }
 
-/* 로고 그룹 (Figma: 252.02 @ 61, 280) */
+/* 로고 그룹 */
 .su-brand {
   position: absolute;
   left: 61px;
@@ -70,8 +68,7 @@ body::before {
   height: 57px;
 }
 
-/* 소셜 회원가입 버튼 (Figma: 270 @ 52, 406)
-   블록 높이 230px(50×4 + 10×3) → 아래끝 636px, 안내문(656px)과 20px 간격 */
+/* 소셜 회원가입 버튼 */
 .su-socials {
   position: absolute;
   left: 52px;
@@ -98,14 +95,14 @@ body::before {
   cursor: pointer;
 }
 
-/* 아이콘 + 라벨 (Figma: 200px 행, 라벨 175px) */
+/* 아이콘 + 라벨 */
 .su-social-inner {
   width: 200px;
   display: flex;
   align-items: center;
 }
 
-/* 인라인 SVG — 광고차단기가 파일 요청을 막는 것을 피하기 위함 */
+/* 인라인 SVG (광고차단기가 파일 요청을 막는 것을 피하기 위함) */
 .su-social-inner img,
 .su-social-icon {
   flex-shrink: 0;
@@ -137,9 +134,7 @@ body::before {
   color: #fff;
 }
 
-/* 계정 전환 안내 (Figma: top 656, 12/18)
-   회원가입 → 로그인 / 로그인 → 회원가입. 두 페이지의 문구 길이가 달라
-   Figma 의 left 값(103 / 85)은 각각 가운데 정렬 결과 → 중앙 정렬로 통일. */
+/* 계정 전환 안내 (회원가입 ↔ 로그인) */
 .su-switch {
   position: absolute;
   left: 50%;

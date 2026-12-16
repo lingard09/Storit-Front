@@ -1,6 +1,6 @@
-/* 스토릿 - 초대 코드 입력 (공통 시트는 sheet.css) */
+/* 초대 코드 입력 (공통 시트는 sheet.css) */
 
-/* 제목 블록 (Figma: 194 @ 31, 97 — 시트 기준) */
+/* 제목 블록 */
 .rf-heading {
   position: absolute;
   left: 31px;
@@ -27,7 +27,7 @@
   white-space: nowrap;
 }
 
-/* 선물 원형 배지 (Figma: 105x105 @ 133, 211) */
+/* 선물 원형 배지 */
 .rf-badge {
   position: absolute;
   left: 133px;
@@ -47,7 +47,7 @@
   height: 65px;
 }
 
-/* 입력 카드 (Figma: 330x140 @ 21, 354) */
+/* 입력 카드 */
 .rf-card {
   position: absolute;
   left: 21px;
@@ -70,7 +70,7 @@
   color: var(--brown-800);
 }
 
-/* 입력 필드 (Figma: 288x45, 라벨 아래 19px) */
+/* 입력 필드 */
 .rf-field {
   position: relative;
   margin-top: 1px;
@@ -114,7 +114,7 @@
   outline: none;
 }
 
-/* 적용 버튼 (Figma: 51x34, 필드 우측 6px 안쪽) */
+/* 적용 버튼 */
 .rf-apply {
   flex-shrink: 0;
   width: 51px;
@@ -132,7 +132,7 @@
   cursor: pointer;
 }
 
-/* 미입력 상태 — Figma data-disabled="True" (텍스트 opacity .3) */
+/* 미입력 상태 */
 .rf-apply:disabled {
   cursor: default;
   opacity: 0.3;
@@ -148,7 +148,7 @@
   color: var(--brown-800);
 }
 
-/* 적용 결과 메시지 — 안내 문구와 같은 자리·같은 크기, 색만 다름 */
+/* 적용 결과 메시지 (안내 문구와 같은 자리) */
 .rf-msg {
   margin-top: 11px;
   opacity: 0.8;
@@ -175,11 +175,11 @@
 }
 
 /* 하단 장식 원 띠 */
-/* 원 6개를 이어붙인 띠 (quiz 와 동일 방식) — 아래로 삐져나가 위 모서리가 물결 */
+/* 원 6개를 이어붙인 띠 */
 .rf-scallop {
   position: absolute;
   left: -46.74px;
-  bottom: -39.58px; /* 96.58 - 57 → 57px 만 보임 */
+  bottom: -39.58px; /* 57px 만 보이게 */
   display: flex;
   align-items: center;
 }

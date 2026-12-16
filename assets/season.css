@@ -1,11 +1,11 @@
-/* 스토릿 - 시즌 랭킹 (일간 랭킹 스타일 재사용 + 시즌 전용) */
+/* 시즌 랭킹 (일간 랭킹 스타일 재사용 + 시즌 전용) */
 
 /* 하단 네비 위 여백 (플로팅 파이 없음) */
 .sn-page .rk-scroll {
   padding-bottom: 100px;
 }
 
-/* ── 시즌 안내 + 보상 티어 ─────────────── */
+/* 시즌 안내 + 보상 티어 */
 .sn-info {
   position: relative;
   height: 176px;
@@ -156,15 +156,14 @@
   color: #3d2000;
 }
 
-/* ── 포디움 (TOP 3) ───────────────────── */
+/* 포디움 (TOP 3) */
 .sn-podium {
   margin-top: 10px;
   display: flex;
   align-items: flex-end;
 }
 
-/* 3개 pod 폭 균등 · 간격 없이 sn-info 전체 폭을 채움
-   overflow:hidden 으로 긴 이름의 min-content 가 폭을 밀어내지 못하게 막아 정확히 1/3씩 */
+/* 3개를 같은 폭으로 채움 (긴 이름이 폭을 밀어내지 않게 overflow:hidden) */
 .sn-podium > .sn-pod,
 .sn-podium > .sn-pod-col {
   flex: 0 0 calc(100% / 3);
@@ -208,7 +207,7 @@
 .sn-pod--1 {
   padding: 10px 8px 0;
   align-self: stretch;
-  width: auto; /* .sn-pod 고정폭(110) 해제 → 컬럼 폭에 맞춰 stretch */
+  width: auto; /* 고정폭 해제 */
   height: 144px;
   background: var(--yellow);
   justify-content: center;
@@ -254,7 +253,7 @@
   color: #3d2000;
 }
 
-/* ── 순위 리스트 (4위~) ───────────────── */
+/* 순위 리스트 (4위~) */
 .sn-list {
   margin-top: 14px;
   border-radius: 10px;
@@ -269,7 +268,7 @@
   background: var(--yellow);
 }
 
-/* 생략(…) 행: ranking 페이지와 동일한 배경색 (.sn-list .rk-row 의 #fff 덮어쓰기) */
+/* 생략(…) 행 배경색 */
 .sn-list .rk-row--gap {
   background: #f3ede3;
 }
@@ -280,7 +279,7 @@
   color: #3d2000;
 }
 
-/* ── 보상표 모달 ──────────────────────── */
+/* 보상표 모달 */
 .sn-info-icon {
   cursor: pointer;
 }
@@ -397,11 +396,8 @@
   color: rgba(0, 0, 0, 0.5);
 }
 
-/* ── 첫 진입 가이드 스포트라이트 ─────────── */
-/* sn-info + 활성(시즌) 탭만 밝게.
-   스크롤 전체를 오버레이 위로 올리는 대신 sn-info 만 올리고,
-   포디움·리스트는 오버레이(z50) 아래에 두어 "균일하게" 어두워지게 한다.
-   (opacity 로 컬러 카드를 반투명 처리하면 탁하게 비쳐서 일간처럼 안 나옴) */
+/* 첫 진입 가이드 스포트라이트 */
+/* 시즌 안내와 활성 탭만 밝게. 포디움·리스트는 오버레이 아래에 두어 고르게 어둡게 한다 */
 .sn-page.rk-guide-on .rk-scroll {
   z-index: auto;
 }
@@ -411,20 +407,19 @@
   z-index: 60;
 }
 
-/* ::before(크림 시트, z0) 위 · 오버레이(z50) 아래 → 균일한 어둠 */
+/* 크림 시트(z:0) 위, 오버레이(z:50) 아래 */
 .sn-page.rk-guide-on .sn-podium,
 .sn-page.rk-guide-on .sn-list {
   position: relative;
   z-index: 1;
 }
 
-/* 일간에서 상속된 리스트 opacity 흐림은 해제 (오버레이로 대체) */
+/* 일간에서 상속된 흐림 해제 */
 .sn-page.rk-guide-on .rk-list {
   opacity: 1;
 }
 
-/* 비활성 탭(일간 랭킹)도 배경과 함께 dim.
-   .rk-tabs 컨테이너가 오버레이(z50) 위(z60)라 자체 딤 오버레이로 처리 (활성 탭은 밝게 유지) */
+/* 비활성 탭은 오버레이 위에 있어 자체 딤으로 처리 */
 .sn-page.rk-guide-on .rk-tab:not(.is-active) {
   position: relative;
 }
@@ -438,7 +433,7 @@
   pointer-events: none;
 }
 
-/* 가이드 바텀시트: 시즌 문구/마스코트 크기 보정 */
+/* 가이드 바텀시트 크기 보정 */
 .sn-page .rk-modal-text {
   width: 190px;
 }
