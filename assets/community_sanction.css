@@ -1,6 +1,6 @@
-/* 스토릿 커뮤니티 - 운영 조치 안내 (J-4 · J-5 · J-6) */
+/* 운영 조치 안내 */
 
-/* Top Bar · Title (Figma: 뒤로 + 6 + 16 Bold 제목) */
+/* 상단바 제목 */
 .cms-topbar {
   justify-content: flex-start;
   gap: 6px;

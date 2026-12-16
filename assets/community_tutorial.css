@@ -1,9 +1,9 @@
-/* 스토릿 커뮤니티 첫 진입 튜토리얼 (G-1 환영 · G-2~G-5 코치마크)
- * 클래스명에 "-overlay" / "-coach" 를 넣어 frame-scale.js 가 모달 상태(has-open-modal)를 켜게 한다.
- * → 하단 네비가 프레임 안으로 들어와 딤 아래에 깔림.
+/* 커뮤니티 첫 진입 튜토리얼
+ * 클래스명의 "-overlay" / "-coach" 로 frame-scale.js 가 모달 상태(has-open-modal)를 켜서
+ * 하단 네비가 딤 아래에 깔린다.
  */
 
-/* 탭 차단 + G-1 전체 딤(72%) */
+/* 탭 차단 + 전체 딤 */
 .cmt-overlay {
   position: absolute;
   inset: 0;
@@ -14,11 +14,11 @@
   background: rgba(0, 0, 0, 0.72);
 }
 
-/* G-1 환영 카드 */
+/* 환영 카드 */
 .cmt-welcome {
   position: absolute;
   left: 32px;
-  /* Figma 812 기준 top 225.77 ≈ 세로 중앙. 폰 폭 맞춤 모드에서 화면 높이가 달라도 중앙 유지 */
+  /* 화면 높이가 달라도 세로 중앙 유지 */
   top: calc(50% - 4px);
   transform: translateY(-50%);
   z-index: 82;
@@ -35,7 +35,7 @@
 .cmt-welcome-illust {
   width: 120px;
   height: 120.468px;
-  margin-bottom: 14px; /* Figma: 일러스트 → 8 + 6 + 8 → 제목 */
+  margin-bottom: 14px;
 }
 .cmt-welcome h2 {
   font-size: 18px;
@@ -55,7 +55,7 @@
   padding-top: 16px;
 }
 
-/* G-2~G-5 스포트라이트: 강조 영역만 뚫린 검정 딤(72%) + 노란 점선 테두리 */
+/* 스포트라이트: 강조 영역만 뚫린 딤 + 점선 테두리 */
 .cmt-spot-coach {
   position: absolute;
   z-index: 81;
@@ -74,7 +74,7 @@
   border-radius: 50%;
 }
 
-/* 코치마크 말풍선 (Figma Coachmark 2006:6015) */
+/* 코치마크 말풍선 */
 .cmt-coachmark {
   position: absolute;
   z-index: 82;

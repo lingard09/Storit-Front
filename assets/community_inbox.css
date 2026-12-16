@@ -1,4 +1,4 @@
-/* 스토릿 편지함 · 새 소식 (L-1' 홈에서 / L-1'' 커뮤니티에서) */
+/* 편지함 */
 
 body:has(.cmi-page) {
   --page-fill: var(--cm-bg-brand);
@@ -203,7 +203,7 @@ body:has(.cmi-page) {
   display: none;
 }
 
-/* 하단 구름 물결 장식 (패널 아래 88 여백 위에 겹침) */
+/* 하단 구름 물결 장식 */
 .cmi-deco {
   position: absolute;
   left: 0;

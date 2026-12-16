@@ -1,9 +1,7 @@
 /**
- * 스토릿 편지함 (community_inbox.html)
- *  ?from=home      → L-1'  : 필터 "전체" 기본, 뒤로 = 홈
- *  ?from=community → L-1'' : 필터 "커뮤니티" 기본, 뒤로 = 커뮤니티
- *  탭: 새 소식(안 읽은 소식) / 확인 완료(읽은 소식) / 공지사항
- *  소식을 누르면 확인 완료로 옮겨지고 해당 화면으로 이동. "모두 확인" = 전부 읽음 처리.
+ * 편지함 (community_inbox.html)
+ * ?from=home      필터 "전체" 기본, 뒤로 = 홈
+ * ?from=community 필터 "커뮤니티" 기본, 뒤로 = 커뮤니티
  * TODO: 백엔드 연동 시 알림 API 로 교체
  */
 (function () {
@@ -34,7 +32,7 @@
     { icon: "notice", title: "스토릿 커뮤니티 이용 안내", desc: "모두가 즐겁게 소통하기 위한 이용 규칙", link: "community_guide.html", date: "10/20" },
   ];
 
-  /* ── 시드 (Figma L-1' · L-1'' 예시) ─────────────────── */
+  /* 시드 데이터 */
   function seedInbox() {
     const now = Date.now();
     return [
@@ -112,7 +110,6 @@
         </div>`;
   }
 
-  /* ── 이벤트 ────────────────────────────────────────── */
   $(".cmi-tabs").addEventListener("click", (e) => {
     const t = e.target.closest("[data-tab]");
     if (!t) return;

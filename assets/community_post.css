@@ -1,4 +1,4 @@
-/* 스토릿 커뮤니티 - 게시글 상세 (섹션 4 게시글 보기·관리 / 섹션 6 댓글·대화) */
+/* 게시글 상세 · 댓글 */
 
 .cmp-page {
   --cm-toast-bottom: 108px; /* 입력바(92) 위 16 — JS 가 입력바 높이에 맞춰 갱신 */
@@ -10,7 +10,7 @@
   bottom: 0;
 }
 
-/* ── 게시글 본문 ─────────────────────────────────────── */
+/* 게시글 본문 */
 .cmp-post {
   display: flex;
   flex-direction: column;
@@ -67,7 +67,7 @@
   gap: 16px;
 }
 
-/* 이미지 슬라이더 (335x240, 가로 스와이프) */
+/* 이미지 슬라이더 */
 .cmp-slider {
   position: relative;
   width: 335px;
@@ -105,7 +105,7 @@
   pointer-events: none;
 }
 
-/* 스포일러 가림 (C-17) */
+/* 스포일러 가림 */
 .cmp-spoiler {
   display: flex;
   flex-direction: column;
@@ -133,10 +133,10 @@
   white-space: pre-line;
 }
 .cmp-spoiler .cm-btn {
-  margin-top: 12px; /* Figma Spoiler Cover: 설명 → 8 + Spacer 4 + 8 → 버튼 */
+  margin-top: 12px;
 }
 
-/* 운영 조치 배너 (J-3, 작성자 본인에게만) */
+/* 운영 조치 배너 (작성자 본인에게만) */
 .cmp-sanction {
   display: flex;
   flex-direction: column;
@@ -172,7 +172,7 @@
   white-space: pre-line;
 }
 
-/* ── 댓글 ────────────────────────────────────────────── */
+/* 댓글 */
 .cmp-comments-head {
   display: flex;
   align-items: center;
@@ -315,7 +315,7 @@
   height: 18px;
 }
 
-/* ── 관련 게시글 (C-8) ───────────────────────────────── */
+/* 관련 게시글 */
 .cmp-related {
   display: flex;
   flex-direction: column;
@@ -342,7 +342,7 @@
   line-height: 16px;
   font-weight: 500;
   color: var(--cm-text-3);
-  text-decoration: none; /* Figma C-8: 밑줄 없음 */
+  text-decoration: none;
 }
 .cmp-related-more img {
   width: 14px;
@@ -368,8 +368,7 @@
   font-size: 14px;
   line-height: 21px;
   font-weight: 700;
-  /* 프레임의 -0.02em 이 부모 글자 크기 기준 px(-0.27px)로 상속돼 14px 제목엔 덜 좁혀짐
-     → 자기 크기 기준으로 다시 지정. 샘플 최장 제목이 1px 넘쳐 말줄임되던 문제 해결 */
+  /* 부모 기준 px 로 상속된 자간을 자기 글자 크기 기준으로 다시 지정 */
   letter-spacing: -0.02em;
   white-space: nowrap;
   overflow: hidden;
@@ -386,7 +385,7 @@
   height: 18px;
 }
 
-/* ── 댓글 입력바 ─────────────────────────────────────── */
+/* 댓글 입력바 */
 .cmp-input {
   position: absolute;
   left: 0;
@@ -524,7 +523,7 @@
   display: block;
 }
 
-/* 300자 안내 (C-15: 배지 없는 토스트) */
+/* 300자 초과 안내 */
 .cmp-limit-toast {
   position: absolute;
   left: 50%;
@@ -549,7 +548,7 @@
   transform: translate(-50%, 0);
 }
 
-/* ── 바텀시트: 신고 (D-6/D-7/D-9) ───────────────────── */
+/* 바텀시트: 신고 */
 .cm-sheet.cmp-report-sheet {
   max-height: min(622px, calc(var(--frame-h, 812px) - 24px));
 }
@@ -570,7 +569,7 @@
 .cmp-page .cmp-guide-link {
   color: var(--cm-text-brand);
 }
-/* Figma D-7: 사유 목록이 스크롤돼도 '이용 안내 보기' 링크는 헤더처럼 고정 */
+/* 사유 목록이 스크롤돼도 '이용 안내 보기' 링크는 고정 */
 .cmp-report-sheet .cmp-guide-link {
   position: sticky;
   top: 0;
@@ -645,12 +644,11 @@
 .cmp-sheet-btns {
   padding: 16px 20px 0;
 }
-/* 디자인: Primary 비활성 글자색 #f2c98a */
 .cmp-page .cm-btn--primary:disabled {
   color: #f2c98a;
 }
 
-/* ── 바텀시트: 첫 댓글 이용 안내 동의 (B-11 과 동일 구성) ── */
+/* 바텀시트: 첫 댓글 이용 안내 동의 */
 .cmp-agree-rules {
   display: flex;
   flex-direction: column;
@@ -741,7 +739,7 @@
   padding: 4px 20px 0;
 }
 
-/* ── 이미지 크게 보기 (C-9) ──────────────────────────── */
+/* 이미지 크게 보기 */
 .cmp-viewer {
   position: absolute;
   inset: 0;
@@ -804,7 +802,7 @@
   background: #fff;
 }
 
-/* 삭제·숨김 게시글 접근 시 (E-1/E-2) 본문 비움 */
+/* 삭제·숨김 게시글 접근 시 본문 비움 */
 .cmp-page.is-gone .cmp-top-actions {
   visibility: hidden;
 }

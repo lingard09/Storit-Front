@@ -1,17 +1,5 @@
 /**
- * 스토릿 커뮤니티 - 게시글 상세 (community_post.html?id=<postId>)
- *
- * 섹션 4 게시글 보기 · 관리
- *  C-1 상세(댓글 없음) · C-8 관련 게시글 · C-9 이미지 크게 보기 · C-17 스포일러 글
- *  D-1 내 게시글 옵션 → 복사(D-12) · 수정(community_write.html?edit=) · 삭제(D-2 → A-3/D-10 복귀)
- *  D-3 남의 게시글 옵션 → 신고(D-6/D-7 → D-8, 중복 E-6) · 작성자 차단(D-15 → D-16 피드 복귀)
- *  D-13 공유 시트 → 링크 복사(D-14)
- *  E-1 삭제된 글 · E-2 운영정책 숨김 글 · J-3 내 글 숨김(작성자만)
- * 섹션 6 댓글 · 대화
- *  C-2 댓글 있음 · C-3 입력 중 · C-7 사진 첨부 · C-4 답글 · C-14 사진 댓글 등록 · C-15 300자 초과
- *  D-4 내 댓글 옵션 → 수정(C-5, 사진 C-12, 이탈 C-13) · 삭제(E-5 → E-8)
- *  D-5 남의 댓글 옵션 → 신고(D-9 → D-11, 중복 E-7) · 작성자 차단(→ C-18)
- *  E-3/E-4 그새 삭제·숨김된 댓글에 반응 · C-11 삭제·숨김 댓글의 답글
+ * 게시글 상세 · 댓글 (community_post.html?id=<postId>)
  */
 (function () {
   const $ = (s, el) => (el || document).querySelector(s);
@@ -33,8 +21,8 @@
     "스포일러 표기 누락",
     "기타",
   ];
-  const MAX_COMMENT = CM.LIMITS.comment; // 300
-  const MAX_ETC = CM.LIMITS.reportEtc; // 100
+  const MAX_COMMENT = CM.LIMITS.comment;
+  const MAX_ETC = CM.LIMITS.reportEtc;
 
   const postId = CM.qs("id");
   let post = CM.getPost(postId);
@@ -44,7 +32,7 @@
   let mode = null;
   let attach = null; // 첨부 사진 (dataURL 또는 경로)
 
-  /* ── 이동 ──────────────────────────────────────────── */
+  /* 이동 */
   function lastBoard() {
     let url = null;
     try {
@@ -68,7 +56,6 @@
     return `community.html?tab=${p.board}&cat=${encodeURIComponent(p.cat)}`;
   }
 
-  /* ── 공통 렌더 조각 ────────────────────────────────── */
   function likeS(count, on) {
     return `<span class="cm-react cm-react--s${on ? " is-on" : ""}"><img src="assets/cm/${on ? "icon_heart_on.svg" : "icon_heart_line.svg"}" alt="" />${count}</span>`;
   }
@@ -117,7 +104,6 @@
     return out;
   }
 
-  /* ── 페이지 렌더 ───────────────────────────────────── */
   function crumbText(p) {
     return p.board === "work" ? `작품 · ${p.cat}` : CM.boardName(p);
   }
@@ -228,7 +214,7 @@
     }, { passive: true });
   }
 
-  /* ── 이미지 크게 보기 (C-9) ────────────────────────── */
+  /* 이미지 크게 보기 */
   function openViewer(images, start) {
     const v = document.createElement("div");
     v.className = "cmp-viewer";
@@ -252,7 +238,7 @@
     });
   }
 
-  /* ── 클립보드 ──────────────────────────────────────── */
+  /* 클립보드 */
   function copyText(text) {
     try {
       if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).catch(() => {});
@@ -270,7 +256,7 @@
     return Promise.resolve();
   }
 
-  /* ── 신고 시트 (D-6/D-7 게시글 · D-9 댓글) ─────────── */
+  /* 신고 시트 (게시글 · 댓글 공용) */
   function openReport(kind) {
     const isPost = kind === "post";
     const body = document.createElement("div");
@@ -338,7 +324,7 @@
     return CM.dialog({ icon: "check", title: "신고가 접수되었어요", desc: "운영 정책에 따라 꼼꼼히 검토할게요.\n불편을 드려 죄송해요.", cancel: null, closeX: false });
   }
 
-  /* ── 차단 (D-15) ───────────────────────────────────── */
+  /* 차단 */
   function confirmBlock(userId) {
     const nick = CM.user(userId).nick;
     return CM.dialog({
@@ -354,7 +340,7 @@
     });
   }
 
-  /* ── 게시글 옵션 ───────────────────────────────────── */
+  /* 게시글 옵션 */
   async function postOptions() {
     const mine = CM.isMine(post);
     const options = mine
@@ -415,7 +401,7 @@
     }
   }
 
-  /* ── 댓글: 그새 삭제·숨김됐는지 확인 (E-3/E-4) ─────── */
+  /* 댓글: 그새 삭제·숨김됐는지 확인 */
   async function guardComment(id) {
     CM.load(); // 다른 탭·서버에서 바뀐 상태 반영
     const c = CM.getComment(id);
@@ -433,9 +419,9 @@
     return c;
   }
 
-  /* Figma D-4/D-5: 옵션 시트·신고·삭제 확인이 떠 있는 동안 대상 댓글을 연노랑으로 강조 */
+  /* 옵션 시트·신고·삭제 확인이 떠 있는 동안 대상 댓글을 강조 */
   async function commentOptions(id) {
-    const c = await guardComment(id); // 삭제·숨김 안내(E-3/E-4)는 강조 없이
+    const c = await guardComment(id);
     if (!c) return;
     const el = document.querySelector(`.cmp-comment[data-comment="${id}"]`);
     if (el) el.classList.add("is-target");
@@ -486,7 +472,7 @@
     }
   }
 
-  /* ── 입력바 ────────────────────────────────────────── */
+  /* 입력바 */
   function layoutInput() {
     const h = input.hidden ? 0 : input.offsetHeight;
     frame.style.setProperty("--cmp-input-h", h + "px");
@@ -563,7 +549,7 @@
     const el = content.querySelector(`[data-comment="${id}"]`);
     if (el) el.scrollIntoView({ block: "nearest" });
   }
-  /** C-13: 수정 중 이탈 확인. true = 나가기(수정 취소) */
+  /** 수정 중 이탈 확인. true = 나가기(수정 취소) */
   async function confirmLeaveEdit() {
     const keep = await CM.dialog({ icon: "question", title: "댓글 수정을 그만둘까요?", desc: "지금 나가면 수정한 내용이 저장되지 않아요.", cancel: "나가기", ok: "계속 수정" });
     if (keep) {
@@ -575,7 +561,7 @@
     return true;
   }
 
-  /* B-11 과 같은 구성의 첫 댓글 이용 안내 동의 시트 */
+  /* 첫 댓글 이용 안내 동의 시트 */
   function openAgree() {
     const body = document.createElement("div");
     body.innerHTML = `<div class="cmp-agree-rules">
@@ -635,7 +621,6 @@
     scrollToComment(c.id);
   }
 
-  /* ── 이벤트 ────────────────────────────────────────── */
   $(".cmp-back").addEventListener("click", async () => {
     if (dirtyEdit() && !(await confirmLeaveEdit())) return;
     goBack();
@@ -748,7 +733,6 @@
   });
   if (window.ResizeObserver) new ResizeObserver(layoutInput).observe(input);
 
-  /* ── 시작 ──────────────────────────────────────────── */
   function gone(kind) {
     frame.classList.add("is-gone", "is-noinput");
     input.hidden = true;
@@ -769,7 +753,7 @@
   } else if ((post.status === "hidden" && !CM.isMine(post)) || (CM.isBlocked(post.authorId) && !CM.isMine(post))) {
     gone("hidden");
   } else {
-    if (!CM.isMine(post)) CM.addView(post.id); // Figma C-10: 내 글은 조회수에 안 셈 (등록 직후 0)
+    if (!CM.isMine(post)) CM.addView(post.id); // 내 글은 조회수에 안 셈
     render();
     syncInput();
   }
