@@ -158,10 +158,7 @@
     location.href = "community_write.html" + (s ? "?" + s : "");
   });
 
-  // 편지함을 마지막으로 연 뒤 온 안 읽은 소식이 있으면 점 표시 (연 적 없으면 기본 표시)
-  const inbox = CM.state.inbox || [];
-  const seenAt = CM.state.inboxSeenAt || 0;
-  if (!seenAt || inbox.some((n) => !n.read && n.ts > seenAt)) $(".cmm-mailbox").classList.add("has-new");
+  if (CM.hasNewInbox()) $(".cmm-mailbox").classList.add("has-new");
 
   window.CMMain = { view, render };
   render();

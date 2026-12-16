@@ -182,7 +182,7 @@
     }
   });
 
-  if ((CM.state.inbox || []).some((n) => !n.read)) $(".cmy-mailbox").classList.add("has-new");
+  if (CM.hasNewInbox()) $(".cmy-mailbox").classList.add("has-new");
 
   render();
 })();

@@ -283,6 +283,11 @@
     state[key] = value;
     save();
   }
+  /** 편지함을 마지막으로 연 뒤 온 안 읽은 소식이 있는지 (연 적 없으면 true) */
+  function hasNewInbox() {
+    const seenAt = state.inboxSeenAt || 0;
+    return !seenAt || (state.inbox || []).some((n) => !n.read && n.ts > seenAt);
+  }
   /** 이용 제한 중인지 (읽기만 가능) */
   function isRestricted() {
     const r = state.restriction;
@@ -584,7 +589,8 @@
     BOARDS, REPORT_REASONS, LIMITS, USERS,
     get state() { return state; },
     load, save, reset, set,
-    user, isMine, isBlocked, isRestricted,
+    user, isMine, isBlocked, hasNewInbox,
+    isRestricted,
     getPost, getPosts, getHot, getComments, getComment, commentCount,
     addPost, updatePost, deletePost, togglePostLike, addView,
     addComment, updateComment, deleteComment, toggleCommentLike,

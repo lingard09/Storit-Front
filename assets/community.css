@@ -138,12 +138,12 @@ body:has(.cm-page) {
 .cm-icon-btn.has-new::after {
   content: "";
   position: absolute;
-  top: -1px;
-  right: -2px;
-  width: 6px;
-  height: 6px;
+  top: 2px;
+  right: 0;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: #ff5a3c;
+  background: #ed453b;
 }
 
 /* 메인 탭 (전체/작품/자유/MY) */

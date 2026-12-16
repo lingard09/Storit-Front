@@ -10,8 +10,8 @@
       href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
     />
     <link rel="stylesheet" href="assets/base.css" />
-    <link rel="stylesheet" href="assets/community.css?v=9" />
-    <link rel="stylesheet" href="assets/community_main.css?v=5" />
+    <link rel="stylesheet" href="assets/community.css?v=10" />
+    <link rel="stylesheet" href="assets/community_main.css?v=6" />
     <link rel="stylesheet" href="assets/community_tutorial.css?v=5" />
     <meta name="storit-frame" content="fit-width" />
     <script src="assets/frame-scale.js?v=4"></script>
@@ -28,7 +28,7 @@
               aria-label="편지함"
               onclick="location.href = 'community_inbox.html?from=community'"
             >
-              <img src="assets/cm/icon_mailbox.svg" alt="" />
+              <img src="assets/cm/icon_mailbox.svg?v=2" alt="" />
             </button>
           </div>
         </div>
@@ -47,12 +47,8 @@
       </header>
 
       <div class="cm-scroll cm-scroll--tabs has-nav">
-        <!-- 전체 탭 상단: 정렬 칩 · 오늘의 HOT · 이용 안내 배너 -->
+        <!-- 전체 탭 상단: 오늘의 HOT · 이용 안내 배너 · 정렬 -->
         <section class="cmm-board-head" data-for="all">
-          <div class="cm-chips cmm-sort-chips">
-            <button type="button" class="cm-chip" data-sort="latest">최신순</button>
-            <button type="button" class="cm-chip" data-sort="popular">인기순</button>
-          </div>
           <div class="cmm-hot">
             <p class="cmm-hot-head">
               <span class="t-heading">🔥</span>
@@ -80,6 +76,14 @@
             </button>
           </div>
           <div class="cm-divider"></div>
+          <div class="cmm-feed-head">
+            <p>전체 글</p>
+            <div class="cm-sort">
+              <button type="button" data-sort="latest">최신순</button>
+              <i></i>
+              <button type="button" data-sort="popular">인기순</button>
+            </div>
+          </div>
         </section>
 
         <!-- 작품/자유 탭 상단: 카테고리 칩 + 정렬 텍스트 -->
@@ -151,7 +155,7 @@
       </nav>
     </div>
 
-    <script src="assets/community-store.js?v=5"></script>
+    <script src="assets/community-store.js?v=6"></script>
     <script src="assets/community-restrict.js?v=4"></script>
     <script>
       // 글쓰기 FAB 전 이용 제한 확인 (community-restrict.js 가 없으면 통과)
@@ -159,7 +163,7 @@
         beforeWrite: () => typeof CMRestrict === "undefined" || CMRestrict.guard(),
       };
     </script>
-    <script src="assets/community.js?v=6"></script>
-    <script src="assets/community_tutorial.js?v=6"></script>
+    <script src="assets/community.js?v=7"></script>
+    <script src="assets/community_tutorial.js?v=7"></script>
   </body>
 </html>
