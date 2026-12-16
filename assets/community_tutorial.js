@@ -13,7 +13,7 @@
     {
       title: "게시판 고르기",
       desc: "작품 게시판엔 웹툰 이야기를, 자유 게시판엔 일상 이야기를 나눠요. 최신순·인기순으로 골라 볼 수도 있어요.",
-      target: () => union([".cm-tabs", ".cmm-sort-chips"], { l: 8, r: 8, t: 4, b: 4 }, true),
+      target: () => union([".cm-tabs"], { l: 8, r: 8, t: 4, b: 4 }, true),
       place: "below",
       cardLeft: 47.5,
       radius: 14,
