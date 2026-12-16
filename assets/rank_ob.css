@@ -1,11 +1,11 @@
-/* 스토릿 - 랭킹 온보딩 (첫 방문 스플래시) */
+/* 랭킹 온보딩 (첫 방문 스플래시) */
 
-/* 헤드라인 위치 (Figma: top 194) */
+/* 헤드라인 위치 */
 .rank-ob .rank-ob-title {
   top: 194px;
 }
 
-/* 페이지 1: 배경 가로 중앙 배치 (세로는 top 0 유지) */
+/* 페이지 1: 배경 가로 중앙 */
 .rank-ob1-bg {
   left: 50%;
   top: 0;
@@ -14,7 +14,7 @@
   height: 858px;
 }
 
-/* ── 페이지 2: 어제의 일간순위 ─────────── */
+/* 페이지 2: 어제의 일간순위 */
 .r2-note {
   position: absolute;
   top: 104px;
@@ -51,12 +51,12 @@
   gap: 20px;
 }
 
-/* 페이지 2: 배경 오른쪽 3px 이동 (Figma left -4 → -1) */
+/* 페이지 2: 배경 위치 보정 */
 .rank-ob2 .ob-bg--p2 {
   left: -1px;
 }
 
-/* 페이지 2: 배경(body::before cover)을 아래로 조금 내리고 확대 — rank_onboarding2 한정 */
+/* 페이지 2: 배경을 조금 내리고 확대 */
 body:has(.rank-ob2)::before {
   background-position: center 30%;
   background-size: 120%;
@@ -82,7 +82,7 @@ body:has(.rank-ob2)::before {
   gap: 5px;
 }
 
-/* 메달: 카드 중앙 상단에 겹침 */
+/* 메달 */
 .r2-medal {
   position: absolute;
   top: -20px;
@@ -170,7 +170,7 @@ body:has(.rank-ob2)::before {
   line-height: 28px;
 }
 
-/* 화면 가로 중앙 랭킹 일러스트 (보상 아래) */
+/* 랭킹 일러스트 */
 .r2-hero {
   position: absolute;
   left: 50%;

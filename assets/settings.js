@@ -1,5 +1,5 @@
 (function () {
-  // ── 알림 토글 (프로토타입: 상태만 전환) ──────────
+  // 알림 토글 (프로토타입: 상태만 전환)
   // TODO: 백엔드 연동 시 알림 설정 저장 API 연결
   document.querySelectorAll(".se-toggle").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -8,12 +8,9 @@
     });
   });
 
-  // ── 기기 알림 권한 (앱 자체 푸시 권한) ──────────────
+  // 기기 알림 권한 (앱 자체 푸시 권한)
   // 누를 때마다 ON/OFF 전환하고 상태를 저장한다.
   // TODO: 실제 앱에서는 OS 푸시 권한 설정 화면으로 딥링크 → 복귀 시 실제 권한값으로 동기화.
-  //   (예전엔 여기서 Notification.requestPermission() 을 호출했는데, 권한이 'default' 일 때
-  //    첫 클릭이 권한 요청으로 소비되고 거부되면 화면이 안 바뀌어 "안 눌린다"고 보였다.
-  //    프로토타입에서는 브라우저 권한 팝업을 띄우지 않고 상태만 전환한다.)
   const permBtn = document.querySelector(".se-perm");
   const permStatus = permBtn && permBtn.querySelector(".se-perm-status");
   if (permBtn && permStatus) {
@@ -47,7 +44,7 @@
     render();
   }
 
-  // ── 로그아웃 확인 모달 ──────────────────────────
+  // 로그아웃 확인 모달
   const logoutModal = document.querySelector(".se-logout-modal");
   if (logoutModal) {
     document.querySelectorAll(".se-link").forEach((link) => {

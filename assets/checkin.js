@@ -1,9 +1,8 @@
 (function () {
-  // ── 출석 데이터 ─────────────────────────────────
-  // 백엔드 연동 시 이 값만 교체하면 됨.
-  // attendanceStreak: API 가 내려주는 "현재 월 기준 연속 출석일".
-  //   매월 1일에는 서버에서 streak 를 초기화하므로, 프론트는 내려온 값을 그대로 신뢰한다.
-  //   (출석 완료 직후의 streak = 오늘 포함 연속 출석일)
+  // 출석 데이터
+  // TODO: 백엔드 연동 시 교체
+  // attendanceStreak: 이번 달 연속 출석일. 매월 1일 서버에서 초기화한다.
+  // 출석 완료 직후에는 오늘을 포함한 값
   const CONFIG = {
     monthLabel: "2025년 9월",
     firstWeekday: 4, // 1일의 요일 (0=일 … 4=목)
@@ -65,8 +64,7 @@
       let cell;
       if (d <= CONFIG.attended) {
         cls += " is-done";
-        // 연속 출석 보너스 지급일(3·7·14·21·28)은 쿠키 대신 불꽃 스탬프.
-        // 날짜 목록을 따로 두지 않고 BONUS_TABLE 을 그대로 사용(단일 소스).
+        // 연속 출석 보너스일은 쿠키 대신 불꽃 스탬프 (BONUS_TABLE 기준)
         const isBonus = BONUS_TABLE.some((b) => b.streak === d);
         cell = isBonus
           ? `<div class="ci-day-stamp is-fire"><img src="assets/onfire.svg" alt="연속 출석 보너스" /></div>`
@@ -84,7 +82,7 @@
 
   renderGrid();
 
-  // ── 출석하기 → 오늘 스탬프 + 경험치 모달 ──
+  // 출석하기 → 오늘 스탬프 + 경험치 모달
   const submit = document.querySelector(".ci-submit");
   const reward = document.querySelector(".ci-reward");
   const modal = document.querySelector(".rs-exp");
@@ -101,7 +99,7 @@
   function evalLevelUp(gainedExp) {
     const XP_PER_LEVEL = 100;
     const storedXp = localStorage.getItem("storit.xp");
-    // 미설정(null)일 땐 데모 시작값 790(레벨 8). Number(null)=0 이므로 null 먼저 분기.
+    // 미설정이면 데모 시작값 790(레벨 8). Number(null)=0 이라 null 을 먼저 분기
     let oldXp = storedXp == null ? 790 : Number(storedXp);
     if (!Number.isFinite(oldXp) || oldXp < 0) oldXp = 790;
     const oldLevel = Math.floor(oldXp / XP_PER_LEVEL) + 1;
@@ -113,7 +111,7 @@
       const t = lvupModal.querySelector(".mn-levelup-lv--to");
       if (f) f.textContent = `LV ${oldLevel}`;
       if (t) t.textContent = `LV ${newLevel}`;
-      // 캐릭터 양옆 쿠키 아이콘 + 보너스 문구는 5레벨 배수 달성 시에만 노출
+      // 5레벨 배수 달성 시에만 보너스 문구·쿠키 노출
       const isBonusLevel = newLevel % 5 === 0;
       lvupModal.querySelectorAll(".mn-levelup-cookie").forEach((c) => {
         c.hidden = !isBonusLevel;
@@ -135,7 +133,6 @@
         ? `${r.streak}일 연속 보너스 + ${num} EXP`
         : `+ ${num} EXP`;
     }
-    // 스트릭 문구를 금액 라인에 통합 → 별도 보너스 라인 미사용
     if (bonusEl) bonusEl.hidden = true;
     leveledUp = evalLevelUp(r.exp);
     modal.hidden = false;
@@ -156,7 +153,7 @@
       .querySelectorAll("[data-close-levelup]")
       .forEach((el) => el.addEventListener("click", closeLv));
 
-    // 프리뷰: checkin.html?levelup → 레벨업 모달 바로 표시 (디자인 확인용)
+    // 프리뷰: checkin.html?levelup
     if (new URLSearchParams(location.search).has("levelup")) {
       lvupModal.hidden = false;
     }
@@ -182,7 +179,7 @@
   if (overlay) overlay.addEventListener("click", closeModal);
   if (closeBtn) closeBtn.addEventListener("click", closeModal);
 
-  // ── 연속 출석 보상 안내 팝업 (ci-info) ──
+  // 연속 출석 보상 안내 팝업 (ci-info)
   const guideRows = document.querySelector(".ci-guide-rows");
   if (guideRows) {
     guideRows.innerHTML = BONUS_TABLE.map(

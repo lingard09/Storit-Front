@@ -1,5 +1,5 @@
 /**
- * 스토릿 - 퀴즈 완료 결과 화면
+ * 퀴즈 완료 결과 화면
  * TODO: 백엔드 연동 시 채점 결과(점수/경험치/시간)를 API 응답으로 교체
  */
 (function () {
@@ -8,17 +8,14 @@
   const elapsed = Number(sessionStorage.getItem("storit.quizElapsed") || 0);
   const title = sessionStorage.getItem("storit.quizTitle");
 
-  /* 메인 카드의 "결과 보기" 로 다시 열람하는 경우(재열람).
-     경험치는 최초 완료 때 이미 지급됐으므로 재지급하지 않고,
-     획득 팝업·레벨업 축하·점수 설명 시트 같은 최초 1회 연출도 띄우지 않는다. */
+  /* 메인 카드의 "결과 보기" 로 다시 여는 경우(재열람).
+     경험치를 재지급하지 않고, 획득 팝업·레벨업·점수 설명 시트도 띄우지 않는다. */
   const isReview = sessionStorage.getItem("storit.resultReview") === "1";
   sessionStorage.removeItem("storit.resultReview");
 
-  /* 프리뷰: ?score=N — 점수를 강제해 상태별 화면을 바로 확인 (main.html?hearts=N 과 동일한 용도)
-       result.html?score=85  → 70점 이상: 축하 문구 + 기본 마스코트
-       result.html?score=69  → 69점 이하: "아쉬워요" 문구 + 책 보는 마스코트
-     맞춘 문제 수·경험치는 이 점수에서 환산해 표시가 서로 어긋나지 않게 한다.
-     TODO: 백엔드 연동 시 이 프리뷰 분기는 제거 */
+  /* 프리뷰: result.html?score=N (69점 이하는 아쉬움 상태)
+     맞춘 문제 수·경험치도 이 점수에서 환산한다.
+     TODO: 백엔드 연동 시 제거 */
   const scoreParam = new URLSearchParams(location.search).get("score");
   const previewScore =
     scoreParam !== null && scoreParam !== "" && Number.isFinite(Number(scoreParam))
@@ -88,7 +85,7 @@
       // TODO: 백엔드 연동 시 응원 등록 API
       localStorage.setItem("storit.myCheer", v); // 메인 응원 피드에 반영
 
-      // 입력창·꼬리·버튼 숨기고 → 작성한 응원 문구(100% 너비) 표시
+      // 입력창을 숨기고 작성한 응원 문구를 표시
       const tail = document.querySelector(".rs-cheer-tail");
       const result = document.querySelector(".rs-cheer-result");
       if (result) {
@@ -132,7 +129,7 @@
     });
   }
 
-  // 링·통계바만 밝게 남기는 스포트라이트 딤 (프레임 레벨, 요소 위치 실측)
+  // 링·통계바만 밝게 남기는 스포트라이트 딤
   const frame = document.querySelector(".frame");
   function showSpotlight() {
     if (!frame) return;
@@ -143,7 +140,7 @@
     const fr = frame.getBoundingClientRect();
     const scale = fr.width / 375 || 1; // 렌더폭/로컬폭 = --frame-scale
 
-    // 프레임-로컬 좌표 구멍 헬퍼 (렌더 오프셋을 scale 로 나눠 프레임 좌표로 환산)
+    // 구멍 좌표를 프레임 기준으로 환산
     const holeRect = (el, pad, rad) => {
       if (!el) return "";
       const b = el.getBoundingClientRect();
@@ -163,15 +160,12 @@
     const scoreEl = document.querySelector(".rs-score");
     const scoreH = scoreEl ? scoreEl.getBoundingClientRect().height / scale : 0;
 
-    // 뷰포트 전체를 덮도록 viewBox·크기 계산(프레임-로컬). 단일 레이어라
-    // 프레임/여백 경계선·밝은 여백이 아예 생기지 않음. 구멍은 프레임 좌표 유지.
-    // 뷰포트에 "딱 맞게" 잡으면 서브픽셀 반올림으로 가장자리 1px 이 딤 밖으로 새어
-    // 원본 배경이 줄로 비친다 → 사방으로 여유를 줘 넘치게 그린다(quiz.js 와 동일).
+    // 화면 전체를 덮도록 viewBox·크기 계산 (구멍은 프레임 좌표 유지)
+    // 가장자리에 틈이 생기지 않게 사방으로 여유를 둔다
     const PAD = 8;
     const vw = window.innerWidth / scale + PAD * 2;
     const vh = window.innerHeight / scale + PAD * 2;
-    // 화면 원점을 프레임 좌표로 환산. 프레임 정렬 방식(중앙/상단)에 상관없이 맞도록
-    // 계산이 아니라 실측(fr)에서 구한다. (이 페이지는 상단 정렬이라 offY ≈ 0)
+    // 화면 원점의 프레임 좌표는 정렬 방식과 무관하게 실측값으로 구한다
     const offX = -fr.left / scale - PAD;
     const offY = -fr.top / scale - PAD;
 
@@ -195,7 +189,7 @@
     if (sp) sp.remove();
     if (frame) frame.classList.remove("rs-spotlighting");
   }
-  // 리사이즈 시 스포트라이트가 떠 있으면 위치 재실측
+  // 리사이즈 시 위치 재계산
   window.addEventListener("resize", () => {
     if (frame && frame.querySelector(".rs-spotlight")) showSpotlight();
   });
@@ -208,15 +202,15 @@
     });
   }
 
-  // ── 레벨업 판정 (경험치 획득으로 레벨 상승 시) ────
+  // 레벨업 판정 (경험치 획득으로 레벨 상승 시)
   // TODO: 백엔드 연동 시 현재 경험치/레벨을 API 응답으로 교체
   const XP_PER_LEVEL = 100;
   const storedXp = localStorage.getItem("storit.xp");
-  // 미설정(null)일 땐 데모 시작값 790(레벨 8). Number(null)=0 이므로 null 을 먼저 분기.
+  // 미설정이면 데모 시작값 790(레벨 8). Number(null)=0 이라 null 을 먼저 분기
   let oldXp = storedXp == null ? 790 : Number(storedXp);
   if (!Number.isFinite(oldXp) || oldXp < 0) oldXp = 790;
   const oldLevel = Math.floor(oldXp / XP_PER_LEVEL) + 1;
-  // 재열람이면 경험치 증가 없음 (열 때마다 중복 지급되는 것을 막음)
+  // 재열람이면 경험치 증가 없음 (중복 지급 방지)
   const newXp = oldXp + (isReview ? 0 : exp);
   const newLevel = Math.floor(newXp / XP_PER_LEVEL) + 1;
   const leveledUp = newLevel > oldLevel;
@@ -228,7 +222,7 @@
     const toEl = lvupModal.querySelector(".mn-levelup-lv--to");
     if (fromEl) fromEl.textContent = `LV ${oldLevel}`;
     if (toEl) toEl.textContent = `LV ${newLevel}`;
-    // 캐릭터 양옆 쿠키 아이콘 + 보너스 문구는 5레벨 배수 달성 시에만 노출
+    // 5레벨 배수 달성 시에만 보너스 문구·쿠키 노출
     const isBonusLevel = newLevel % 5 === 0;
     lvupModal.querySelectorAll(".mn-levelup-cookie").forEach((c) => {
       c.hidden = !isBonusLevel;
@@ -262,7 +256,7 @@
   }
 
   // 경험치 획득 팝업 (진입 시 표시)
-  //  → 닫을 때 레벨업이면 레벨업 모달, 아니면 점수 설명 시트
+  // → 닫을 때 레벨업이면 레벨업 모달, 아니면 점수 설명 시트
   const expModal = document.querySelector(".rs-exp");
   if (expModal && !isReview) {
     expModal.hidden = false; // 팝업일 땐 일반 딤, 하이라이트 없음

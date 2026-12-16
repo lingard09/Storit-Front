@@ -1,7 +1,7 @@
 (function () {
   const $ = (s) => document.querySelector(s);
 
-  // ── 동의 체크 → 탈퇴 버튼 활성화 ──────────────
+  // 동의 체크 → 탈퇴 버튼 활성화
   const agree = $(".wd-agree-check");
   const submit = $(".wd-submit");
   if (agree && submit) {

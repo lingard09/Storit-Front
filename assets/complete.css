@@ -1,4 +1,4 @@
-/* 스토릿 - 교환 완료 */
+/* 교환 완료 */
 
 .cp-page {
   display: flex;
@@ -23,7 +23,7 @@
   z-index: 1;
 }
 
-/* ── 헤더 ─────────────────────────────── */
+/* 헤더 */
 .cp-header {
   flex-shrink: 0;
   height: 60px;
@@ -59,7 +59,7 @@
   margin-right: 40px;
 }
 
-/* ── 스크롤 영역 ──────────────────────── */
+/* 스크롤 영역 */
 .cp-scroll {
   flex: 1;
   overflow-y: auto;
@@ -72,7 +72,7 @@
 /* 완료 일러스트 (컨페티 배경 + 마스코트) */
 .cp-illust-wrap {
   align-self: stretch;
-  margin: 0 -36px; /* 스크롤 좌우 패딩(36px) 상쇄해 화면 너비로 */
+  margin: 0 -36px; /* 좌우 패딩을 상쇄해 화면 너비로 */
   height: 185px;
   position: relative;
   display: flex;
@@ -122,7 +122,7 @@
   color: #3d2000;
 }
 
-/* ── 교환 상세 ────────────────────────── */
+/* 교환 상세 */
 .cp-detail {
   align-self: stretch;
   margin-top: 17px;
@@ -158,7 +158,7 @@
   color: #3d2000;
 }
 
-/* ── 현재 보유 쿠키 ───────────────────── */
+/* 현재 보유 쿠키 */
 .cp-balance {
   align-self: stretch;
   margin-top: 15px;
@@ -239,7 +239,7 @@
   transform: rotate(45deg);
 }
 
-/* ── 하단 CTA (2단) ───────────────────── */
+/* 하단 CTA (2단) */
 .cp-submit-wrap {
   flex-shrink: 0;
   padding: 12px 20px 90px;
@@ -270,7 +270,7 @@
   background: #edebe7;
 }
 
-/* ── 하단 스캘럽 장식 ─────────────────── */
+/* 하단 스캘럽 장식 */
 .cp-scallop {
   position: absolute;
   left: -46.74px;

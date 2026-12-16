@@ -1,4 +1,4 @@
-/* 스토릿 - 공지사항 상세 */
+/* 공지사항 상세 */
 
 .nc-page {
   display: flex;
@@ -7,7 +7,7 @@
   background: var(--yellow);
 }
 
-/* 상단바 아래 크림 본문 시트 (Figma: top 16, 상단 라운드 20) */
+/* 상단바 아래 크림 본문 시트 */
 .nc-page::before {
   content: "";
   position: absolute;
@@ -25,7 +25,7 @@
   z-index: 1;
 }
 
-/* ── 헤더 ─────────────────────────────── */
+/* 헤더 */
 .nc-header {
   flex-shrink: 0;
   height: 60px;
@@ -61,7 +61,7 @@
   margin-right: 40px;
 }
 
-/* ── 본문 스크롤 영역 ──────────────────── */
+/* 본문 스크롤 영역 */
 .nc-scroll {
   flex: 1;
   overflow-y: auto;
@@ -111,7 +111,7 @@
   height: auto;
 }
 
-/* ── 이전글 / 다음글 ──────────────────── */
+/* 이전글 / 다음글 */
 .nc-nav {
   flex-shrink: 0;
   display: flex;
@@ -138,17 +138,17 @@
   justify-content: flex-end;
 }
 
-/* 화살표 아이콘 (에셋). 기본 asset 은 우향(>) → 이전글은 180° 회전해 좌향(<) */
+/* 화살표 에셋은 우향(>)이라 이전글은 180° 회전 */
 .nc-nav-arrow {
   flex-shrink: 0;
   width: 10px;
   height: 18px;
   background: url("icon_nav_chevron.svg") center / contain no-repeat;
-  transform: rotate(180deg); /* 좌향(이전글) */
+  transform: rotate(180deg);
 }
 
 .nc-nav-arrow-next {
-  transform: none; /* 우향(다음글) — asset 기본 방향 */
+  transform: none;
 }
 
 .nc-nav-text {
@@ -190,7 +190,7 @@
   opacity: 0.3;
 }
 
-/* ── 하단 스캘럽 장식 ─────────────────── */
+/* 하단 스캘럽 장식 */
 .nc-scallop {
   position: absolute;
   left: -46.74px;

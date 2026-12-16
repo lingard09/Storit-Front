@@ -1,4 +1,4 @@
-/* 스토릿 - 오늘의 미션 */
+/* 오늘의 미션 */
 
 .ms-page {
   display: flex;
@@ -7,7 +7,7 @@
   background: var(--yellow);
 }
 
-/* 상단바 아래 크림 본문 시트 (Figma: top 16, 상단 라운드 20) */
+/* 상단바 아래 크림 본문 시트 */
 .ms-page::before {
   content: "";
   position: absolute;
@@ -24,7 +24,7 @@
   z-index: 1;
 }
 
-/* ── 헤더 ─────────────────────────────── */
+/* 헤더 */
 .ms-header {
   flex-shrink: 0;
   height: 60px;
@@ -60,7 +60,7 @@
   margin-right: 40px;
 }
 
-/* ── 본문 스크롤 영역 ──────────────────── */
+/* 본문 스크롤 영역 */
 .ms-scroll {
   flex: 1;
   overflow-y: auto;
@@ -71,7 +71,7 @@
   gap: 9px;
 }
 
-/* ── A) 레시피 배너 ───────────────────── */
+/* 레시피 배너 */
 .ms-recipe {
   position: relative;
   width: 340px;
@@ -87,7 +87,7 @@
   left: 16px;
   top: 20px;
   right: 90px;
-  z-index: 1; /* 뒤 배경 일러스트(ms-recipe-mascot) 위에 텍스트 */
+  z-index: 1; /* 일러스트 위 */
 }
 
 .ms-recipe-label {
@@ -120,7 +120,7 @@
   color: #3d2000;
 }
 
-/* 오른쪽 배경 일러스트(재료 씬) — 배너 오른쪽을 채우고 텍스트 뒤에 깔림 */
+/* 오른쪽 배경 일러스트 */
 .ms-recipe-mascot {
   position: absolute;
   right: 0;
@@ -131,7 +131,7 @@
   pointer-events: none;
 }
 
-/* ── B) 타이머 바 ─────────────────────── */
+/* 타이머 바 */
 .ms-timer {
   width: 340px;
   background: #faefdf;
@@ -156,7 +156,7 @@
   color: #5599ee;
 }
 
-/* ── C) 재료 원형 ─────────────────────── */
+/* 재료 원형 */
 .ms-ingredients {
   position: relative;
   width: 340px;
@@ -169,19 +169,12 @@
   flex-shrink: 0;
 }
 
-/* 원 중심을 관통하는 연결선 — 배경선·채움선 모두 점선.
-   border-dashed 는 대시 길이를 브라우저가 박스 길이에 맞춰 늘려서 간격이 들쭉날쭉하고,
-   길이가 다른 두 선(배경/채움) 사이의 위상도 어긋난다.
-   → 반복 그라디언트로 대시 3px + 간격 2px 를 고정하고, 두 선 모두 left:30px 기준으로
-   같은 패턴을 깔아 대시 위치가 정확히 겹치게 한다. */
+/* 원을 잇는 점선. 배경선과 채움선의 대시 위치가 겹치도록 반복 그라디언트로 그린다 */
 .ms-ing-line,
 .ms-ing-line-fill {
   position: absolute;
   left: 30px;
-  /* 원(.ms-ing-circle)의 세로 중앙을 관통하도록.
-     원은 컨테이너(81) 안에서 top 11 ~ bottom 56 → 중앙 33.5.
-     선 높이가 1px 이므로 top 33 이면 선 중앙이 33.5 로 정확히 일치한다.
-     (예전 30px 은 원 중앙보다 3px 위였다) */
+  /* 원의 세로 중앙을 지나도록 배치 */
   top: 33px;
   height: 1px;
   background-image: repeating-linear-gradient(
@@ -196,7 +189,7 @@
   right: 30px;
 }
 
-/* 진척도: 완료된(is-done) 재료까지의 구간 (--ing-fill: 0~1, mission.js 설정) */
+/* 진척도: 완료된 재료까지의 구간 (--ing-fill: 0~1, mission.js 가 설정) */
 .ms-ing-line-fill {
   width: calc((100% - 60px) * var(--ing-fill, 0));
 }
@@ -228,7 +221,7 @@
   height: 24px;
 }
 
-/* 에셋별 여백 차이 보정 — 원 안에서 크기가 고르게 보이도록 개별 조정 */
+/* 에셋별 여백 차이를 맞추는 개별 크기 조정 */
 .ms-ing--butter .ms-ing-circle img {
   width: 25px;
   height: 25px;
@@ -260,7 +253,7 @@
   text-align: center;
 }
 
-/* ── D) 미션 리스트 ───────────────────── */
+/* 미션 리스트 */
 .ms-list {
   display: flex;
   flex-direction: column;
@@ -274,9 +267,7 @@
   height: 70px;
   background: #fff;
   border-radius: 10px;
-  /* 테두리를 inset(안쪽)으로 → 불투명한 상태 패널이 위를 덮어,
-     ms-card-status 와 겹치는 부분은 상태 패널 배경색이 보이고 흰 본문 쪽만 테두리가 남음.
-     (outline 은 박스 바깥에 그려져 overflow 로도 못 덮어서 box-shadow inset 사용) */
+  /* 테두리를 안쪽으로 그려 상태 패널과 겹치는 부분은 가려지게 */
   box-shadow: inset 0 0 0 1px #ede5cc;
   overflow: hidden;
 }
@@ -297,7 +288,7 @@
 .ms-card-icon img {
   width: 37px;
   height: 37px;
-  max-width: none; /* base.css 의 img{max-width:100%} 캡 해제 → 자유롭게 크기 조절 */
+  max-width: none; /* base.css 의 max-width:100% 해제 */
 }
 
 .ms-card-mid {
@@ -338,7 +329,6 @@
 
 .ms-card-count {
   position: absolute;
-  /* 진행바(left 75 ~ 192) 오른편, 바와 같은 높이 */
   left: 198px;
   bottom: 8px;
   font-size: 10px;
@@ -403,7 +393,7 @@
   padding: 5px 10px;
 }
 
-/* ── 하단 스캘럽 장식 ─────────────────── */
+/* 하단 스캘럽 장식 */
 .ms-scallop {
   position: absolute;
   left: -46.74px;
@@ -426,9 +416,8 @@
   margin-left: -22.2px;
 }
 
-/* ── 완료 카드 (재료 다 모음 → mission_done.html) ───────── */
-/* mission_done(완료 화면)은 스크롤 없이 한 화면에 들어오도록 하단 여백 축소.
-   .ms-complete 를 가진 스크롤에만 적용 → mission.html(카드 리스트) 스크롤엔 영향 없음. */
+/* 완료 카드 (재료 다 모음 → mission_done.html) */
+/* 완료 화면은 스크롤 없이 들어오도록 하단 여백 축소 (.ms-complete 가 있을 때만) */
 .ms-scroll:has(.ms-complete) {
   padding-bottom: 60px;
 }
@@ -481,7 +470,7 @@
 .ms-baked[hidden] {
   display: none;
 }
-/* 완료(비활성) 버튼 — 배경은 #5D3300 그대로, 글자만 흐리게 */
+/* 완료(비활성) 버튼 */
 .ms-bake-btn:disabled {
   background: #5d3300;
   color: rgba(255, 217, 94, 0.3);

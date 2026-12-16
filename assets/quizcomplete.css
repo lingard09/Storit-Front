@@ -1,23 +1,17 @@
-/* 스토릿 - 퀴즈 등록 완료 */
+/* 퀴즈 등록 완료 */
 
-/* 배경: 화면 전체를 채우는 별도 레이어 (컴포넌트와 분리, 선명하게 cover) */
+/* 배경: 화면 전체를 채우는 별도 레이어 */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 0;
-  /* 이미지 비율이 프레임과 거의 같아 cover 로는 세로 여백이 없음(위치 조절 불가).
-     세로 120% 로 키워 여백을 만든 뒤 position-y 로 아래로 이동 */
-  /* 가로 105% 로 항상 폭을 채워(=좌우 여백 없음) 어떤 비율(SE 375×667, 414×846, 360×760…)에서도
-     여백이 없음. 세로는 비율상 넘쳐서 여백이 생기므로 background-position 으로 아래 이동 가능.
-     (translateY 로 밀면 상단에 빈틈이 생겨 넓은 뷰포트에서 여백으로 드러남 → position 방식으로 대체) */
+  /* 가로 105% 로 항상 폭을 채우고, 세로 위치는 background-position 으로 조절 */
   background: var(--bg) url("quiz_complete_bg.png") 50% 0% / 105% auto no-repeat;
-  transform: scaleX(-1); /* 원본 좌우반전 유지 */
+  transform: scaleX(-1); /* 좌우반전 */
 }
 
-/* 가로 기준 스케일 비율(예: 384×854)에서 프레임이 뷰포트보다 짧을 때 세로 중앙정렬 +
-   scale(원점 center) 때문에 상단띠 위에 배경 이미지가 보임.
-   → 상단 정렬 + 스케일 원점을 top 으로 바꿔 상단띠를 화면 맨 위에 고정 */
+/* 프레임을 상단 정렬해 상단 띠 위로 배경이 보이지 않게 함 */
 body:has(.qcc-page) {
   align-items: flex-start;
 }
@@ -29,8 +23,7 @@ body:has(.qcc-page) {
   display: flex;
   flex-direction: column;
   padding-top: 16px;
-  /* 상단 노란 띠(다른 페이지와 동일). 헤더 라운드(20px) 코너 틈에도 노란색이 비치도록
-     16+20=36px 까지 노랑 → 헤더가 가리는 부분 외 코너에서만 노랑이 드러남. 그 아래는 투명(이미지) */
+  /* 상단 노란 띠. 헤더 라운드 모서리까지 노랑이 비치도록 36px(16+20) */
   background: linear-gradient(var(--yellow) 36px, transparent 36px) no-repeat;
 }
 .qcc-header,
@@ -40,7 +33,7 @@ body:has(.qcc-page) {
   z-index: 1;
 }
 
-/* ── 헤더 ─────────────────────────────── */
+/* 헤더 */
 .qcc-header {
   flex-shrink: 0;
   height: 60px;
@@ -75,7 +68,7 @@ body:has(.qcc-page) {
   margin-right: 40px;
 }
 
-/* ── 완료 본문 ─────────────────────────── */
+/* 완료 본문 */
 .qcc-body {
   flex: 1;
   position: relative;
@@ -85,16 +78,16 @@ body:has(.qcc-page) {
   justify-content: center;
 }
 
-/* 말풍선 (speech_bubble.svg 위에 텍스트) */
+/* 말풍선 */
 .qcc-bubble {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 133px;
   height: 102px;
-  /* 몸통 중앙(padding-bottom 15) 기준에서 왼쪽 5px·아래 5px 이동 */
-  padding-right: 10px; /* 왼쪽으로 5px */
-  padding-bottom: 5px; /* 위로 미는 양을 15→5 로 줄여 아래로 5px */
+  /* 텍스트를 말풍선 몸통에 맞추는 위치 보정 */
+  padding-right: 10px;
+  padding-bottom: 5px;
   background: url("speech_bubble.svg") center / contain no-repeat;
   text-align: center;
   font-family: var(--font-display);
@@ -118,12 +111,12 @@ body:has(.qcc-page) {
   height: auto;
 }
 
-/* 배경 장식: 이제 body::before 전체 레이어가 담당하므로 프레임 내부 이미지는 숨김 */
+/* body::before 가 담당하므로 프레임 내부 이미지는 숨김 */
 .qcc-bg {
   display: none;
 }
 
-/* ── 홈 버튼 ───────────────────────────── */
+/* 홈 버튼 */
 .qcc-bar {
   position: absolute;
   left: 20px;

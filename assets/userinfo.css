@@ -1,6 +1,6 @@
-/* 스토릿 - 유저 정보 입력 (공통 시트는 sheet.css) */
+/* 유저 정보 입력 (공통 시트는 sheet.css) */
 
-/* 제목 블록 (Figma: 194 @ 31, 97 — 시트 기준) */
+/* 제목 블록 */
 .ui-heading {
   position: absolute;
   left: 31px;
@@ -26,7 +26,7 @@
   color: var(--muted);
 }
 
-/* 프로필 배지 (Figma: 105x105 @ 133, 211) */
+/* 프로필 배지 */
 .ui-badge {
   position: absolute;
   left: 133px;
@@ -51,7 +51,7 @@
   height: 70px;
 }
 
-/* 편집 배지 — 원 바깥 우하단 (Figma: 30x30 @ 77, 77) */
+/* 편집 배지 — 원 바깥 우하단 */
 .ui-badge-edit {
   position: absolute;
   left: 77px;
@@ -64,7 +64,7 @@
   cursor: pointer;
 }
 
-/* 입력 카드 (Figma: 330 @ 21, 354) */
+/* 입력 카드 */
 .ui-card {
   position: absolute;
   left: 21px;
@@ -79,7 +79,7 @@
 .ui-fields {
   display: flex;
   flex-direction: column;
-  gap: 10px; /* 필드 그룹 사이 간격(필드↔다음 라벨) 축소 25→16 */
+  gap: 10px; /* 필드 사이 간격 축소 */
 }
 
 .ui-label {
@@ -95,7 +95,7 @@
   color: #e33232;
 }
 
-/* 라벨 + 검증 메시지 (288px 안에서 좌/우 정렬) */
+/* 라벨 + 검증 메시지 */
 .ui-label-row {
   width: 288px;
   display: flex;
@@ -126,7 +126,7 @@
   color: #43bb65;
 }
 
-/* 입력 필드 (Figma: 288x45) */
+/* 입력 필드 */
 .ui-field {
   width: 288px;
   height: 45px;
@@ -157,7 +157,7 @@
   color: var(--brown-800);
 }
 
-/* 입력값이 있을 때 (Figma: 12px/700) */
+/* 입력값이 있을 때 */
 .ui-input:not(:placeholder-shown) {
   font-size: 12px;
   font-weight: 700;
@@ -175,7 +175,7 @@
   outline: none;
 }
 
-/* 성별 선택 (Figma: 140x45 두 개, 간격 8) */
+/* 성별 선택 */
 .ui-gender {
   display: flex;
   gap: 8px;
@@ -200,7 +200,7 @@
     border-color 0.15s ease;
 }
 
-/* 선택 시 (Figma: 배경 #FFD95E, 12px/700, opacity 없음) */
+/* 선택 시 */
 .ui-gender-btn.is-selected {
   opacity: 1;
   background: var(--yellow);
@@ -210,11 +210,11 @@
 }
 
 /* 하단 장식 원 띠 */
-/* 원 6개를 이어붙인 띠 (quiz 와 동일 방식) — 아래로 삐져나가 위 모서리가 물결 */
+/* 원 6개를 이어붙인 띠 */
 .ui-scallop {
   position: absolute;
   left: -46.74px;
-  bottom: -39.58px; /* 96.58 - 57 → 57px 만 보임 */
+  bottom: -39.58px; /* 57px 만 보이게 */
   display: flex;
   align-items: center;
 }
@@ -232,9 +232,9 @@
   margin-left: -22.2px;
 }
 
-/* ── 프로필 설정 모달 ────────────────────── */
+/* 프로필 설정 모달 */
 
-/* 프레임(z-index:1) 밖 body 직속이라 z-index 없으면 프레임 아래로 깔림 → 최상단으로 */
+/* 프레임(z-index:1) 위로 */
 .ui-modal {
   position: fixed;
   inset: 0;
@@ -255,7 +255,7 @@
   cursor: pointer;
 }
 
-/* 모달 카드 (Figma: 330x407 @ 21, 203) */
+/* 모달 카드 */
 .ui-modal-card {
   position: absolute;
   left: 21px;
@@ -266,7 +266,7 @@
   border-radius: 24px;
 }
 
-/* 닫기 (Figma: 18x18 @ 297, 15) */
+/* 닫기 */
 .ui-modal-close {
   position: absolute;
   left: 297px;
@@ -281,7 +281,7 @@
   line-height: 0;
 }
 
-/* 제목 (Figma: top 24, 20px/700) */
+/* 제목 */
 .ui-modal-title {
   position: absolute;
   left: 0;
@@ -294,7 +294,7 @@
   color: #000;
 }
 
-/* 현재 아바타 미리보기 (Figma: 70x70 @ 130, 71) */
+/* 현재 아바타 미리보기 */
 .ui-modal-preview {
   position: absolute;
   left: 130px;
@@ -313,7 +313,7 @@
   height: 50px;
 }
 
-/* 아바타 선택 그리드 (Figma: 271 wide @ 29, 160) */
+/* 아바타 선택 그리드 */
 .ui-avatar-grid {
   position: absolute;
   left: 29px;
@@ -355,7 +355,7 @@
   box-sizing: content-box;
 }
 
-/* 앨범에서 사진 선택 (Figma: 273x40 @ top 270) */
+/* 앨범에서 사진 선택 */
 .ui-modal-album {
   position: absolute;
   left: 50%;
@@ -375,7 +375,7 @@
   cursor: pointer;
 }
 
-/* 확인 (Figma: 270x48 @ top 330) */
+/* 확인 */
 .ui-modal-confirm {
   position: absolute;
   left: 50%;
@@ -404,14 +404,14 @@
   object-fit: cover;
 }
 
-/* 샘플 아바타(svg)도 70×70 슬롯을 꽉 채움 — 옵션 2~8 svg 가 43×43 라 작게 좌상단에 박히던 문제 해결 */
+/* 샘플 아바타도 슬롯을 꽉 채움 */
 .ui-avatar svg {
   width: 100%;
   height: 100%;
   display: block;
 }
 
-/* ── 출생연도 설정 모달 ──────────────────── */
+/* 출생연도 설정 모달 */
 
 .by-modal {
   position: absolute;
@@ -436,7 +436,7 @@
   cursor: pointer;
 }
 
-/* 카드 (Figma: 330x268) — 화면 중앙 배치 */
+/* 카드 — 화면 중앙 배치 */
 .by-card {
   position: relative;
   width: 330px;
@@ -459,7 +459,7 @@
   line-height: 0;
 }
 
-/* 제목 (Figma: 18px/700 @ top 24) */
+/* 제목 */
 .by-title {
   position: absolute;
   left: 0;
@@ -472,7 +472,7 @@
   color: #000;
 }
 
-/* 연도 휠 — 3행 노출, 가운데가 선택 (Figma: 밴드 96~141) */
+/* 연도 휠 — 3행 노출, 가운데가 선택 */
 .by-picker {
   position: absolute;
   left: 0;
@@ -488,7 +488,7 @@
   display: none;
 }
 
-/* 선택 영역 위/아래 주황 선 (Figma: 123x2.5 @ 96, 141) */
+/* 선택 영역 위/아래 주황 선 */
 .by-band {
   position: absolute;
   left: 50%;
@@ -533,7 +533,7 @@
   color: #1c1000;
 }
 
-/* 확인 버튼 (Figma: 205x48 @ 카드 기준 top 199) */
+/* 확인 버튼 */
 .by-confirm {
   position: absolute;
   left: 50%;
@@ -554,14 +554,14 @@
   cursor: pointer;
 }
 
-/* 모달 닫기 아이콘 — 에셋 fill(#888880)에 Figma 스펙의 0.8 알파 적용 */
+/* 모달 닫기 아이콘 */
 .ui-modal-close .ic-close,
 .by-close .ic-close,
 .nt-close .ic-close {
   opacity: 0.8;
 }
 
-/* ── 알림 권한 모달 ──────────────────────── */
+/* 알림 권한 모달 */
 
 .nt-modal {
   position: absolute;
@@ -586,7 +586,7 @@
   cursor: pointer;
 }
 
-/* 카드 (Figma: 330x294) — 화면 중앙 배치 */
+/* 카드 — 화면 중앙 배치 */
 .nt-card {
   position: relative;
   width: 330px;
@@ -609,7 +609,7 @@
   line-height: 0;
 }
 
-/* 초록 원 + 벨 (Figma: 70x70 @ 130, 17) */
+/* 초록 원 + 벨 */
 .nt-icon {
   position: absolute;
   left: 130px;
@@ -662,7 +662,7 @@
   color: var(--muted);
 }
 
-/* 버튼 2개 (Figma: 130x45, 간격 10, @ top 227) */
+/* 버튼 2개 */
 .nt-actions {
   position: absolute;
   left: 5px;
@@ -696,7 +696,7 @@
   color: var(--green);
 }
 
-/* 갈색 CTA 비활성 (Figma: 텍스트 opacity 0.3) */
+/* 갈색 CTA 비활성 */
 .sheet-cta--brown:disabled {
   cursor: default;
   opacity: 0.3;

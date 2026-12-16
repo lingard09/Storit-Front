@@ -1,4 +1,4 @@
-/* 스토릿 - 보관함 */
+/* 보관함 */
 
 .st-page {
   display: flex;
@@ -23,7 +23,7 @@
   z-index: 1;
 }
 
-/* ── 헤더 ─────────────────────────────── */
+/* 헤더 */
 .st-header {
   flex-shrink: 0;
   height: 60px;
@@ -59,7 +59,7 @@
   margin-right: 40px;
 }
 
-/* ── 탭 ───────────────────────────────── */
+/* 탭 */
 .st-tabs {
   flex-shrink: 0;
   display: flex;
@@ -87,7 +87,7 @@
   border-bottom-color: var(--orange);
 }
 
-/* ── 스크롤 영역 ──────────────────────── */
+/* 스크롤 영역 */
 .st-scroll {
   flex: 1;
   overflow-y: auto;
@@ -105,7 +105,7 @@
   color: #1c1000;
 }
 
-/* ── 보상 카드 ────────────────────────── */
+/* 보상 카드 */
 .st-list {
   display: flex;
   flex-direction: column;
@@ -224,7 +224,7 @@
   cursor: default;
 }
 
-/* ── 안내사항 ─────────────────────────── */
+/* 안내사항 */
 .st-notice[hidden] {
   display: none;
 }
@@ -269,7 +269,7 @@
   margin-top: 0.5px;
 }
 
-/* ── 빈 상태 / 더 없음 ────────────────── */
+/* 빈 상태 / 더 없음 */
 .st-empty {
   display: flex;
   flex-direction: column;
@@ -328,7 +328,7 @@
   color: #3d2000;
 }
 
-/* ── 하단 스캘럽 장식 ─────────────────── */
+/* 하단 스캘럽 장식 */
 .st-scallop {
   position: absolute;
   left: -46.74px;

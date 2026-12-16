@@ -1,4 +1,4 @@
-/* 스토릿 - 회원 탈퇴 */
+/* 회원 탈퇴 */
 
 .wd-page {
   display: flex;
@@ -21,7 +21,7 @@
   z-index: 1;
 }
 
-/* ── 헤더 ─────────────────────────────── */
+/* 헤더 */
 .wd-header {
   flex-shrink: 0;
   height: 60px;
@@ -56,7 +56,7 @@
   margin-right: 40px;
 }
 
-/* ── 본문 ─────────────────────────────── */
+/* 본문 */
 .wd-scroll {
   flex: 1;
   overflow-y: auto;
@@ -70,7 +70,7 @@
 }
 .wd-hello {
   padding-top: 26px;
-  padding-left: 23px; /* 다른 행들과 동일한 좌측 들여쓰기 */
+  padding-left: 23px;
 }
 .wd-hello-name {
   display: block;
@@ -82,7 +82,7 @@
 }
 .wd-hello-sub {
   display: block;
-  margin-top: -8px; /* line-height leading 상쇄 → 이름과 시각적 간격 ~5px */
+  margin-top: -8px; /* 이름과의 간격 보정 */
   font-size: 18px;
   font-weight: 700;
   line-height: 25px;
@@ -181,7 +181,7 @@
 /* 탈퇴 사유 */
 .wd-reason-label {
   margin-top: 20px;
-  padding-left: 12px; /* 다른 행들과 동일한 좌측 들여쓰기 */
+  padding-left: 12px;
   font-size: 14px;
   font-weight: 700;
   line-height: 20px;
@@ -189,12 +189,10 @@
 }
 .wd-reason-box {
   margin-top: 9px;
-  /* 유의사항 카드(.wd-notice)와 같은 폭이 되도록 좌측 들여쓰기 없음.
-     예전엔 margin-left:12px 이라 12px 좁고 오른쪽으로 밀려 있었다.
-     (12px 들여쓰기는 .wd-reason-label 같은 '텍스트 행'에만 적용) */
+  /* 유의사항 카드와 같은 폭이 되도록 들여쓰기 없음 */
   height: 127px;
   padding: 18px 13px;
-  background: rgba(250, 239, 223, 0.7); /* #faefdf 투명도 0.7 */
+  background: rgba(250, 239, 223, 0.7);
   border-radius: 10px;
 }
 .wd-reason {
@@ -214,7 +212,7 @@
   color: rgba(136, 136, 128, 0.8);
 }
 
-/* ── 탈퇴 버튼 ─────────────────────────── */
+/* 탈퇴 버튼 */
 .wd-bar {
   flex-shrink: 0;
   padding: 12px 20px 84px;
@@ -234,7 +232,7 @@
   color: #5d3300;
 }
 .wd-submit:disabled {
-  background: var(--yellow); /* 비활성도 활성과 동일한 배경색 */
-  color: rgba(93, 51, 0, 0.3); /* 글자는 이전(opacity 0.3)처럼 흐리게 — #5d3300 알파 0.3 */
+  background: var(--yellow); /* 활성과 같은 배경색 */
+  color: rgba(93, 51, 0, 0.3); /* 글자만 흐리게 */
   cursor: not-allowed;
 }

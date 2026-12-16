@@ -1,5 +1,5 @@
 /**
- * 스토릿 - 메인 화면
+ * 메인 화면
  * TODO: 백엔드 연동 시 목록 API 응답으로 교체
  */
 (function () {
@@ -44,8 +44,7 @@
       </article>`;
     }).join("");
 
-    // 퀴즈 풀기 → 퀴즈 화면 / 이미 푼 작품이면 결과 보기 → 결과 화면
-    // (둘 다 제목·제작자·원작 링크를 전달)
+    // 퀴즈 풀기 → 퀴즈 화면 / 결과 보기 → 결과 화면
     list.querySelectorAll(".mn-card-cta").forEach((btn) => {
       btn.addEventListener("click", () => {
         const w = WEBTOONS[Number(btn.dataset.idx)];
@@ -57,8 +56,8 @@
 
         const done = quizRecords[w.title];
         if (done) {
-          // 저장된 기록을 결과 화면이 읽는 자리에 복원.
-          // 재열람이므로 경험치 재지급·획득 팝업은 뜨지 않게 표시(result.js 가 소비)
+          // 저장된 기록을 결과 화면이 읽는 자리에 복원
+          // 재열람이므로 경험치 재지급·획득 팝업은 띄우지 않음
           sessionStorage.setItem("storit.lastScore", String(done.score));
           sessionStorage.setItem("storit.quizTotal", String(done.total));
           sessionStorage.setItem("storit.quizElapsed", String(done.elapsed));
@@ -71,16 +70,16 @@
     });
   }
 
-  // ── 오늘의 응원 한마디 (읽기 전용 피드) ──────────────────
-  // 응원 "입력"은 퀴즈 완료 후 결과 화면에서만. 메인은 커뮤니티 응원을 보여주기만 함.
+  // 오늘의 응원 한마디 (읽기 전용 피드)
+  // 입력은 결과 화면에서만 하고, 메인은 보여주기만 한다
   (function initCheer() {
     const section = document.querySelector(".mn-cheer");
     if (!section) return;
     const listEl = section.querySelector(".mn-cheer-list");
     if (!listEl) return;
 
-    // 커뮤니티 응원 (백엔드 연동 시 목록 API 응답으로 교체)
-    // ?cheer=none 프리뷰: 응원이 하나도 없는 빈 상태 확인용
+    // TODO: 백엔드 연동 시 목록 API 응답으로 교체
+    // 프리뷰: ?cheer=none → 빈 상태
     const noCheer =
       new URLSearchParams(location.search).get("cheer") === "none";
     const COMMUNITY = noCheer
@@ -95,14 +94,14 @@
     const esc = (s) =>
       s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-    // 결과 화면에서 남긴 내 응원이 있으면 맨 위(강조)에, 그 뒤 커뮤니티 응원
+    // 내 응원이 있으면 맨 위에 강조
     const saved = localStorage.getItem("storit.myCheer");
     const rows = saved
       ? [{ msg: saved, who: nickname, mine: true }, ...COMMUNITY]
       : COMMUNITY;
 
     if (rows.length === 0) {
-      // 응원이 하나도 없을 때: 첫 응원 유도 카드 (mn-cheer-empty)
+      // 응원이 하나도 없을 때: 첫 응원 유도 카드
       listEl.hidden = true;
       let empty = section.querySelector(".mn-cheer-empty");
       if (!empty) {
@@ -129,10 +128,9 @@
     listEl.hidden = false;
   })();
 
-  // ── 첫날(가입 24시간) 하트 무제한 이벤트 ──────────────────
-  // welcome → main 첫 진입 시점을 기준으로 24시간. 재방문에도 유지되도록
-  // 종료 시각을 localStorage 에 굽는다. 헤더 하트와 "오늘의 퀴즈" 바가 함께 이 상태를 따른다.
-  // 미리보기: ?hearts=inf
+  // 첫날(가입 24시간) 하트 무제한 이벤트
+  // 메인 첫 진입부터 24시간. 종료 시각을 localStorage 에 저장한다.
+  // 프리뷰: ?hearts=inf
   const HEARTS_PARAM = new URLSearchParams(location.search).get("hearts");
   const UNLIMITED_HEARTS = (function () {
     const FIRST_DAY_MS = 24 * 60 * 60 * 1000;
@@ -146,7 +144,6 @@
       );
     }
     const end = Number(localStorage.getItem("storit.firstDayEnd")) || 0;
-    //return HEARTS_PARAM === "inf" || Date.now() < end;
     if (HEARTS_PARAM !== null) {
       return HEARTS_PARAM === "inf";
     }
@@ -163,12 +160,12 @@ return Date.now() < end;
     if (!free || !sub) return;
 
     free.classList.add("is-unlimited");
-    // 텍스트를 span 으로 감싸 아이콘과 동등한 flex 아이템으로 → 세로 중심 정렬
+    // 아이콘과 세로 중심을 맞추려고 span 으로 감쌈
     free.innerHTML =
       `<span class="mn-quizbar-free-text">보유 하트</span>` +
       `<img class="mn-quizbar-inf" src="assets/bar_infinite.svg" alt="무제한" />`;
-    // 실제 첫날 종료 시각 사용.
-    // ?hearts=inf 미리보기에 저장값 없을 수 있어 24시간 기본값으로 표시 HH:MM 카운트 다운
+    // 실제 종료 시각 사용
+    // 저장값이 없으면 24시간으로 표시
     const storedEnd =
       Number(localStorage.getItem("storit.firstDayEnd")) || 0;
       
@@ -195,8 +192,8 @@ return Date.now() < end;
       setInterval(updateUnlimitedTime, 60 * 1000);
   })();
 
-  // ── 헤더 하트 / 리필 타이머 ──────────────────
-  // MAX 이면 "하트 MAX!!", 하트가 줄면 채운+빈 하트 + 작은 하트 + "MM:SS 남음" 카운트다운
+  // 헤더 하트 / 리필 타이머
+  // MAX 면 "하트 MAX!!", 줄면 남은 시간 카운트다운
   (function initHearts() {
     const wrap = document.querySelector(".mn-hearts");
     if (!wrap) return;
@@ -207,10 +204,10 @@ return Date.now() < end;
     const MAX = 2;
     const REFILL_SEC = 30 * 60; // 하트 1개 리필 30분
 
-    // 현재 하트 값 우선순위:
-    //   1) URL 쿼리 ?hearts=N  — 상태별 모습 미리보기용(예: main.html?hearts=0)
-    //   2) localStorage "storit.hearts" — 백엔드/저장값 연동
-    //   3) 미설정 시 데모로 줄어든 상태(1)
+    // 현재 하트 값 우선순위
+    // 1) ?hearts=N 프리뷰
+    // 2) localStorage "storit.hearts"
+    // 3) 미설정 시 데모 값(1)
     const paramHearts = HEARTS_PARAM;
     const storedHearts = localStorage.getItem("storit.hearts");
     let hearts;
@@ -237,7 +234,7 @@ return Date.now() < end;
    }
 
     function renderHearts() {
-      // 무제한: 하트 만땅 + 두 번째 하트 가운데에 무한대 마크, 충전(+) 없음
+      // 무제한: 하트 가득 + 무한대 마크, 충전(+) 없음
       if (unlimited) {
         row.innerHTML =
           `<img src="assets/icon_heart.svg" alt="" />` +
@@ -270,7 +267,7 @@ return Date.now() < end;
       return `${String(m).padStart(2, "0")}:${String(ss).padStart(2, "0")}`;
     };
 
-    let remain = 28 * 60 + 45; // 시안값 28:45 (데모). 실제로는 서버 리필 시각 기준
+    let remain = 28 * 60 + 45; // 데모 값. 실제로는 서버 리필 시각 기준
     let timer = null;
 
     function showMax() {
@@ -295,11 +292,11 @@ return Date.now() < end;
       }
     }
 
-    // ── 하트 충전 모달 ──
+    // 하트 충전 모달
     const modal = document.querySelector(".mn-heart-modal");
     function openHeartModal() {
       if (!modal) return;
-      // 모달 하트는 헤더(메인)의 현재 하트 개수와 동일하게 — 채움/빈 표시
+      // 모달 하트는 헤더의 현재 하트 개수와 동일하게
       const hh = modal.querySelector(".mn-hm-hearts");
       if (hh) {
         let html = "";
@@ -342,9 +339,8 @@ return Date.now() < end;
   if (coach && sessionStorage.getItem("storit.showMainCoach") === "1") {
     sessionStorage.removeItem("storit.showMainCoach");
 
-    // 하이라이트 링·말풍선을 실제 "퀴즈 풀기" 버튼(첫 카드)에 맞춰 배치.
-    // 버튼은 JS로 동적 생성되므로 좌표 하드코딩 대신 실측해서 감싼다.
-    // (프레임이 --frame-scale 로 스케일되므로 스케일을 나눠 프레임 기준 좌표로 환산)
+    // 하이라이트 링·말풍선을 실제 "퀴즈 풀기" 버튼 위치에 맞춰 배치
+    // 좌표는 --frame-scale 로 나눠 프레임 기준으로 환산
     const placeCoach = () => {
       const ring = coach.querySelector(".mn-coach-ring");
       const tip = coach.querySelector(".mn-coach-tip");
@@ -371,7 +367,7 @@ return Date.now() < end;
       // 버튼 모서리 곡률에 맞춰 감싸기
       const radius = parseFloat(getComputedStyle(btn).borderRadius) || 10;
       ring.style.borderRadius = radius + pad + "px";
-      // 말풍선: 링 위쪽, 화살표(75% 지점)가 링 중앙을 가리키도록
+      // 말풍선 화살표(75% 지점)가 링 중앙을 가리키도록
       if (tip) {
         const ringCx = x + w / 2;
         tip.style.left = ringCx - 0.75 * tip.offsetWidth + "px";
@@ -389,7 +385,7 @@ return Date.now() < end;
     });
   }
 
-  // ── 첫 방문 하트 무제한 모달 ──
+  // 첫 방문 하트 무제한 모달
   // 코치 시트 "알겠어요!" 를 누르면 이어서 표시
   const firstModal = document.querySelector(".mn-first");
   function openFirstModal() {
@@ -401,8 +397,7 @@ return Date.now() < end;
         firstModal.hidden = true;
       });
     });
-    // "퀴즈 풀러 가기" → 첫 카드의 퀴즈 풀기와 동일 동작
-    // (제목·제작자·원작 링크 저장 후 quiz.html 이동 로직을 그대로 재사용)
+    // 첫 카드의 퀴즈 풀기와 동일 동작
     const goBtn = firstModal.querySelector(".mn-first-cta");
     if (goBtn) {
       goBtn.addEventListener("click", () => {
@@ -410,7 +405,7 @@ return Date.now() < end;
       });
     }
 
-    // 프리뷰: main.html?first → 모달 바로 표시 (디자인 확인용)
+    // 프리뷰: main.html?first
     if (new URLSearchParams(location.search).has("first")) openFirstModal();
   }
 
@@ -430,7 +425,7 @@ return Date.now() < end;
   }
 
   // 레벨업 모달 — ?levelup 프리뷰 / 실제 레벨업 시 open
-  // 실제 연동: openLevelUp(newLevel) 로 호출하면 동적으로 표시됨
+  // openLevelUp(newLevel) 로 호출
   const lvModal = document.querySelector(".mn-levelup");
   const openLevelUp = (newLevel) => {
     if (!lvModal) return;
@@ -442,7 +437,7 @@ return Date.now() < end;
     };
     setTxt(".mn-levelup-lv--from", `LV ${from}`);
     setTxt(".mn-levelup-lv--to", `LV ${to}`);
-    // 매 5레벨 달성 시에만 보너스 쿠키 문구 + 캐릭터 양옆 쿠키 아이콘 노출
+    // 5레벨 배수 달성 시에만 보너스 문구·쿠키 노출
     const isBonusLevel = to % 5 === 0;
     const bonus = lvModal.querySelector(".mn-levelup-bonus");
     if (bonus) bonus.hidden = !isBonusLevel;
@@ -466,7 +461,7 @@ return Date.now() < end;
     openLevelUp(parseInt(lvParams.get("levelup"), 10) || curLevel + 1);
   }
 
-  // 헤더 알림(종) → 커뮤니티 편지함 (L-1': 홈에서 들어옴 — 필터 "전체", 뒤로 = 홈)
+  // 알림(종) → 편지함
   const bell = document.querySelector(".mn-bell");
   if (bell) {
     bell.addEventListener("click", () => {
@@ -478,7 +473,6 @@ return Date.now() < end;
   const navItems = [...document.querySelectorAll(".mn-nav-item")];
   navItems.forEach((btn) => {
     btn.addEventListener("click", () => {
-      // 상점 → 상점 페이지로 이동
       if (btn.classList.contains("mn-nav-item--shop")) {
         window.location.href = "shop.html";
         return;
@@ -490,11 +484,10 @@ return Date.now() < end;
   });
 
   // 요일 탭
-  // "전체" 와 오늘 이외의 요일은 아직 열리지 않은 회차 →
-  // 카드 CTA 를 "N요일 오픈" 비활성 버튼으로 바꾼다.
+  // 오늘 이외의 요일은 카드 CTA 를 "N요일 오픈" 비활성 버튼으로 바꾼다
   const days = [...document.querySelectorAll(".mn-day")];
 
-  // 실제 오늘 요일로 초기 탭을 맞춘다 (마크업의 is-active 는 JS 미실행 시 폴백)
+  // 실제 오늘 요일로 초기 탭을 맞춘다
   const DAY_LABELS = ["일", "월", "화", "수", "목", "금", "토"];
   const todayLabel = DAY_LABELS[new Date().getDay()];
   const todayBtn = days.find((b) => b.textContent.trim() === todayLabel);
@@ -509,7 +502,7 @@ return Date.now() < end;
       btn.classList.toggle("is-locked", locked);
       btn.disabled = locked;
       if (locked) {
-        // 퀴즈 풀기와 같은 60x60 박스라 "퀴즈/풀기" 처럼 두 줄로 끊는다
+        // "퀴즈/풀기" 처럼 두 줄로 끊는다
         btn.innerHTML = `${label}요일<br>오픈`;
       } else {
         // 원래 라벨로 복귀 (이미 푼 작품이면 "결과 보기")
@@ -568,7 +561,7 @@ return Date.now() < end;
         toast.hidden = true;
       }, 1000);
     }
-    // 복사되는 초대 메시지 (설치 링크는 배포 시 실제 URL 로 교체)
+    // 복사되는 초대 메시지 (TODO: 설치 링크는 배포 시 실제 URL 로 교체)
     const INSTALL_LINK = "";
     function inviteMessage(code) {
       return (

@@ -1,4 +1,4 @@
-/* 스토릿 - 상점 */
+/* 상점 */
 
 .sh-page {
   display: flex;
@@ -7,7 +7,7 @@
   background: var(--yellow);
 }
 
-/* 상단바 아래 크림 시트 (Figma: top 16, 라운드 20) */
+/* 상단바 아래 크림 시트 */
 .sh-page::before {
   content: "";
   position: absolute;
@@ -23,7 +23,7 @@
   z-index: 1;
 }
 
-/* ── 헤더 ─────────────────────────────── */
+/* 헤더 */
 .sh-header {
   flex-shrink: 0;
   height: 60px;
@@ -59,11 +59,11 @@
   margin-right: 40px;
 }
 
-/* ── 스크롤 영역 ──────────────────────── */
+/* 스크롤 영역 */
 .sh-scroll {
   flex: 1;
   overflow-y: auto;
-  padding: 0 20px 96px; /* 하단 네비게이션(84px) 공간 확보 */
+  padding: 0 20px 96px; /* 하단 네비 공간 */
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -77,7 +77,7 @@
 
 
 
-/* ── 하단 광고 ────────────────────────── */
+/* 하단 광고 */
 .sh-ad {
   position: relative;
   flex-shrink: 0;
@@ -154,7 +154,7 @@
   transform: rotate(45deg);
 }
 
-/* ── 쿠키 교환 배너 ───────────────────── */
+/* 쿠키 교환 배너 */
 .sh-banner {
   display: flex;
   flex-direction: column;
@@ -170,13 +170,13 @@
   overflow: hidden;
 }
 
-/* 배너 배경 이미지 (우측, 은은하게) */
+/* 배너 배경 이미지 */
 .sh-banner-bg {
   position: absolute;
   right: -65px;
   bottom: -100px;
   width: 430px;
-  max-width: none; /* base.css 의 img max-width:100% 해제 */
+  max-width: none; /* base.css 의 max-width:100% 해제 */
   height: auto;
   opacity: 0.5;
   transform: scaleX(-1); /* 좌우반전 */
@@ -254,7 +254,7 @@
   height: 16px;
 }
 
-/* 쿠키 아이콘 + 개수 (내부 gap 3px) */
+/* 쿠키 아이콘 + 개수 */
 .sh-mycookie-count {
   display: inline-flex;
   align-items: center;
@@ -286,7 +286,7 @@
   cursor: pointer;
 }
 
-/* ── 카테고리 ─────────────────────────── */
+/* 카테고리 */
 .sh-cats {
   display: flex;
   background: #fff;
@@ -323,7 +323,7 @@
   background: var(--ico) center / contain no-repeat;
 }
 
-/* 활성 시 네거티브(갈색 채움 + 크림 디테일) 아이콘으로 교체 */
+/* 활성 아이콘으로 교체 */
 .sh-cat.is-active .sh-cat-ico {
   background-image: var(--ico-on);
 }
@@ -333,7 +333,7 @@
   line-height: 24px;
 }
 
-/* ── 섹션 공통 ────────────────────────── */
+/* 섹션 공통 */
 .sh-sec {
   display: flex;
   flex-direction: column;
@@ -383,7 +383,7 @@
   background: url("icon_chevron_down.svg") center / contain no-repeat;
 }
 
-/* ── 정렬 드롭다운 ─────────────────────── */
+/* 정렬 드롭다운 */
 .sh-sort-wrap {
   position: relative;
 }
@@ -468,7 +468,7 @@
   height: 10px;
 }
 
-/* 숫자를 아이콘과 같은 높이 박스에서 중앙 정렬 */
+/* 아이콘과 같은 높이에서 중앙 정렬 */
 .sh-price-num {
   display: inline-flex;
   align-items: center;
@@ -476,7 +476,7 @@
   line-height: 1;
 }
 
-/* ── 추천상품 (가로) ──────────────────── */
+/* 추천상품 (가로) */
 .sh-reco-wrap {
   display: flex;
   align-items: center;
@@ -573,7 +573,7 @@
   transform: translate(-70%, -50%) rotate(45deg);
 }
 
-/* ── 전체상품 (2열 그리드) ────────────── */
+/* 전체상품 (2열 그리드) */
 .sh-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);

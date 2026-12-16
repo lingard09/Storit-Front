@@ -1,12 +1,10 @@
-/* 스토릿 - 공통 시트 레이아웃 (노란 배경 위 크림 시트 + 헤더 + 뒤로가기) */
+/* 공통 시트 레이아웃 (노란 배경 위 크림 시트 + 헤더 + 뒤로가기) */
 /* .terms-* 는 기존 약관 페이지 호환용 별칭 */
 
-/* 배경(노랑 바탕 + 크림 시트)을 화면 전체 폭 레이어로 확장 → 좌우 여백 없이 꽉 참.
-   프레임(375px, overflow:hidden)에 갇히지 않도록 body 레이어로 처리하고,
-   --frame-scale로 프레임 콘텐츠와 동일 비율로 스케일. */
+/* 배경(노랑 + 크림 시트)을 화면 전체 폭 레이어로 확장 */
 .sheet-page,
 .terms-page {
-  background: transparent; /* 배경은 body 레이어가 담당 → 프레임 투명 */
+  background: transparent; /* 배경은 body 레이어가 담당 */
 }
 
 /* 노란 바탕 전체 */
@@ -18,7 +16,7 @@ body:has(.sheet-page, .terms-page)::before {
   background: var(--yellow);
 }
 
-/* 크림 시트 전체 폭 (상단 16px 아래, 상단 라운드 20) */
+/* 크림 시트 */
 body:has(.sheet-page, .terms-page)::after {
   content: "";
   position: fixed;
@@ -32,7 +30,7 @@ body:has(.sheet-page, .terms-page)::after {
     calc(20px * var(--frame-scale, 1)) 0 0;
 }
 
-/* 시트 (Figma: top 16, 상단 라운드 20) — 배경은 body::after가 담당하므로 위치 컨테이너로만 사용 */
+/* 시트 위치 컨테이너 (배경은 body::after 가 담당) */
 .sheet,
 .terms-sheet {
   position: absolute;
@@ -53,8 +51,7 @@ body:has(.sheet-page, .terms-page)::after {
   height: 60px;
 }
 
-/* 헤더 40x40 버튼 @ 16, 10 — 다른 페이지 헤더(.xx-header 패딩 0 16px + 40px 버튼)와
-   동일 규격. 헤더 높이 60 기준 세로 중앙. */
+/* 뒤로가기 버튼 40x40 (다른 페이지 헤더와 동일) */
 .sheet-back,
 .terms-back {
   position: absolute;
@@ -68,7 +65,7 @@ body:has(.sheet-page, .terms-page)::after {
   cursor: pointer;
 }
 
-/* 아이콘 24x24 버튼 중앙 → 프레임 좌측에서 24px (다른 페이지와 동일 지점) */
+/* 아이콘 */
 .sheet-back::before,
 .terms-back::before {
   content: "";
@@ -80,9 +77,7 @@ body:has(.sheet-page, .terms-page)::after {
   background: url("icon_back.svg") center / contain no-repeat;
 }
 
-/* frame-scale.js 가 body 직속으로 옮긴 뒤 화면 좌상단 고정.
-   프레임 스케일에서 벗어나 언스케일 40px 로 렌더 → terms-back 과 동일 크기·좌표.
-   top 26 = 시트16 + 백10 (terms.css 의 body > .terms-back 과 동일) */
+/* frame-scale.js 가 body 직속으로 옮긴 뒤 화면 좌상단 고정 (terms.css 와 동일 좌표) */
 body > .sheet-back {
   position: fixed;
   left: 16px;
@@ -90,7 +85,7 @@ body > .sheet-back {
   z-index: 25;
 }
 
-/* 헤더 타이틀 (Figma: 272x22 @ 50, 19) */
+/* 헤더 타이틀 */
 .sheet-title,
 .terms-header-title {
   position: absolute;
@@ -104,7 +99,7 @@ body > .sheet-back {
   color: #1c1000;
 }
 
-/* 하단 CTA (Figma: 320x56 @ top 672) */
+/* 하단 CTA */
 .sheet-cta,
 .terms-cta {
   position: absolute;
@@ -135,7 +130,7 @@ body > .sheet-back {
   border-color: var(--orange);
 }
 
-/* 갈색 CTA (초대코드 페이지 등) */
+/* 갈색 CTA */
 .sheet-cta--brown {
   background: var(--brown-700);
   border-color: var(--brown-700);

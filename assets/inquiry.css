@@ -1,4 +1,4 @@
-/* 스토릿 - 이용문의 */
+/* 이용문의 */
 
 .iq-page {
   display: flex;
@@ -6,8 +6,7 @@
   padding-top: 16px;
   background: var(--yellow);
 }
-/* 전체 폭 시트는 base.css의 시트 패턴 규칙(.iq-page 포함)이 담당.
-   단, inquiry 는 시트를 흰색으로 오버라이드 → 크림(var(--bg))이 iq-textbox 배경으로만 보이게 */
+/* 배경 시트를 흰색으로 (크림은 입력 박스 배경으로만 사용) */
 .iq-page::before {
   content: "";
   position: absolute;
@@ -26,7 +25,7 @@ body:has(.iq-page)::before {
   z-index: 1;
 }
 
-/* ── 헤더 ─────────────────────────────── */
+/* 헤더 */
 .iq-header {
   flex-shrink: 0;
   height: 60px;
@@ -61,7 +60,7 @@ body:has(.iq-page)::before {
   margin-right: 40px;
 }
 
-/* ── 본문 ─────────────────────────────── */
+/* 본문 */
 .iq-scroll {
   overflow-y: auto;
   padding: 20px 30px 0px 30px;
@@ -87,16 +86,7 @@ body:has(.iq-page)::before {
   color: rgba(136, 136, 128, 0.8);
 }
 
-/* 문의 유형 칩 — flex-wrap + 남는 폭을 칩이 나눠 갖는 방식.
-   grid(3열)로는 열 폭이 그 열의 가장 긴 칩에 맞춰져서,
-   칩을 늘리면 내부 패딩이 칩마다 달라지고(4.99~14.69px 편차),
-   안 늘리면 짧은 칩 오른쪽에 열 여백이 남아 칩 사이가 들쭉날쭉하게 벌어졌다.
-   1fr 균등 분할은 가장 긴 칩("내 웹툰 퀴즈/심사")이 칸을 넘겨서 못 쓴다.
-   → flex-wrap 으로 흘리고, 줄에 남는 폭은 gap 이 아니라 flex-grow 로
-     그 줄의 칩들이 똑같이 나눠 갖는다. 덕분에
-       · 칩 사이 간격 = gap 선언값 8px 고정
-       · 각 줄 오른쪽 끝이 컨테이너 우측(315px)에 맞아 1행·2행 끝선이 일치
-       · 한 줄 안에서 패딩이 균일 (줄끼리는 남는 폭 차이만큼 0.5px 이내) */
+/* 문의 유형 칩: 줄에 남는 폭을 그 줄의 칩들이 나눠 가져 오른쪽 끝선을 맞춘다 */
 .iq-types {
   margin-top: 12px;
   display: flex;
@@ -106,17 +96,13 @@ body:has(.iq-page)::before {
 .iq-type {
   display: flex;
   align-items: center;
-  /* grow 로 늘어난 폭이 오른쪽에만 붙어 글자가 왼쪽으로 쏠리지 않게 가운데 정렬 */
+  /* 늘어난 폭에서도 가운데 정렬 */
   justify-content: center;
-  /* 1 0 auto: 줄바꿈은 내용 크기(auto)로 정해지고, 남는 폭만 균등 분배.
-     shrink 0 — 줄이 넘치면 폭을 줄이는 대신 줄바꿈되게 해서
-     내용이 패딩 밖으로 삐져나오는 걸 막는다. */
+  /* 줄바꿈은 내용 크기로 정하고 남는 폭만 균등 분배 */
   flex: 1 0 auto;
   gap: 6px;
   height: 30px;
-  /* 6px: 한 줄 3개 + gap 8px 가 컨테이너 315px 안에 여유를 두고 들어가야
-     폰트 대체(Noto Sans KR 미로드)로 글자폭이 늘어나도 2개로 줄바꿈되지 않는다.
-     8px 이면 여유가 7px 뿐이라 폰트에 따라 배치가 뒤집혔다. */
+  /* 한 줄에 3개가 들어가도록 좁힘 (8px 이면 폰트에 따라 2개로 줄바꿈됨) */
   padding: 0 6px;
   border: 1px solid #ef9f27;
   border-radius: 21px;
@@ -129,22 +115,19 @@ body:has(.iq-page)::before {
   color: #3d2000;
   white-space: nowrap;
 }
-/* 마지막 칩("기타 문의")은 7개 중 3+3+1 로 끊겨 혼자 3행에 남는다.
-   grow 를 그대로 두면 혼자 한 줄 315px 를 다 채워버리므로 내용 크기로 고정.
-   TODO: 유형 개수가 3의 배수로 바뀌면 이 규칙은 지워야 한다. */
+/* 마지막 칩은 혼자 3행에 남으므로 늘리지 않고 내용 크기로 고정.
+   TODO: 유형 개수가 3의 배수로 바뀌면 제거 */
 .iq-type:last-child {
   flex-grow: 0;
 }
 
-/* 이모지 라인박스를 칩 텍스트와 동일하게(15px) 맞춘다.
-   line-height:1 이면 이모지 박스만 14px 이라 flex align-items:center 기준이
-   텍스트 라인박스(15px)와 어긋나 이모지가 0.5px 아래로 처졌다. */
+/* 이모지와 텍스트의 세로 중심을 맞추기 위해 라인 높이를 통일 */
 .iq-type .iq-type-emoji {
   flex-shrink: 0;
   font-size: 14px;
   line-height: 15px;
 }
-/* 선택된 칩은 원래 모양 그대로, 나머지 칩만 비활성처럼 흐리게 */
+/* 선택된 칩 외에는 흐리게 */
 .iq-types.has-selection .iq-type:not(.is-selected) {
   opacity: 0.4;
 }
@@ -264,11 +247,7 @@ body:has(.iq-page)::before {
   border: 1px solid #000;
   overflow: hidden;
 }
-/* 첨부 삭제 (이미지 우측 상단).
-   아이콘이 #3D2000 단색이라 어두운 사진 위에서 묻히므로 크림 바탕을 깐다.
-   원 대신 모서리에 맞춰 붙이는 방식: top/right 0 에 두면 부모(.iq-thumb)의
-   overflow:hidden + border-radius 가 바깥쪽을 잘라내 테두리 곡률을 그대로 따라간다.
-   안쪽(좌하단) 모서리만 직접 둥글게 준다. */
+/* 첨부 삭제 버튼. 어두운 사진 위에서도 보이게 크림 바탕을 깐다 */
 .iq-thumb-del {
   position: absolute;
   top: 0;
@@ -299,7 +278,7 @@ body:has(.iq-page)::before {
   cursor: pointer;
 }
 
-/* ── 문의 완료 안내 ────────────────────── */
+/* 문의 완료 안내 */
 .iq-done {
   position: relative;
   z-index: 1;
@@ -332,7 +311,7 @@ body:has(.iq-page)::before {
   color: #000;
 }
 
-/* ── 제출 버튼 ─────────────────────────── */
+/* 제출 버튼 */
 .iq-submit-bar {
   flex-shrink: 0;
   padding: 0px 20px 20px;

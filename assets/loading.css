@@ -1,6 +1,6 @@
-/* 스토릿 - 로딩 화면 (연기 효과) */
+/* 로딩 화면 (연기 효과) */
 
-/* 배경: 화면 전체를 채우는 별도 레이어 (컴포넌트와 분리, 선명하게 cover) */
+/* 배경: 화면 전체를 채우는 별도 레이어 */
 body::before {
   content: "";
   position: fixed;
@@ -10,11 +10,11 @@ body::before {
 }
 
 .ld-page {
-  background: transparent; /* 배경은 body::before가 담당 → 프레임은 투명 */
-  z-index: 2; /* 로고가 연기(z:1) 위에 오도록 (base .frame z:1 재정의) */
+  background: transparent; /* 배경은 body::before 가 담당 */
+  z-index: 2; /* 연기(z:1) 위 */
 }
 
-/* 연기 레이어: 프레임 밖 화면 전체 (배경 body::before z:0 위, 로고 z:2 아래) */
+/* 연기 레이어: 배경(z:0) 위, 로고(z:2) 아래 */
 .ld-smokes {
   position: fixed;
   inset: 0;
@@ -23,8 +23,7 @@ body::before {
   pointer-events: none;
 }
 
-/* welcome 으로 넘어가기 직전 전경(로고·연기)만 부드럽게 페이드아웃.
-   배경(body::before 주방)은 welcome 과 공유하므로 그대로 둬서 이어짐 → 매끄러운 전환 */
+/* welcome 으로 넘어가기 직전 로고·연기만 페이드아웃 (배경은 두 화면이 공유) */
 .ld-brand,
 .ld-smokes {
   transition: opacity 0.5s ease;
@@ -34,13 +33,12 @@ body.is-leaving .ld-smokes {
   opacity: 0;
 }
 
-/* 배경 (570x856) - 프레임 중앙 정렬 (온보딩1과 동일) */
-/* 배경: 이제 body::before 전체 레이어가 담당하므로 프레임 내부 이미지는 숨김 */
+/* body::before 가 담당하므로 프레임 내부 이미지는 숨김 */
 .ld-bg {
   display: none;
 }
 
-/* 로고 그룹 (Figma: 252.02 @ 61, 200) */
+/* 로고 그룹 */
 .ld-brand {
   position: absolute;
   left: 61px;
@@ -67,26 +65,26 @@ body.is-leaving .ld-smokes {
   height: 57px;
 }
 
-/* ── 연기 ────────────────────────────────── */
+/* 연기 */
 
 .ld-smoke {
   position: absolute;
-  /* 뷰포트 중앙-하단(오븐 부근) 기준으로 배치 → 배경과 같은 좌표계 */
+  /* 화면 중앙 하단(오븐 부근) 기준 */
   left: 50%;
   bottom: var(--yb);
-  margin-left: calc(-228px + var(--mx)); /* 456px 퍼프를 중앙+오프셋에 */
+  margin-left: calc(-228px + var(--mx));
   width: 456px;
   height: 244px;
   opacity: 0;
   pointer-events: none;
-  /* 가장자리를 몽글하게 → 뭉게뭉게한 구름 느낌 */
+  /* 가장자리를 흐리게 */
   filter: blur(var(--blur, 3px));
   transform-origin: 50% 70%;
   will-change: transform, opacity;
   animation: var(--motion) var(--dur) var(--delay) infinite ease-in-out;
 }
 
-/* 각 레이어마다 위치(중앙 오프셋·바닥거리)·크기·속도·타이밍·흐림·움직임을 다르게 */
+/* 레이어마다 위치·크기·속도를 다르게 */
 .ld-smoke:nth-child(1) {
   --mx: -90px;
   --yb: 32%;
@@ -160,7 +158,7 @@ body.is-leaving .ld-smokes {
   --motion: smoke-drift-right;
 }
 
-/* 곧게 피어오르며 뭉게뭉게 부풀어 오름 */
+/* 곧게 상승 */
 @keyframes smoke-rise {
   0% {
     opacity: 0;
@@ -182,7 +180,7 @@ body.is-leaving .ld-smokes {
   }
 }
 
-/* 오른쪽으로 흘러가며 부풀어 오름 */
+/* 오른쪽으로 흐르며 상승 */
 @keyframes smoke-drift-right {
   0% {
     opacity: 0;
@@ -204,7 +202,7 @@ body.is-leaving .ld-smokes {
   }
 }
 
-/* 왼쪽으로 흘러가며 크게 부풀어 오름 */
+/* 왼쪽으로 흐르며 상승 */
 @keyframes smoke-drift-left {
   0% {
     opacity: 0;

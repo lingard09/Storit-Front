@@ -1,21 +1,20 @@
-/* 스토릿 - 메인 화면 */
+/* 메인 화면 */
 
-/* 프레임 투명 → 뒤의 전체 폭 배경 레이어가 비치도록 (여백은 base body 크림) */
+/* 전체 폭 배경 레이어가 비치도록 투명 */
 .mn-page {
   background: transparent;
 }
 
-/* 상단 갈색 바: 화면 전체 폭 + 하단 라운드 단일 레이어 (base의 여백 fill 재정의).
-   프레임이 투명하므로 프레임 안/밖 모두 이 바 하나로 이어짐 */
+/* 상단 갈색 바: 화면 전체 폭 */
 body::before {
-  inset: 0 0 auto 0; /* base의 inset:0 해제 → 상단 바만 */
+  inset: 0 0 auto 0; /* 상단 바만 */
   height: calc(84px * var(--frame-scale, 1));
   background: var(--brown-700);
   border-radius: 0 0 calc(24px * var(--frame-scale, 1))
     calc(24px * var(--frame-scale, 1));
 }
 
-/* 스크롤 영역 — 콘텐츠가 프레임보다 길다 */
+/* 스크롤 영역 */
 .mn-scroll {
   position: absolute;
   inset: 0;
@@ -28,29 +27,25 @@ body::before {
   display: none;
 }
 
-/* ── 헤더 (375x84) — 배경/라운드는 전체 폭 body::before 바가 담당, 콘텐츠 컨테이너로만 ── */
+/* 헤더 (배경 바는 body::before 가 담당) */
 .mn-header {
   position: absolute;
   left: 0;
   top: 0;
   width: 375px;
   height: 84px;
-  z-index: 20; /* 스크롤 콘텐츠 위 — 항상 최상단 */
-  /* 갈색 바를 헤더 자체 배경으로도 깔아 스크롤 콘텐츠를 덮음
-     (body::before 는 넓은 화면 전체 폭 담당, 프레임 안쪽은 이 배경이 덮음) */
+  z-index: 20;
+  /* 스크롤 콘텐츠를 덮도록 헤더에도 갈색 배경 */
   background: var(--brown-700);
   border-radius: 0 0 24px 24px;
 }
 
-/* frame-scale.js 가 헤더를 body 로 옮기면: 배경 바는 전체 폭(body::before), 내용은 프레임과 정렬 */
+/* frame-scale.js 가 헤더를 body 로 옮긴 경우 */
 body > .mn-header {
   position: fixed;
   left: 50%;
   top: 0;
-  /* 헤더 내용을 본문(프레임 375·중앙정렬)과 동일 폭·중앙·스케일로 맞춤.
-     전체 폭으로 흩뿌리면 넓은 화면에서 좌/우 그룹이 극단으로 벌어져 오른쪽 요소가
-     화면 밖으로 밀려 "사라진 듯" 보임. 프레임과 정렬해 앱 전체가 일관되게 보이도록.
-     (배경 갈색 바는 body::before 가 전체 폭 담당, 여긴 내용 컨테이너) */
+  /* 헤더 내용을 본문과 같은 폭·스케일로 맞춤 */
   width: 375px;
   height: 84px;
   transform: translateX(-50%) scale(var(--frame-scale, 1));
@@ -58,12 +53,12 @@ body > .mn-header {
   z-index: 20;
   display: flex;
   align-items: center;
-  /* 좌 그룹[아바타·레벨] / 우 그룹[하트·쿠키·벨] — 하트에 margin-left:auto */
+  /* 좌: 아바타·레벨 / 우: 하트·쿠키·알림 */
   justify-content: flex-start;
   gap: 8px;
   padding: 0 20px;
 }
-/* 절대배치였던 헤더 항목들을 flex 흐름으로 (relative 로 두어 내부 절대자식의 기준 유지) */
+/* flex 흐름으로 (내부 절대배치의 기준은 유지) */
 body > .mn-header > .mn-avatar,
 body > .mn-header > .mn-level,
 body > .mn-header > .mn-hearts,
@@ -74,19 +69,17 @@ body > .mn-header > .mn-bell {
   top: auto;
   flex: 0 0 auto;
 }
-/* 하트 타이머 pill 은 하트 아래에 (mn-hearts 기준) */
+/* 하트 타이머는 하트 아래에 */
 body > .mn-header > .mn-hearts {
   align-self: center;
-  /* 하트부터 우측 그룹 시작 — 좌 그룹(아바타·레벨)과 사이 여백을 자동으로 채워 우측 밀착 */
+  /* 하트부터 우측 정렬 */
   margin-left: auto;
-  /* pill 이 absolute 라 .mn-hearts 높이=하트row(16px)뿐 → 레벨블록과 각각 중앙정렬되며
-     하트row 아랫변이 레벨명 아랫변보다 아래로 내려감. 올려서 두 아랫변을 평행하게 맞춤.
-     (mn-xp 가 패딩으로 21px 가 되며 레벨블록이 커져 보정치 10.5 → 13.5px) */
+  /* 하트 줄과 레벨명의 아랫변을 맞추는 보정 */
   transform: translateY(-13.5px);
 }
 
-/* 프로필 (Figma: 43x43 @ 13, 20) */
-/* 에셋(45x45)에 노란 원·흰 테두리가 포함돼 있어 중심을 맞춰 배치 */
+/* 프로필 */
+/* 에셋에 원·테두리가 포함돼 있어 중심을 맞춰 배치 */
 .mn-avatar {
   position: absolute;
   left: 12px;
@@ -124,7 +117,7 @@ body > .mn-header > .mn-hearts {
   justify-content: center;
 }
 
-/* 레벨 + 경험치 (Figma: 81x49 @ 66, 17) */
+/* 레벨 + 경험치 */
 .mn-level {
   position: absolute;
   left: 66px;
@@ -146,8 +139,7 @@ body > .mn-header > .mn-hearts {
   white-space: nowrap;
 }
 
-/* 경험치 바 (Figma: 79x15 트랙 + 노란 채움). 흰 테두리는 box-shadow 대신 패딩 3px.
-   → 박스 높이가 15 → 21px(15 + 3*2)로 커지며 레이아웃에 포함됨(content-box 유지). */
+/* 경험치 바 (흰 테두리는 패딩 3px) */
 .mn-xp {
   position: relative;
   box-sizing: content-box;
@@ -158,7 +150,7 @@ body > .mn-header > .mn-hearts {
   background: #fff;
 }
 
-/* fill·label 은 절대배치라 기준(패딩 박스 = 바깥 모서리)에서 패딩 3px 만큼 안으로 이동 */
+/* 패딩 3px 만큼 안으로 이동 */
 .mn-xp-fill {
   position: absolute;
   left: 5px; /* 3(패딩) + 2(트랙 안쪽 여백) */
@@ -179,8 +171,7 @@ body > .mn-header > .mn-hearts {
   color: var(--brown-700);
 }
 
-/* 하트 (Figma: 62 @ 161, 19). top:21 로 하트row 아랫변을 레벨명 아랫변과,
-   타이머 pill 을 경험치 바(.mn-xp)와 정렬(프레임 내 절대배치 기준). */
+/* 하트 */
 .mn-hearts {
   position: absolute;
   left: 161px;
@@ -204,7 +195,7 @@ body > .mn-header > .mn-hearts {
   height: 16.03px;
 }
 
-/* 첫날 무제한: 두 번째 하트 가운데에 무한대 마크(14x7)를 겹침 */
+/* 무제한: 두 번째 하트 가운데에 무한대 마크 */
 .mn-heart-inf {
   position: relative;
   display: inline-flex;
@@ -214,11 +205,10 @@ body > .mn-header > .mn-hearts {
 .mn-hearts-row .mn-heart-inf-mark {
   position: absolute;
   left: 50%;
-  /* icon_heart.svg 는 viewBox 아래쪽에 약 1px 빈 공간이 있어 하트 그림의 실제 중앙이
-     img 박스 중앙보다 0.49px 위다. 그 잉크 중앙(= 박스 높이의 46.9%)에 맞춘다. */
+  /* 하트 그림의 실제 중앙(박스 높이의 46.9%)에 맞춤 */
   top: 46.9%;
   transform: translate(-50%, -50%);
-  /* 폭·높이 동시 지정은 획을 눌러 얇게 만든다 → 높이만 지정(원본 14x7 비율 유지) */
+  /* 비율 유지를 위해 높이만 지정 */
   height: 6.5px;
   width: auto;
 }
@@ -239,17 +229,13 @@ body > .mn-header > .mn-hearts {
   height: 13px;
 }
 
-/* 헤더 기준 y=44 (.mn-hearts 가 19px 이므로 25px) */
 .mn-hearts-pill {
   position: absolute;
   left: 0;
   top: 25px;
   width: 62px;
   height: 22px;
-  /* 세로 중앙은 flex 가 담당(패딩+line-height 조합은 1.5px 위로 치우쳤음) → 패딩은 좌우만.
-     가로도 flex 중앙정렬이어야 한다. 텍스트가 폭 62 안쪽(46px)보다 넓을 때
-     text-align:center 는 남는 공간이 없어 무시되고 오른쪽으로만 넘쳐 중심이 어긋났다.
-     justify-content:center 는 넘치는 만큼 양쪽으로 균등히 흘러 중심이 유지된다. */
+  /* 세로·가로 중앙은 flex 로 맞춤 (내용이 넘쳐도 중심 유지) */
   padding: 0 8px;
   display: flex;
   align-items: center;
@@ -264,14 +250,13 @@ body > .mn-header > .mn-hearts {
   white-space: nowrap;
 }
 
-/* 타이머 상태: pill 윗변·아랫변을 경험치 바(.mn-xp, 패딩 포함 21px)와 맞춤.
-   윗변은 mn-hearts translateY(-13.5) 로 xp 윗변에 맞춰지고, 높이 21 로 아랫변까지 평행. */
+/* 타이머 높이를 경험치 바(21px)와 맞춤 */
 .mn-hearts-pill.is-timer {
   top: 26px;
-  height: 21px; /* xp 와 동일 높이(15 트랙 + 상하 패딩 3) → 윗변·아랫변 모두 평행 */
+  height: 21px;
 }
 
-/* 말풍선 꼬리 (7x6) — 상단 중앙 */
+/* 말풍선 꼬리 */
 .mn-hearts-pill::before {
   content: "";
   position: absolute;
@@ -283,7 +268,7 @@ body > .mn-header > .mn-hearts {
   background: url("pill_tail.svg") center / contain no-repeat;
 }
 
-/* 쿠키 보유량 (Figma: 64x25 @ 241, 29) */
+/* 쿠키 보유량 */
 .mn-cookies {
   position: absolute;
   left: 241px;
@@ -311,7 +296,7 @@ body > .mn-header > .mn-hearts {
   height: 17px;
 }
 
-/* 알림 (Figma: 43x25 @ 319, 29) */
+/* 알림 */
 .mn-bell {
   position: absolute;
   left: 319px;
@@ -330,7 +315,7 @@ body > .mn-header > .mn-hearts {
   object-fit: contain;
 }
 
-/* 안 읽은 알림 점 (Figma: 8x8 @ 37, -3) */
+/* 안 읽은 알림 점 */
 .mn-bell.has-new::after {
   content: "";
   position: absolute;
@@ -343,7 +328,7 @@ body > .mn-header > .mn-hearts {
   border: 0.5px solid var(--brown-700);
 }
 
-/* 본문 컨테이너 (Figma: 343 @ 16, 92) */
+/* 본문 컨테이너 */
 .mn-body {
   width: 343px;
   /* 하단 여백은 네비게이션(84px) 만큼 확보 */
@@ -353,12 +338,12 @@ body > .mn-header > .mn-hearts {
   gap: 10px;
 }
 
-/* ── 히어로 배너 (340x142) ───────────────── */
+/* 히어로 배너 */
 .mn-hero {
   position: relative;
   align-self: stretch;
   height: 142px;
-  overflow: hidden; /* 확대한 배경이 넘치면 라운드 안으로 클립 */
+  overflow: hidden;
   border-radius: 10px;
 }
 
@@ -366,12 +351,12 @@ body > .mn-header > .mn-hearts {
   position: absolute;
   left: 0;
   top: 0;
-  width: 100%; /* 컨테이너(=mn-tiles 폭 343) 꽉 채움 (img 라 left/right 로는 안 늘어남) */
+  width: 100%; /* 컨테이너 폭을 꽉 채움 */
   height: 142px;
   object-fit: cover;
-  /* hero_bg.png 는 좌우 2.7% 투명 여백이 있어 장면이 안쪽에 보임 → 살짝 확대해 여백 크롭 */
+  /* 이미지의 좌우 투명 여백을 잘라내려고 살짝 확대 */
   transform: scale(1.06);
-  opacity: 0.5; /* 투명도 올림 */
+  opacity: 0.5;
 }
 
 .mn-hero-mascot {
@@ -425,7 +410,7 @@ body > .mn-header > .mn-hearts {
   height: 11px;
 }
 
-/* 페이지 인디케이터 1/3 */
+/* 페이지 인디케이터 */
 .mn-hero-count {
   position: absolute;
   left: 293px;
@@ -439,14 +424,13 @@ body > .mn-header > .mn-hearts {
   line-height: 10px;
 }
 
-/* ── 퀵 메뉴 4개 (82x77, gap 5) ──────────── */
+/* 퀵 메뉴 */
 .mn-tiles {
   align-self: stretch;
   display: flex;
   gap: 5px;
 }
 
-/* 82 x 4 + gap 5 x 3 = 343 (컨테이너 폭에 정확히 맞춤) */
 .mn-tile {
   width: 82px;
   height: 76.5px;
@@ -471,7 +455,7 @@ body > .mn-header > .mn-hearts {
   width: auto;
 }
 
-/* ── 오늘의 퀴즈 바 (60px) ───────────────── */
+/* 오늘의 퀴즈 바 */
 .mn-quizbar {
   position: relative;
   align-self: stretch;
@@ -497,10 +481,7 @@ body > .mn-header > .mn-hearts {
   height: 35px;
 }
 
-/* "오늘의 퀴즈" + 뱃지 묶음.
-   뱃지 폭이 상태마다 달라지므로(무료 기회 73 / 보유 하트 무제한 auto) 제목 left 를
-   하드코딩하지 않고, 세로 스택 + align-items:center 로 항상 뱃지 가로 중앙에 오게 한다.
-   (좌표는 기존과 동일: 묶음 left 58 = 뱃지 left, top 16 = 제목 top, 제목 14px 아래 뱃지 30) */
+/* "오늘의 퀴즈" + 뱃지 묶음. 뱃지 폭이 상태마다 달라 세로 스택으로 가운데를 맞춘다 */
 .mn-quizbar-today {
   position: absolute;
   left: 58px;
@@ -530,13 +511,10 @@ body > .mn-header > .mn-hearts {
   white-space: nowrap;
 }
 
-/* 무제한 이벤트: "보유 하트 ∞" — 문구가 길어 고정폭 73 을 벗고 내용 폭으로.
-   (좌표 left:58 은 그대로, 오른쪽으로만 늘어남 → .mn-quizbar-lead(left:141) 앞에서 멈춤) */
+/* 무제한: "보유 하트 ∞" 문구가 길어 내용 폭으로 */
 .mn-quizbar-free.is-unlimited {
   width: auto;
-  /* 세로 가운데는 flex 가 담당 → 상하 패딩 제거.
-     패딩 2 + line-height 14 조합은 글자 중심이 뱃지 중심보다 0.5px 위였다.
-     텍스트도 span 으로 감싸(JS) 아이콘과 같은 flex 아이템으로 만들어 중심을 맞춘다. */
+  /* 세로 가운데는 flex 로 맞춤 */
   height: 19px;
   padding: 0 8px;
   display: inline-flex;
@@ -550,8 +528,7 @@ body > .mn-header > .mn-hearts {
   align-items: center;
 }
 
-/* 원본 viewBox 19x9. 폭·높이를 둘 다 지정하면 세로만 더 눌려 가로획이 얇아지므로
-   (17x7 → x0.895 / y0.778, 가로획 1.5→1.17px) 높이만 정하고 폭은 비율에 맡긴다. */
+/* 비율 유지를 위해 높이만 지정 */
 .mn-quizbar-inf {
   height: 9px;
   width: auto;
@@ -580,7 +557,7 @@ body > .mn-header > .mn-hearts {
   white-space: nowrap;
 }
 
-/* ── 요일 탭 ─────────────────────────────── */
+/* 요일 탭 */
 .mn-days {
   align-self: stretch;
   display: flex;
@@ -614,7 +591,7 @@ body > .mn-header > .mn-hearts {
   background: var(--yellow);
 }
 
-/* ── 웹툰 목록 ───────────────────────────── */
+/* 웹툰 목록 */
 .mn-list {
   align-self: stretch;
   display: flex;
@@ -694,41 +671,36 @@ body > .mn-header > .mn-hearts {
   cursor: pointer;
 }
 
-/* 이미 푼 작품(결과 보기) — 갈색 채움 + 크림 글자로 "완료" 상태를 구분.
-   박스(60x60)·라운드(12)·폰트(10/14/700)는 퀴즈 풀기와 동일하고 색만 반전된다. */
+/* 이미 푼 작품(결과 보기) */
 .mn-card-cta.is-done {
   background: #5d3300;
   color: #fefaf4;
 }
 
-/* 아직 열리지 않은 요일 선택 시 — "N요일 오픈" 비활성 버튼.
-   박스(60x60)·라운드(12)·폰트(10/14/700)는 퀴즈 풀기와 동일하고 색만 바뀐다
-   (Figma: #EDEBE7, 글자 rgba(136,136,128,.8)). */
+/* 아직 열리지 않은 요일의 비활성 버튼 */
 .mn-card-cta.is-locked {
   background: #edebe7;
   color: rgba(136, 136, 128, 0.8);
   cursor: default;
 }
 
-/* 눌렀을 때: 크림 → 노란색 강조 */
+/* 눌렀을 때 */
 .mn-card-cta:active {
   background: var(--yellow);
 }
 
-/* 눌림 배경은 공통(노랑)이라, 갈색 버튼은 글자색을 갈색으로 되돌려야 대비가 유지된다
-   (크림 글자 그대로면 노란 배경 위에서 안 읽힌다) */
+/* 눌림 배경이 노랑이라 글자색을 갈색으로 */
 .mn-card-cta.is-done:active {
   color: #5d3300;
 }
 
-/* 비활성이므로 눌림 강조 없음. is-done:active 와 명시도가 같으니 반드시 뒤에 둔다
-   (disabled 라 :active 가 안 걸리는 게 보통이지만, 상태 전환 타이밍 대비) */
+/* 비활성은 눌림 강조 없음. is-done:active 와 명시도가 같아 반드시 뒤에 둔다 */
 .mn-card-cta.is-locked:active {
   background: #edebe7;
   color: rgba(136, 136, 128, 0.8);
 }
 
-/* ── 첫 진입 튜토리얼 코치 ───────────────── */
+/* 첫 진입 튜토리얼 코치 */
 .mn-coach[hidden] {
   display: none;
 }
@@ -739,8 +711,8 @@ body > .mn-header > .mn-hearts {
   z-index: 30;
 }
 
-/* 코치마크 하이라이트 (Figma: 71x72 @ 281, 436) */
-/* 링 내부는 뚫린 채로, box-shadow 로 바깥만 어둡게 (스포트라이트) */
+/* 코치마크 하이라이트 */
+/* box-shadow 로 바깥만 어둡게 */
 .mn-coach-ring {
   position: absolute;
   left: 278px;
@@ -750,11 +722,10 @@ body > .mn-header > .mn-hearts {
   border: 3px solid var(--yellow);
   border-radius: 10px;
   background: transparent;
-  /* 딤: #1C1000, 참고 시안의 2겹(0.50+0.70) 실효 불투명도 ≈ 0.85 */
   box-shadow: 0 0 0 9999px rgba(28, 16, 0, 0.85);
 }
 
-/* 말풍선 (Figma: 123x34 @ 224, 384.5) */
+/* 말풍선 */
 .mn-coach-tip {
   position: absolute;
   left: 224px;
@@ -774,7 +745,7 @@ body > .mn-header > .mn-hearts {
   white-space: nowrap;
 }
 
-/* 말풍선 아래 화살표 (Figma: 8x16 삼각형 @ 약 323, 426) */
+/* 말풍선 아래 화살표 */
 .mn-coach-tip::after {
   content: "";
   position: absolute;
@@ -786,29 +757,23 @@ body > .mn-header > .mn-hearts {
   border-top: 8px solid var(--yellow);
 }
 
-/* 하단 시트 (Figma: 372x281 @ top 530.75)
-   폭은 기기 화면 전체(mn-iv-sheet 와 동일 방식): 프레임이 --frame-scale 로 스케일되므로
-   렌더 폭이 실제 뷰포트 폭(100vw)이 되도록 역보정하고, 프레임이 중앙정렬이라
-   left:50% + translateX(-50%) 로 좌우 대칭으로 펼친다.
-   (코치마크 표시 중엔 has-open-modal 로 프레임 overflow:visible → 375 밖으로 확장 가능) */
+/* 하단 시트. 프레임 스케일을 역보정해 화면 전체 폭으로 */
 .mn-sheet {
   position: absolute;
   left: 50%;
   top: 530.75px;
-  /* +4px 는 서브픽셀 반올림 여유 — 딱 맞추면 가장자리 1~2px 이 비어 배경이 비친다
-     (넘치는 부분은 html{overflow:hidden} 이 잘라내므로 무해) */
+  /* +4px: 가장자리 틈 방지 */
   width: calc(100vw / var(--frame-scale, 1) + 4px);
   min-height: 281px;
   padding-bottom: 30px;
   background: #fff;
-  /* 화면 폭을 꽉 채우므로 하단 모서리는 각지게(바텀시트 형태) */
   border-radius: 28px 28px 0 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
   z-index: 2;
-  /* 뷰포트 바닥에 붙임 */
+  /* 화면 바닥에 붙임 */
   transform: translateX(-50%) translateY(calc(0px - var(--sheet-pull)));
 }
 
@@ -845,9 +810,7 @@ body > .mn-header > .mn-hearts {
   font-weight: 700;
   line-height: 18px;
   color: var(--brown-800);
-  /* 줄바꿈은 마크업의 <br> 위치에서만. 자동 줄바꿈을 허용하면
-     "퀴즈 1회 참여 시 하트 1개가 사용되며"(188.9px)가 188px 컬럼을 1px 넘겨
-     두 줄로 쪼개진다. 넘치는 1px 은 마스코트와의 6px 간격 안이라 무해. */
+  /* 줄바꿈은 <br> 위치에서만 */
   white-space: nowrap;
 }
 
@@ -878,7 +841,7 @@ body > .mn-header > .mn-hearts {
 
 
 
-/* ── 오늘의 응원 한마디 ──────────────────── */
+/* 오늘의 응원 한마디 */
 .mn-cheer {
   position: relative;
   width: 340px;
@@ -915,7 +878,7 @@ body > .mn-header > .mn-hearts {
   gap: 6px;
 }
 
-/* display:flex 가 기본 [hidden] 을 덮으므로 명시적으로 숨김 처리 */
+/* display:flex 가 [hidden] 을 덮으므로 명시적으로 숨김 */
 .mn-cheer-empty[hidden],
 .mn-cheer-list[hidden] {
   display: none;
@@ -1009,7 +972,7 @@ body > .mn-header > .mn-hearts {
   color: var(--muted);
 }
 
-/* ── 하트 충전 모달 (광고 시청 충전) ────────────────── */
+/* 하트 충전 모달 (광고 시청 충전) */
 .mn-heart-modal {
   position: absolute;
   inset: 0;
@@ -1058,7 +1021,7 @@ body > .mn-header > .mn-hearts {
   width: 25px;
   height: 25px;
 }
-/* 쿠키 마스코트 (154x81, 높이 102 영역 상단) */
+/* 쿠키 마스코트 */
 .mn-hm-cookie {
   height: 90px;
   margin-top: 2px;
@@ -1165,7 +1128,7 @@ body > .mn-header > .mn-hearts {
   color: #fff;
 }
 
-/* ── 첫 방문 하트 무제한 모달 ───────────── */
+/* 첫 방문 하트 무제한 모달 */
 .mn-first {
   position: absolute;
   inset: 0;
@@ -1198,7 +1161,6 @@ body > .mn-header > .mn-hearts {
 }
 .mn-first-close {
   align-self: flex-end;
-  /* Figma: 상단 영역 padding 16 / 10 / 10 / 20 */
   margin: 16px 20px 10px 0;
   width: 25px;
   height: 25px;
@@ -1215,7 +1177,7 @@ body > .mn-header > .mn-hearts {
   height: 25px;
 }
 
-/* 일러스트 영역 (Figma: 높이 102, 좌표는 330 폭 기준 절대배치) */
+/* 일러스트 영역 */
 .mn-first-illust {
   align-self: stretch;
   position: relative;
@@ -1225,7 +1187,6 @@ body > .mn-header > .mn-hearts {
 .mn-first-illust img {
   position: absolute;
 }
-/* 154x81 원본을 1.05배 (Figma 161.7x85.05) */
 .mn-first-cookie {
   left: 84px;
   top: 5px;
@@ -1250,8 +1211,7 @@ body > .mn-header > .mn-hearts {
   width: 14.6px;
   height: 14.6px;
 }
-/* 무한대 그래픽 — 원본이 2.08:1 (시안 자리 54.25x31 은 1.75:1) 이라
-   폭만 시안에 맞추고 높이는 비율대로. 시안 자리의 세로 중심(73px)은 유지. */
+/* 무한대 그래픽 (폭만 지정하고 높이는 비율대로) */
 .mn-first-infinite {
   left: 200px;
   top: 65px;
@@ -1259,7 +1219,7 @@ body > .mn-header > .mn-hearts {
   height: 20px;
 }
 
-/* 제목·뱃지·설명 그룹 (Figma: gap 8) */
+/* 제목·뱃지·설명 그룹 */
 .mn-first-body {
   align-self: stretch;
   display: flex;
@@ -1277,7 +1237,7 @@ body > .mn-header > .mn-hearts {
   color: #000;
 }
 
-/* 뱃지 — "최초 가입 혜택" / "24:00 남음 ♥ ∞" */
+/* 뱃지 */
 .mn-first-pill {
   height: 22px;
   padding: 3px 8px;
@@ -1292,7 +1252,7 @@ body > .mn-header > .mn-hearts {
   justify-content: center;
   gap: 1px;
 }
-/* 타이머 뱃지는 폭 고정(Figma 140) + 아이콘 사이 간격 */
+/* 타이머 뱃지는 폭 고정 */
 .mn-first-pill--timer {
   width: 140px;
   gap: 6px;
@@ -1316,7 +1276,7 @@ body > .mn-header > .mn-hearts {
 
 .mn-first-actions {
   align-self: stretch;
-  margin-top: 15px; /* Figma: 버튼 영역 padding-top */
+  margin-top: 15px;
   padding: 0 20px;
   display: flex;
   align-items: center;
@@ -1337,7 +1297,7 @@ body > .mn-header > .mn-hearts {
   cursor: pointer;
 }
 
-/* ── 친구 초대 모달 (바텀시트) ───────────── */
+/* 친구 초대 모달 (바텀시트) */
 .mn-invite {
   position: absolute;
   inset: 0;
@@ -1360,18 +1320,12 @@ body > .mn-header > .mn-hearts {
 .mn-iv-sheet {
   position: relative;
   z-index: 1;
-  /* 기기 화면 전체 폭. 프레임이 --frame-scale 로 스케일되므로 렌더 폭이 실제
-     뷰포트 폭(100vw)이 되도록 역보정. (모달 열림 시 has-open-modal 로 프레임
-     overflow:visible → 375 밖으로 확장 가능, 프레임 중앙정렬이라 좌우 대칭으로 참) */
-  /* +4px 는 서브픽셀 반올림 여유 — 딱 맞추면 가장자리 1~2px 이 비어 배경이 비친다
-     (넘치는 부분은 html{overflow:hidden} 이 잘라내므로 무해) */
+  /* 프레임 스케일을 역보정해 화면 전체 폭으로 */
+  /* +4px: 가장자리 틈 방지 */
   width: calc(100vw / var(--frame-scale, 1) + 4px);
-  /* .mn-invite 가 가로 방향 flex 라 기본 flex-shrink:1 이면 컨테이너(375)까지 줄어든다
-     → 프레임보다 넓은 화면에서 폭이 375 로 깎이던 문제. 축소 금지. */
+  /* 프레임보다 넓은 화면에서 폭이 줄지 않게 축소 금지 */
   flex-shrink: 0;
-  /* 프레임이 폭 기준으로 스케일되면(예: 412×915) 세로 중앙정렬 때문에 프레임 하단과
-     화면 바닥 사이에 여백이 생겨 바텀시트가 바닥에 닿지 않는다. 그 여백((프레임높이 −
-     화면높이 환산)/2)만큼 시트를 아래로 당겨 화면 바닥에 딱 붙임. 세로 기준 스케일이면 0. */
+  /* 프레임 하단과 화면 바닥 사이 여백만큼 당겨 바닥에 붙임 */
   margin-bottom: var(--sheet-pull);
   padding: 16px 20px 24px;
   background: #fff;
@@ -1380,7 +1334,7 @@ body > .mn-header > .mn-hearts {
   flex-direction: column;
   align-items: center;
 }
-/* 선물 상자 (시트 위로 삐져나옴) */
+/* 선물 상자 */
 .mn-iv-gift {
   position: absolute;
   top: -75px;
@@ -1476,11 +1430,11 @@ body > .mn-header > .mn-hearts {
   cursor: pointer;
 }
 
-/* ── 친구 초대 보상 안내 팝업 ─────────────── */
+/* 친구 초대 보상 안내 팝업 */
 .mn-reward-guide {
   position: absolute;
   inset: 0;
-  z-index: 60; /* 초대 시트(50) 위 */
+  z-index: 60; /* 초대 시트 위 */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1557,7 +1511,7 @@ body > .mn-header > .mn-hearts {
   font-weight: 500;
 }
 
-/* ── 초대코드 복사 완료 토스트 ────────────── */
+/* 초대코드 복사 완료 토스트 */
 .mn-toast {
   position: absolute;
   inset: 0;
@@ -1571,8 +1525,7 @@ body > .mn-header > .mn-hearts {
 .mn-toast[hidden] {
   display: none;
 }
-/* 토스트 표시 중 뒤 화면(초대 시트 포함) 딤 — 카드만 제외.
-   -overlay 이름 → base.css has-open-modal 규칙으로 기기 전체 폭까지 확장됨. */
+/* 토스트 표시 중 뒤 화면 딤 */
 .mn-toast-overlay {
   position: absolute;
   inset: 0;
@@ -1582,7 +1535,7 @@ body > .mn-header > .mn-hearts {
 }
 .mn-toast-card {
   position: relative;
-  z-index: 1; /* 딤 오버레이 위 */
+  z-index: 1;
   width: 375px;
   display: flex;
   flex-direction: column;
@@ -1590,7 +1543,7 @@ body > .mn-header > .mn-hearts {
   gap: 10px;
   padding: 22px 24px 30px;
   background: var(--bg);
-  border-radius: 24px; /* 떠 있는 카드 → 네 모서리 모두 라운드 */
+  border-radius: 24px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
 }
 .mn-toast-card img {
@@ -1605,8 +1558,7 @@ body > .mn-header > .mn-hearts {
   color: rgba(0, 12, 30, 0.8);
 }
 
-/* ── 경험치 획득 모달 (쿠키 획득 완료 → 홈 이동 시) — result rs-exp 재현 ──
-   body 레벨(프레임 밖) fixed 로 전체 화면을 확실히 덮는다(헤더/네비 포함). */
+/* 경험치 획득 모달 (프레임 밖 body 레벨로 화면 전체를 덮음) */
 .mn-exp {
   position: fixed;
   inset: 0;
@@ -1713,7 +1665,7 @@ body > .mn-header > .mn-hearts {
   color: #6c53c5;
 }
 
-/* ── 레벨업 모달 (초록 상단 + mn-exp 스캘럽/닫기 재사용 + levelup_mascot + LV 8→9) ── */
+/* 레벨업 모달 */
 .mn-levelup {
   position: fixed;
   inset: 0;
@@ -1739,11 +1691,11 @@ body > .mn-header > .mn-hearts {
   z-index: 2;
   width: 330px;
   height: 446px;
-  background: var(--bg); /* #FEFAF4 */
+  background: var(--bg);
   border-radius: 24px;
   overflow: hidden;
 }
-/* 상단 컨페티 배경 (경험치 모달과 동일한 exp_bg.svg) */
+/* 상단 컨페티 배경 */
 .mn-levelup-green {
   position: absolute;
   left: 50%;
@@ -1766,8 +1718,7 @@ body > .mn-header > .mn-hearts {
   position: absolute;
   z-index: 1;
 }
-/* base 의 img{display:block} 이 기본 [hidden] 을 덮으므로 명시적으로 숨김 처리
-   (5레벨 배수가 아닐 땐 쿠키 없이 캐릭터만 — 캐릭터는 absolute 라 위치 안 밀림) */
+/* img{display:block} 이 [hidden] 을 덮으므로 명시적으로 숨김 */
 .mn-levelup-cookie[hidden] {
   display: none;
 }
@@ -1799,7 +1750,7 @@ body > .mn-header > .mn-hearts {
   line-height: 28px;
   color: var(--brown-800);
 }
-/* 매 5레벨 달성 보너스 문구 (JS 가 표시/숨김) */
+/* 5레벨 달성 보너스 문구 */
 .mn-levelup-bonus {
   margin-top: 6px;
   text-align: center;

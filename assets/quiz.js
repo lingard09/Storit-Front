@@ -1,5 +1,5 @@
 /**
- * 스토릿 - 퀴즈 풀이 화면
+ * 퀴즈 풀이 화면
  * TODO: 백엔드 연동 시 문제 API 응답으로 교체 (QUESTIONS / correct 값)
  */
 (function () {
@@ -56,7 +56,6 @@
     badge.querySelector(".qz-badge-text").textContent = `${creator}님이 만든 퀴즈에요!`;
   }
 
-  // DOM refs
   const numEl = document.querySelector(".qz-q-num");
   const textEl = document.querySelector(".qz-q-text");
   const timerEl = document.querySelector(".qz-timer");
@@ -153,8 +152,7 @@
   // 퀴즈 종료(정상 완료) — 점수 반영 & 랭킹 등록 → 결과 화면
   function finishQuiz() {
     saveResult();
-    // 끝까지 푼 경우에만 응시 기록 → 메인 카드가 "결과 보기" 로 바뀜
-    // (중도 이탈은 다 푼 게 아니므로 기록하지 않고 "퀴즈 풀기" 유지)
+    // 끝까지 푼 경우에만 기록 → 메인 카드가 "결과 보기" 로 바뀜
     saveQuizRecord();
     if (score > 0) registerRanking();
     window.location.href = "result.html";
@@ -168,9 +166,7 @@
     localStorage.setItem("storit.lastScore", String(score));
   }
 
-  /* 작품별 응시 기록 — 메인 카드 CTA 가 "퀴즈 풀기" → "결과 보기" 로 바뀌고,
-     거기서 결과 화면을 다시 열 때 이 값을 복원해 쓴다.
-     정상 완료(finishQuiz)에서만 호출한다.
+  /* 작품별 응시 기록. 정상 완료(finishQuiz)에서만 호출한다.
      TODO: 백엔드 연동 시 서버의 응시 이력으로 교체 */
   function saveQuizRecord() {
     if (!title) return;
@@ -204,8 +200,7 @@
     stopTimer();
     saveResult();
     if (score > 0) registerRanking();
-    // 이동하기 → 메인. 응시 기록(saveQuizRecord)은 남기지 않으므로
-    // 메인 카드는 "퀴즈 풀기" 그대로 → 다시 풀 수 있다.
+    // 이동하기 → 메인. 중도 이탈은 응시 기록을 남기지 않아 다시 풀 수 있다
     window.location.href = "main.html";
   }
 
@@ -243,11 +238,10 @@
   const coach = document.querySelector(".qz-coach");
   const seen = localStorage.getItem("storit.quizIntroSeen") === "1";
   if (coach && !seen) {
-    // 코치가 뜬 동안엔 타이머 시작 전에 첫 문항만 렌더 (타이머는 시작 후)
+    // 코치가 떠 있는 동안에는 타이머 없이 첫 문항만 렌더
     renderQuestionStatic();
     coach.hidden = false;
-    // 딤 SVG 를 뷰포트 전체로 확장(단일 레이어) — 프레임 밖 여백까지 이음매 없이 덮되
-    // 스포트라이트 구멍은 프레임 좌표 유지. 프레임 스케일/뷰포트에 맞춰 viewBox·크기 실측.
+    // 딤 SVG 를 화면 전체로 확장하고, 구멍은 프레임 좌표를 유지
     const dim = coach.querySelector(".qz-dim");
     if (dim) {
       const sizeDim = () => {
@@ -257,9 +251,7 @@
               "--frame-scale",
             ),
           ) || 1;
-        // 뷰포트에 "딱 맞게" 잡으면 서브픽셀 반올림 때문에 가장자리 1px 이 딤 밖으로
-        // 새어 원본 배경이 줄로 비친다 → 사방으로 여유를 줘 넘치게 그린다.
-        // (프레임이 overflow:visible 이라 넘쳐도 잘리지 않고, 딤은 단색이라 넘쳐도 무해)
+        // 가장자리에 틈이 생기지 않게 사방으로 여유를 둔다
         const PAD = 8;
         const vw = window.innerWidth / sc + PAD * 2;
         const vh = window.innerHeight / sc + PAD * 2;
@@ -275,10 +267,8 @@
       window.addEventListener("resize", sizeDim);
     }
 
-    /* 코치마크(스포트라이트 구멍·링·말풍선) 가로 위치 보정.
-       .qz-card 는 뷰포트가 넓어지면 함께 넓어지므로, 375 기준으로 하드코딩된 좌표를
-       그대로 두면 칩과 어긋난다. 세로 배치는 카드 폭과 무관하므로 x 만 보정한다.
-       왼쪽(타이머) 칩은 카드 좌변을, 오른쪽(회차·보러가기) 칩은 카드 우변을 따라간다. */
+    /* 코치마크 가로 위치 보정. 카드가 화면 폭에 따라 넓어지므로
+       왼쪽 칩은 카드 좌변, 오른쪽 칩은 카드 우변을 따라간다. */
     const placeCoachMarks = () => {
       const card = document.querySelector(".qz-card");
       const frame = document.querySelector(".frame");
@@ -293,8 +283,8 @@
       const cb = card.getBoundingClientRect();
       const cardL = (cb.left - fb.left) / sc;
       const cardR = cardL + cb.width / sc;
-      const dL = cardL - 21; // 기본 레이아웃(left 21) 대비 좌변 이동량
-      const dR = cardR - 351; // 기본 레이아웃(right 351) 대비 우변 이동량
+      const dL = cardL - 21; // 좌변 이동량
+      const dR = cardR - 351; // 우변 이동량
 
       // 딤 마스크 구멍: [0]=전체 덮개, [1]=타이머 칩, [2]=회차·보러가기 칩
       const holes = dim ? dim.querySelectorAll("mask rect") : [];

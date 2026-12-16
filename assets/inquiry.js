@@ -1,7 +1,7 @@
 (function () {
   const $ = (s, r = document) => r.querySelector(s);
 
-  // ── 문의 유형 칩 (단일 선택) ──────────────────
+  // 문의 유형 칩 (단일 선택)
   const TYPES = [
     { label: "계정/로그인", emoji: "👤" },
     { label: "퀴즈/정답 오류", emoji: "📝" },
@@ -29,7 +29,7 @@
     });
   });
 
-  // ── 이메일 검증 ───────────────────────────────
+  // 이메일 검증
   const email = $(".iq-email");
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const emailValid = () => EMAIL_RE.test(email.value.trim());
@@ -40,7 +40,7 @@
     updateSubmit();
   });
 
-  // ── 문의 내용 글자 수 ─────────────────────────
+  // 문의 내용 글자 수
   const content = $(".iq-content");
   const count = $(".iq-count");
   content.addEventListener("input", () => {
@@ -48,7 +48,7 @@
     updateSubmit();
   });
 
-  // ── 스크린샷 첨부 (최대 5, 선택) ──────────────
+  // 스크린샷 첨부 (최대 5, 선택)
   const attachBtn = $(".iq-attach");
   const fileInput = $(".iq-file");
   const attachN = $(".iq-attach-n");
@@ -105,7 +105,7 @@
     renderThumbs();
   });
 
-  // ── 제출 활성화 (필수: 유형 + 이메일 + 내용) ──
+  // 제출 활성화 (필수: 유형 + 이메일 + 내용)
   const submit = $(".iq-submit");
   function updateSubmit() {
     const ok =
@@ -113,7 +113,7 @@
     submit.disabled = !ok;
   }
 
-  // ── 제출 ──────────────────────────────────────
+  // 제출
   $("#iq-form").addEventListener("submit", (e) => {
     e.preventDefault();
     if (submit.disabled) return;

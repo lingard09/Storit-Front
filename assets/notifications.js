@@ -1,8 +1,8 @@
 (function () {
-  // ── 알림 데이터 ──────────────────────────────────
-  // 백엔드 연동 시 이 배열만 교체하면 됨.
+  // 알림 데이터
+  // TODO: 백엔드 연동 시 교체
   // tab: "new"(새 소식) | "done"(확인 완료) | "notice"(공지사항)
-  // 썸네일: assets/id<id>.svg (Figma 원본, 카드의 65×59 박스에 중앙 정렬)
+  // 썸네일: assets/id<id>.svg
   const NOTIFICATIONS = [
     { id: 1, tab: "new", title: "오늘의 퀴즈가 오픈됐어요!", desc: "새로운 쿠키를 구워볼 시간이에요.", time: "방금 전" },
     { id: 2, tab: "new", title: "새로운 웹툰이 등록되었어요!", desc: "퀴즈에 참여하고 쿠키를 받아가세요.", time: "방금 전" },
@@ -29,7 +29,7 @@
     { id: 23, tab: "new", title: "퀴즈가 승인되었어요!", desc: "내 퀴즈가 세상 밖으로 나왔어요.", time: "6/10" },
     { id: 24, tab: "new", title: "퀴즈가 반려되었어요!", desc: "이유를 확인하고, 재등록해보세요.", time: "6/7" },
 
-    // ── 확인 완료 ─────────────────────────────
+    // 확인 완료
     // thumb: 재사용할 원본 에셋 id (제목 매칭)
     { id: 101, tab: "done", thumb: 6, title: "TOP30 까지 12점 남았어요!", desc: "퀴즈 1개만 더 풀면 진입 가능!", time: "8/8" },
     { id: 102, tab: "done", thumb: 1, title: "오늘의 퀴즈가 오픈됐어요!", desc: "새로운 쿠키를 구워볼 시간이에요.", time: "8/9" },
@@ -37,8 +37,8 @@
     { id: 105, tab: "done", thumb: 23, title: "퀴즈가 승인되었어요!", desc: "내 퀴즈가 세상 밖으로 나왔어요.", time: "3/3" },
     { id: 106, tab: "done", thumb: 24, title: "퀴즈가 반려되었어요!", desc: "이유를 확인하고, 재등록 하세요.", time: "2/3" },
 
-    // ── 공지사항 ─────────────────────────────
-    // 시각 배지 대신 "확인하기" 버튼(action) 표시. 썸네일은 메가폰(id20)
+    // 공지사항
+    // 시각 대신 "확인하기" 버튼(action) 표시
     { id: 201, tab: "notice", thumb: 20, pinned: true, noticeId: 201, title: "새 공지사항이 등록되었어요!", desc: "스토릿에 오신 여러분을 환영합니다.", action: "확인하기" },
     { id: 202, tab: "notice", thumb: 20, noticeId: 202, title: "새 공지사항이 등록되었어요!", desc: "서비스 안정화를 위한 점검이 진행됩니다.", action: "확인하기" },
     { id: 203, tab: "notice", thumb: 20, noticeId: 203, title: "새 공지사항이 등록되었어요!", desc: "상점 공지 관련 오류 개선사항입니다.", action: "확인하기" },
@@ -52,8 +52,8 @@
 
   const VALID_TABS = ["new", "done", "notice"];
 
-  // 빈 상태 미리보기 라우트: notifications.html?empty  (특정 탭: ?empty=notice)
-  // empty 로 지정된 탭은 데이터가 있어도 강제로 빈 상태로 렌더한다.
+  // 프리뷰: notifications.html?empty (특정 탭: ?empty=notice)
+  // 지정된 탭은 데이터가 있어도 빈 상태로 렌더
   const params = new URLSearchParams(location.search);
   const emptyParam = params.get("empty"); // null | "" | "new"|"done"|"notice"
   const forceEmpty =

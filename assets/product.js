@@ -1,5 +1,5 @@
 (function () {
-  // ── 추천 상품 (백엔드 연동 시 교체) ──────────────
+  // 추천 상품 (백엔드 연동 시 교체)
   const RECOMMENDED = [
     { name: "구글 플레이 기프트 카드", price: "5000원", cookies: 50 },
     { name: "구글 플레이 기프트 카드", price: "5000원", cookies: 50 },

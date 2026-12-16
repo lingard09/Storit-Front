@@ -1,13 +1,12 @@
-/* 스토릿 - 온보딩 (1~3) */
+/* 온보딩 (1~3) */
 
 .onboarding {
   cursor: pointer;
   user-select: none;
-  background: transparent; /* 배경은 body::before가 담당 → 프레임은 투명 */
+  background: transparent; /* 배경은 body::before 가 담당 */
 }
 
-/* 배경: 화면 전체를 채우는 별도 레이어 (컴포넌트와 분리, 선명하게 cover).
-   페이지별 배경 이미지를 :has()로 자동 선택 */
+/* 배경: 화면 전체를 채우는 별도 레이어. 페이지별 이미지는 :has() 로 선택 */
 body::before {
   content: "";
   position: fixed;
@@ -28,7 +27,7 @@ body:has(.rank-ob1-bg)::before {
   background-image: url("ranking_bg.png");
 }
 
-/* 배경 일러스트: 이제 body::before 전체 레이어가 담당하므로 프레임 내부 이미지는 숨김 */
+/* body::before 가 담당하므로 프레임 내부 이미지는 숨김 */
 .ob-bg {
   display: none;
 }
@@ -122,9 +121,9 @@ body:has(.rank-ob1-bg)::before {
   color: var(--orange);
 }
 
-/* ── 온보딩 2 ────────────────────────────── */
+/* 온보딩 2 */
 
-/* 배경 일러스트 (Figma: 379x858 @ -4, 0) */
+/* 배경 일러스트 */
 .ob-bg--p2 {
   left: -4px;
   top: 0;
@@ -133,7 +132,7 @@ body:has(.rank-ob1-bg)::before {
   height: 858px;
 }
 
-/* 메인 일러스트 (Figma: 226x206 @ 74, 342) */
+/* 메인 일러스트 */
 .ob-hero {
   position: absolute;
   left: 74px;
@@ -150,15 +149,15 @@ body:has(.rank-ob1-bg)::before {
   top: 211px;
 }
 
-/* ── 온보딩 3 ────────────────────────────── */
+/* 온보딩 3 */
 
-/* 배경 일러스트 (407x880) - 프레임 중앙 정렬 */
+/* 배경 일러스트 */
 .ob-bg--p3 {
   width: 407px;
   height: 880px;
 }
 
-/* 메인 일러스트 (Figma: 184x221 @ 83, 394) */
+/* 메인 일러스트 */
 .ob-hero--p3 {
   left: 83px;
   top: 394px;
@@ -170,12 +169,12 @@ body:has(.rank-ob1-bg)::before {
   top: 82px;
 }
 
-/* 에셋 미도착 자리표시 (Figma 색상 박스) */
+/* 에셋 자리표시 */
 .ob-placeholder {
   background: rgba(100, 182, 201, 0.91);
 }
 
-/* CTA 버튼 (Figma: 320x56 @ top 672) */
+/* CTA 버튼 */
 .ob-cta {
   position: absolute;
   left: 50%;
