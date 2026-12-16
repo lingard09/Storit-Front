@@ -1,8 +1,6 @@
 /**
- * 스토릿 커뮤니티 메인 (community.html)
- *  ?tab=all|work|free  &cat=<카테고리>  &sort=latest|popular
- *  전체: 정렬 칩 · 오늘의 HOT · 이용 안내 배너 · 피드
- *  작품/자유: 카테고리 칩 · 정렬 텍스트 · 피드 · 카테고리별 빈 상태
+ * 커뮤니티 메인 (community.html)
+ * ?tab=all|work|free &cat=<카테고리> &sort=latest|popular
  */
 (function () {
   const EMPTY = {
@@ -83,7 +81,7 @@
   }
 
   function renderHot() {
-    // A-13: 후보가 3개 미만이면 있는 만큼만 왼쪽부터, 하나도 없으면 HOT 영역 숨김
+    // 후보가 3개 미만이면 있는 만큼만, 하나도 없으면 HOT 영역 숨김
     const hot = CM.getHot();
     $(".cmm-hot").hidden = !hot.length;
     $(".cmm-hot-list").innerHTML = hot.map(hotCardHTML).join("");
@@ -95,7 +93,7 @@
     if (view.cat) filter.cat = view.cat;
     const posts = CM.getPosts(filter);
     const empty = !posts.length && view.tab !== "all";
-    // Figma A-4/A-6~11: 빈 상태엔 정렬 텍스트 없이 칩 바로 아래 일러스트
+    // 빈 상태에는 정렬 텍스트를 숨김
     $(".cmm-sort-row").hidden = empty;
     if (empty) {
       const [t, d] = EMPTY[view.tab][view.cat] || EMPTY[view.tab][""];
@@ -106,7 +104,7 @@
       </div>`;
       return;
     }
-    // 작품/자유 탭에서 특정 카테고리를 보고 있으면 카드의 카테고리 태그는 그대로 표시(Figma A-2)
+    // 특정 카테고리를 보고 있어도 카드의 카테고리 태그는 표시
     feed.innerHTML = posts.map((p) => CM.postCardHTML(p)).join("");
   }
 
@@ -119,7 +117,6 @@
     syncUrl();
   }
 
-  /* ── 이벤트 ────────────────────────────────────────── */
   document.querySelector(".cm-tabs").addEventListener("click", (e) => {
     const t = e.target.closest("[data-tab]");
     if (!t || t.dataset.tab === view.tab) return;
@@ -152,7 +149,7 @@
   // 글쓰기 FAB: 진입한 게시판·카테고리가 기본 선택됨
   $(".cmm-fab").addEventListener("click", async () => {
     if (window.CMMainHooks && window.CMMainHooks.beforeWrite && window.CMMainHooks.beforeWrite() === false) return;
-    // Figma B-11/B-12: 첫 글쓰기면 게시판 위에서 이용 안내 동의 → 동의하면 글쓰기로
+    // 첫 글쓰기면 이용 안내 동의를 받은 뒤 이동
     if (!CM.state.agreed && !(await CM.openAgreeSheet())) return;
     const q = new URLSearchParams();
     if (view.tab !== "all") q.set("board", view.tab);
@@ -161,8 +158,7 @@
     location.href = "community_write.html" + (s ? "?" + s : "");
   });
 
-  // 편지함 새 소식 점
-  // 편지함을 마지막으로 연 뒤 새로 온 안 읽은 소식이 있으면 표시 (편지함 진입 전엔 기본 표시)
+  // 편지함을 마지막으로 연 뒤 온 안 읽은 소식이 있으면 점 표시 (연 적 없으면 기본 표시)
   const inbox = CM.state.inbox || [];
   const seenAt = CM.state.inboxSeenAt || 0;
   if (!seenAt || inbox.some((n) => !n.read && n.ts > seenAt)) $(".cmm-mailbox").classList.add("has-new");

@@ -1,21 +1,14 @@
 /**
- * 스토릿 커뮤니티 글쓰기 / 게시글 수정 (community_write.html)
- *  새 글:  ?board=work|free&cat=<카테고리>   (메인 FAB 이 진입한 게시판·카테고리 전달)
- *  수정:   ?edit=<postId>
- *
- *  B-11/B-12 첫 글쓰기 이용 안내 동의 시트 → CM.set("agreed", true)
- *  B-1 기본 · B-2/B-3 관련 웹툰 검색·직접 추가 · B-10 직접 추가 후 · B-4 작성 완료
- *  B-8 사진 8장 초과 · B-5 자유 게시판 · B-6 작성 중 이탈 · C-10 등록 완료(상세 + 토스트)
- *  B-7 게시글 수정 · B-9 수정 중 이탈 · C-6 수정 완료(상세 + 토스트)
- *  규칙: 제목 40 · 본문 3,000 · 사진 8장(JPG/PNG/WebP, 10MB) · 작품 게시판만 관련 웹툰·스포일러
- *        이탈 확인은 입력 내용이 있을 때만 · 자동 저장 없음
- *  TODO: 백엔드 연동 시 웹툰 검색 API · 이미지 업로드 API 로 교체
+ * 글쓰기 / 게시글 수정 (community_write.html)
+ * 새 글: ?board=work|free&cat=<카테고리>
+ * 수정:  ?edit=<postId>
+ * TODO: 백엔드 연동 시 웹툰 검색 API · 이미지 업로드 API 로 교체
  */
 (function () {
   const $ = (s, el) => (el || document).querySelector(s);
   const L = CM.LIMITS;
 
-  // 관련 웹툰 검색용 목업 카탈로그 (Figma B-2 결과 예시)
+  // 관련 웹툰 검색용 목업 카탈로그
   const CATALOG = [
     { title: "돌아온 S급 헌터", thumb: "assets/cm/sample_1.png", meta: "작가명 · 판타지" },
     { title: "나만 아는 판타지", thumb: "assets/cm/sample_4.png", meta: "작가명 · 판타지" },
@@ -27,7 +20,6 @@
     free: "자유롭게 이야기를 나눠보세요.",
   };
 
-  /* ── 초기 상태 ─────────────────────────────────────── */
   const editId = CM.qs("edit");
   const editing = editId ? CM.getPost(editId) : null;
   if (editId && (!editing || !CM.isMine(editing) || editing.status !== "ok")) {
@@ -63,7 +55,6 @@
   if (!form.cat) form.cat = CM.BOARDS[form.board].cats[0];
   const initial = JSON.stringify(form);
 
-  /* ── 엘리먼트 ──────────────────────────────────────── */
   const titleInput = $(".cmw-title-input");
   const bodyInput = $(".cmw-textarea");
   const submit = $(".cmw-submit");
@@ -77,7 +68,6 @@
   titleInput.value = form.title;
   bodyInput.value = form.body;
 
-  /* ── 렌더 ──────────────────────────────────────────── */
   function renderBoard() {
     document.querySelectorAll(".cmw-seg-item").forEach((b) => {
       const on = b.dataset.board === form.board;
@@ -149,7 +139,6 @@
     renderSubmit();
   }
 
-  /* ── 입력 이벤트 ───────────────────────────────────── */
   $(".cmw-seg").addEventListener("click", (e) => {
     const b = e.target.closest("[data-board]");
     if (!b || b.dataset.board === form.board) return;
@@ -190,7 +179,7 @@
     renderWebtoon();
   });
 
-  /* ── 사진 첨부 ─────────────────────────────────────── */
+  /* 사진 첨부 */
   const TYPES = ["image/jpeg", "image/png", "image/webp"];
   $(".cmw-photo-add").addEventListener("click", () => {
     if (form.images.length >= L.images) {
@@ -249,7 +238,7 @@
     else if (rejected) CM.toast(`JPG, PNG, WebP 형식 · 장당 ${L.imageMB}MB 이하만 첨부할 수 있어요.`);
   });
 
-  /* ── 관련 웹툰 검색 시트 (B-2 · B-3 · B-10) ───────────── */
+  /* 관련 웹툰 검색 시트 */
   function openWebtoonSheet(query) {
     let selected = form.webtoon;
     const body = document.createElement("div");
@@ -290,7 +279,7 @@
     results.addEventListener("click", (e) => {
       const add = e.target.closest("[data-add]");
       if (add) {
-        // B-3 → B-10: 직접 추가하면 바로 반영 + 토스트
+        // 직접 추가하면 바로 반영
         form.webtoon = add.dataset.add.slice(0, L.title);
         renderWebtoon();
         sheet.close(null);
@@ -312,7 +301,7 @@
     setTimeout(() => input.focus(), 50);
   }
 
-  /* ── 첫 글쓰기 이용 안내 동의 (B-11 · B-12) ─────────────── */
+  /* 첫 글쓰기 이용 안내 동의 */
   function openAgreeSheet() {
     // 동의하지 않고 닫으면(딤 탭) 글쓰기에 들어가지 않고 돌아감
     CM.openAgreeSheet().then((ok) => {
@@ -320,7 +309,7 @@
     });
   }
 
-  /* ── 이탈 / 등록 ───────────────────────────────────── */
+  /* 이탈 / 등록 */
   function leave() {
     if (editing) {
       location.replace(`community_post.html?id=${encodeURIComponent(editing.id)}`);
@@ -352,10 +341,9 @@
           cancel: "나가기",
           ok: "머무르기",
         });
-    // 왼쪽(Secondary) = 나가기 → false. X 닫기·딤 탭도 false 지만 머무는 쪽이 안전하므로 구분
     if (ok === false && lastDialogChoice === "leave") leave();
   }
-  // CM.dialog 는 X·딤·왼쪽 버튼 모두 false → 왼쪽 버튼만 "나가기"로 처리하기 위해 클릭 대상 기록
+  // CM.dialog 는 X·딤·왼쪽 버튼이 모두 false 라서, 왼쪽 버튼만 "나가기"로 처리하려고 클릭 대상을 기록
   let lastDialogChoice = null;
   document.addEventListener(
     "click",
@@ -394,10 +382,8 @@
     }
   });
 
-  window.__cmwTest = (a) => { form.images = a; renderPhotos(); }; // TEMP-TEST
-  /* ── 시작 ──────────────────────────────────────────── */
   renderAll();
-  // 이용 제한 중이면 restrict 스크립트가 안내 후 돌려보냄 (다른 담당 파일, 없으면 무시)
+  // 이용 제한 중이면 community-restrict.js 가 안내 후 돌려보냄
   if (typeof window.CMRestrict !== "undefined" && window.CMRestrict && typeof window.CMRestrict.guard === "function") {
     if (window.CMRestrict.guard() === false) return;
   }

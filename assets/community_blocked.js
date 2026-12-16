@@ -1,8 +1,4 @@
-/* 스토릿 커뮤니티 - 차단한 사용자 (community_blocked.html) */
-/**
- * F-11 차단한 사용자 관리 · F-12 해제 확인 · F-13 해제 완료(토스트) · F-14 없음
- * 차단 일시: CM.state.blockedAt[userId] (없으면 표시 생략)
- */
+/* 차단한 사용자 관리 (community_blocked.html) */
 (function () {
   const box = document.querySelector(".cmb-content");
   function render() {
@@ -43,7 +39,7 @@
       title: `${u.nick}님의 차단을 해제할까요?`,
       desc: "해제하면 이 사용자의 글과 댓글이\n다시 보이고 알림도 받을 수 있어요.",
       ok: "해제하기",
-      closeX: false, // Figma F-12: 닫기 X 없음
+      closeX: false,
     });
     if (!ok) return;
     CM.unblock(u.id);

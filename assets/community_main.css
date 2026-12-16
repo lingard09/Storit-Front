@@ -1,4 +1,4 @@
-/* 스토릿 커뮤니티 메인 (A-1 전체 · A-2 작품 · A-5 자유 · 빈 상태 A-4/6~11) */
+/* 커뮤니티 메인 */
 
 .cmm-board-head {
   display: flex;
@@ -11,7 +11,7 @@
   display: none;
 }
 .cmm-board-head[data-for="all"] {
-  padding-bottom: 16px; /* Figma A-1: 배너 → 14 → 구분선 8 → 16 → 첫 글 */
+  padding-bottom: 16px;
 }
 
 /* 오늘의 HOT */
@@ -176,7 +176,7 @@
 .cmm-sort-row {
   display: flex;
   justify-content: flex-end;
-  padding: 10px 20px 0; /* Figma A-2: 칩 → 10 → 정렬 → 8 → 첫 글 */
+  padding: 10px 20px 0;
 }
 
 /* 빈 상태 */
@@ -184,5 +184,5 @@
   display: none;
 }
 .cmm-feed .cm-empty {
-  padding-top: 46px; /* Figma: 칩 하단 191 → 일러스트 241 (헤드 하단 여백 8 포함) */
+  padding-top: 46px;
 }

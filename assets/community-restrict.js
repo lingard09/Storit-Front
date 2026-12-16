@@ -3,7 +3,7 @@
  * community-store.js(window.CM) 다음에 불러온다. 스타일은 스스로 <style> 로 주입한다.
  *
  * 쓰기 동작(글쓰기 FAB · 댓글/답글 등록 등) 직전에:
- *   if (!CMRestrict.guard()) return;   // 제한 중이면 J-7/E-9 시트를 띄우고 false
+ *   if (!CMRestrict.guard()) return;   // 제한 중이면 안내 시트를 띄우고 false
  *
  * 제재 데이터 (CM.state.sanctions[]):
  *   { id, type:"warn"|"7d"|"perm", target:"post"|"comment", postId, commentId,
@@ -57,7 +57,7 @@
     return sanctions().find((s) => (kind === "post" ? s.target === "post" && s.postId === id : s.target === "comment" && s.commentId === id)) || null;
   }
 
-  /* ── 스타일 주입 (J-7 시트) ───────────────────────── */
+  /* 안내 시트 스타일 주입 */
   function injectStyle() {
     if (document.getElementById("cm-restrict-style")) return;
     const st = document.createElement("style");
@@ -79,7 +79,7 @@
     document.head.appendChild(st);
   }
 
-  /** J-7 / E-9: 이용 제한 중 쓰기 시도 시트 */
+  /** 이용 제한 중 쓰기 시도 시 안내 시트 */
   function openSheet() {
     const r = activeRestriction();
     if (!r) return;
@@ -137,7 +137,7 @@
     return false;
   }
 
-  /* ── 데모 프리셋 (Figma J-4 · J-5 · J-6) ───────────── */
+  /* 데모 프리셋 */
   function clear() {
     sanctions().forEach((s) => {
       if (s.target === "post") {
@@ -162,7 +162,7 @@
     const now = Date.now();
     let s;
     if (type === "warn") {
-      // J-4: 내 게시글 숨김 + 주의·경고(1차) — 쓰기는 가능
+      // 내 게시글 숨김 + 주의·경고(1차), 쓰기는 가능
       const p = CM.getPosts({ authorId: "me", includeHidden: true })[0];
       if (!p) return null;
       p.status = "hidden";
@@ -171,7 +171,7 @@
         action: "게시글 숨김", penalty: "주의 및 경고 (1차)", count: 1, appliedAt: now };
       CM.state.restriction = { type: "warn", until: null, reason: s.reason, count: 1, sanctionId: s.id };
     } else if (type === "7d") {
-      // J-5: 내 댓글 삭제(숨김) + 7일 제한(3차)
+      // 내 댓글 삭제 + 7일 제한(3차)
       const post = CM.getPosts({}).find((p) => p.authorId !== "me") || CM.getPosts({})[0];
       const c = CM.addComment({ postId: post.id, body: "여기는 바보들만 모여 있냐 다들 호되게 한 번 혼나봐야 정신 차리지?" });
       c.status = "hidden";
@@ -181,7 +181,7 @@
         penalty: "커뮤니티 이용 7일 제한 (3차)", count: 3, appliedAt: now, until: now + 7 * DAY, demoCreated: true };
       CM.state.restriction = { type: "7d", until: s.until, reason: s.reason, count: 3, sanctionId: s.id };
     } else if (type === "perm") {
-      // J-6: 게시글 삭제 + 영구 제한
+      // 게시글 삭제 + 영구 제한
       const p = CM.addPost({ board: "free", cat: "잡담", title: "[무료] 웹툰 전 회차 공유합니다", body: "링크 남깁니다." });
       p.status = "deleted";
       s = { id: "s_perm", type: "perm", target: "post", postId: p.id, board: "자유",

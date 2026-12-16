@@ -1,8 +1,6 @@
 /**
- * 스토릿 커뮤니티 MY (community_my.html)  ?f=posts|comments|likes
- *  F-1 내가 쓴 글 · F-5 빈 상태 · F-7/F-10 댓글 단 글(내 댓글 펼침/접기) · F-6 빈 상태
- *  F-8 좋아요한 글 · F-2 빈 상태 · F-9 이용 제한 중 배너
- *  J-1 운영 조치된 내 글 · J-2 운영 조치된 내 댓글
+ * 커뮤니티 MY (community_my.html)
+ * ?f=posts|comments|likes
  */
 (function () {
   const $ = (s) => document.querySelector(s);
@@ -17,7 +15,6 @@
     likes: ["아직 좋아요한 글이 없어요", "마음에 드는 글에 하트를 눌러 모아보세요.", "게시판 둘러보기", "board"],
   };
 
-  /* ── 데이터 ─────────────────────────────────────── */
   function myPosts() {
     return CM.state.posts
       .filter((p) => p.authorId === "me" && (p.status === "ok" || p.status === "hidden"))
@@ -42,8 +39,7 @@
     return CM.getPosts({}).filter((p) => p.liked);
   }
 
-  /* ── 렌더 조각 ──────────────────────────────────── */
-  // MY 카드: 작성자 줄 없이 제목부터 (F-1). 날짜는 절대 날짜(오늘 글은 상대 시간)
+  // MY 카드는 작성자 줄 없이 제목부터 표시
   function myCardHTML(p) {
     const base = CM.postCardHTML(p, { showBoard: false });
     return base.replace(/<div class="cm-post-author">[\s\S]*?<\/div>\s*<\/div>/, "");
@@ -148,7 +144,6 @@
     history.replaceState(null, "", "community_my.html" + (filter !== "posts" ? `?f=${filter}` : ""));
   }
 
-  /* ── 이벤트 ─────────────────────────────────────── */
   document.addEventListener("click", (e) => {
     const f = e.target.closest("[data-filter]");
     if (f) {

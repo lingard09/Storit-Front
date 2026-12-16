@@ -14,13 +14,13 @@
  * 페이지 간 이동 후 토스트: CM.flash("메시지") → 다음 페이지 로드 시 자동 표시.
  */
 (function () {
-  // v2: 댓글 예시 순서를 Figma(등록순 — 삭제·숨김 댓글이 맨 아래)에 맞춰 시드 갱신
+  // v2: 시드 댓글 순서 변경
   const KEY = "storit.cm.v2";
   const MIN = 60 * 1000;
   const HOUR = 60 * MIN;
   const DAY = 24 * HOUR;
 
-  /* ── 게시판 / 카테고리 ─────────────────────────────── */
+  /* 게시판 / 카테고리 */
   const BOARDS = {
     work: { label: "작품", cats: ["추천해요", "추천받아요", "팬아트"] },
     free: { label: "자유", cats: ["잡담", "창작"] },
@@ -36,7 +36,7 @@
   ];
   const LIMITS = { title: 40, body: 3000, images: 8, imageMB: 10, comment: 300, reportEtc: 100 };
 
-  /* ── 유저 ──────────────────────────────────────────── */
+  /* 유저 */
   const USERS = {
     me: { id: "me", nick: "감자도리", lv: 8 },
     u1: { id: "u1", nick: "회귀물중독", lv: 5 },
@@ -55,7 +55,7 @@
 
   const IMG = (n) => `assets/cm/sample_${n}.png`;
 
-  /* ── 시드 데이터 (Figma 예시 문구 기반) ─────────────── */
+  /* 시드 데이터 */
   function seed() {
     const now = Date.now();
     const posts = [
@@ -107,7 +107,7 @@
     };
   }
 
-  /* ── 저장소 ────────────────────────────────────────── */
+  /* 저장소 */
   let state;
   function load() {
     try {
@@ -139,7 +139,7 @@
   }
   load();
 
-  /* ── 조회 ──────────────────────────────────────────── */
+  /* 조회 */
   function user(id) {
     return USERS[id] || { id, nick: "알 수 없음", lv: 1 };
   }
@@ -181,7 +181,7 @@
     return state.comments.filter((c) => c.postId === postId && c.status === "ok").length;
   }
 
-  /* ── 변경 ──────────────────────────────────────────── */
+  /* 변경 */
   function addPost(data) {
     const p = Object.assign(
       { images: [], webtoon: null, spoiler: false, editedAt: null, views: 0, likes: 0, liked: false, status: "ok" },
@@ -270,7 +270,7 @@
   }
   function block(userId) {
     if (state.blocked.indexOf(userId) === -1) state.blocked.push(userId);
-    // 차단한 사용자 관리(F-11)의 "2026. 12. 01 차단" 표기용
+    // 차단한 사용자 목록의 날짜 표기용
     state.blockedAt = state.blockedAt || {};
     state.blockedAt[userId] = Date.now();
     save();
@@ -291,7 +291,7 @@
     return r.until > Date.now();
   }
 
-  /* ── 포맷 ──────────────────────────────────────────── */
+  /* 포맷 */
   const pad = (n) => String(n).padStart(2, "0");
   function fmtDate(ts) {
     const d = new Date(ts);
@@ -324,7 +324,7 @@
     return `${p.cat}게시판`;
   }
 
-  /* ── 공통 렌더 ─────────────────────────────────────── */
+  /* 공통 렌더 */
   function avatarHTML(size) {
     return size === "s"
       ? '<span class="cm-avatar cm-avatar--s"><img src="assets/cm/avatar_my_s.svg" alt="" /></span>'
@@ -337,7 +337,7 @@
     return `<button type="button" class="cm-react${on ? " is-on" : ""}" data-react="${type}" ${extraAttr || ""}>
       <img src="assets/cm/${icon}" alt="" />${count}</button>`;
   }
-  /** 피드 카드 (A-1 Post Card). opts.showBoard: 카테고리 태그 표시 */
+  /** 피드 카드. opts.showBoard: 카테고리 태그 표시 */
   function postCardHTML(p, opts) {
     const o = Object.assign({ showBoard: true }, opts);
     const u = user(p.authorId);
@@ -386,7 +386,7 @@
     });
   }
 
-  /** 게시판에서 글 열기: 그새 삭제·숨김·차단됐으면 게시판 위에서 바로 안내 (Figma E-1/E-2) */
+  /** 게시판에서 글 열기: 그새 삭제·숨김·차단됐으면 게시판 위에서 바로 안내 */
   async function openPost(id) {
     load(); // 다른 탭·서버에서 바뀐 상태 반영
     const p = getPost(id);
@@ -404,7 +404,7 @@
     location.href = `community_post.html?id=${encodeURIComponent(id)}`;
   }
 
-  /** 첫 글쓰기 이용 안내 동의 시트 (Figma B-11/B-12) → Promise<boolean> (동의하면 true) */
+  /** 첫 글쓰기 이용 안내 동의 시트 → Promise<boolean> (동의하면 true) */
   function openAgreeSheet() {
     const body = document.createElement("div");
     const items = [
@@ -442,7 +442,7 @@
     return sheet.then((v) => v === "agreed");
   }
 
-  /* ── 토스트 ────────────────────────────────────────── */
+  /* 토스트 */
   let toastTimer;
   function toast(msg) {
     const frame = document.querySelector(".frame");
@@ -474,7 +474,7 @@
     if (msg) setTimeout(() => toast(msg), 150);
   }
 
-  /* ── 바텀시트 ──────────────────────────────────────────
+  /* 바텀시트
    * openSheet({ title, desc, options:[{label, icon, danger, chevron, value}], closeLabel })
    *   → Promise<value | null>
    * 커스텀 본문이 필요하면 openSheet({ title, desc, body: HTMLElement|string, actions: false })
@@ -537,7 +537,7 @@
     return p;
   }
 
-  /* ── 다이얼로그 ────────────────────────────────────────
+  /* 다이얼로그
    * dialog({ icon:"question"|"alert"|"check"|"deleted"|"cookie", title, desc,
    *          cancel:"취소"|null, ok:"확인", closeX:true }) → Promise<boolean>
    */

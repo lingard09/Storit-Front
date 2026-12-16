@@ -1,9 +1,6 @@
 /**
- * 스토릿 커뮤니티 첫 진입 튜토리얼 (community.html, 최초 1회)
- *  G-1 환영: 건너뛰기 → 바로 피드 / 둘러보기 → G-2
- *  G-2 게시판 고르기(탭+정렬) → G-3 하트·댓글(첫 카드 반응) → G-4 글쓰기(FAB) → G-5 알림(편지함, "시작하기")
- *  딤 아무 곳이나 탭해도 다음 단계. 끝나면 CM.set("tutorialSeen", true).
- *  ?tutorial=1 로 다시 보기 가능(설정에서 다시 보기 용).
+ * 커뮤니티 첫 진입 튜토리얼 (community.html, 최초 1회)
+ * ?tutorial=1 로 다시 볼 수 있다.
  */
 (function () {
   if (!window.CM) return;
@@ -16,7 +13,6 @@
     {
       title: "게시판 고르기",
       desc: "작품 게시판엔 웹툰 이야기를, 자유 게시판엔 일상 이야기를 나눠요. 최신순·인기순으로 골라 볼 수도 있어요.",
-      // Figma: x8 y92 w359 h99 (탭 + 정렬 칩)
       target: () => union([".cm-tabs", ".cmm-sort-chips"], { l: 8, r: 8, t: 4, b: 4 }, true),
       place: "below",
       cardLeft: 47.5,
@@ -26,12 +22,11 @@
       title: "하트로 공감하기",
       desc: "하트를 누르면 바로 반영돼요.\n말풍선을 누르면 댓글을 보고 남길 수 있어요.",
       target: () => {
-        // 실제 A-1 은 이용 안내 배너만큼 피드가 내려가 있어 FAB 와 겹침
-        // → Figma G-3 위치(반응 버튼 하단 ≈ 615)까지 피드를 살짝 올려서 강조
+        // 피드가 배너만큼 내려가 있으면 반응 버튼이 FAB 와 겹쳐서, 피드를 살짝 올려 강조
         const SEL = [".cmm-feed .cm-post .cm-post-foot [data-react='like']", ".cmm-feed .cm-post .cm-post-foot [data-react='comment']"];
         const u = union(SEL, { l: 8, r: 8, t: 8, b: 8 });
         const sc = document.querySelector(".cm-scroll");
-        // 화면이 짧으면(폰 폭 맞춤 모드) 글쓰기 FAB 위까지로 제한 (네비 84 + 16 + FAB 48 + 여유 12)
+        // 화면이 짧으면 글쓰기 FAB 위까지로 제한 (네비 84 + 16 + FAB 48 + 여유 12)
         const lim = Math.min(615, frame.offsetHeight - 160);
         if (u && sc && u.b > lim) sc.scrollTop += u.b - lim;
         return union(SEL, { l: 8, r: 8, t: 8, b: 8 });
@@ -135,14 +130,14 @@
     const st = STEPS[i];
     if (!st) return finish();
     overlay.classList.remove("is-dim");
-    overlay.onclick = () => showStep(i + 1); // 딤 아무 곳이나 탭 → 다음
+    overlay.onclick = () => showStep(i + 1);
     const t = st.target();
     if (!t) return showStep(i + 1);
 
     const spot = add(document.createElement("div"));
     spot.className = "cmt-spot-coach" + (st.circle ? " is-circle" : "");
     Object.assign(spot.style, { left: t.l + "px", top: t.t + "px", width: t.r - t.l + "px", height: t.b - t.t + "px" });
-    if (st.radius) spot.style.borderRadius = st.radius + "px"; // Figma Spotlight Ring 단계별 radius
+    if (st.radius) spot.style.borderRadius = st.radius + "px";
 
     const cm = add(document.createElement("div"));
     cm.className = "cmt-coachmark" + (st.place === "above" ? " is-bottom" : "");
@@ -158,7 +153,6 @@
         </div>
       </div>`;
     cm.style.left = st.cardLeft + "px";
-    // 화살표 가로 위치 = 강조 대상 가로 중앙
     const center = (t.l + t.r) / 2 - st.cardLeft - 10;
     cm.querySelector(".cmt-arrow-row").style.paddingLeft = Math.max(16, Math.min(244, center)) + "px";
     if (st.place === "below") {

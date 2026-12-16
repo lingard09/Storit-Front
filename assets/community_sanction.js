@@ -1,8 +1,8 @@
 /**
- * 스토릿 커뮤니티 - 운영 조치 안내 (community_sanction.html)
- *  ?id=<sanctionId>          저장된 제재 내역 표시
- *  ?type=warn|7d|perm        데모: 해당 제재를 적용(J-4 · J-5 · J-6)한 뒤 표시
- *  ?type=clear               데모: 제재·이용 제한 해제 후 MY 로 이동
+ * 운영 조치 안내 (community_sanction.html)
+ * ?id=<sanctionId>    저장된 제재 내역 표시
+ * ?type=warn|7d|perm  데모: 해당 제재를 적용한 뒤 표시
+ * ?type=clear         데모: 제재·이용 제한 해제 후 MY 로 이동
  */
 (function () {
   const R = window.CMRestrict;
@@ -48,7 +48,7 @@
 
   const kind = s.target === "post" ? "게시글" : "댓글";
   const targetLabel = s.target === "post" ? `게시글 · ${s.board}게시판` : "댓글";
-  // 원문 보기: 숨김 처리된 내 글은 작성자만 열람 가능(J-3) — 삭제된 글은 링크 없음
+  // 숨김 처리된 내 글만 원문 보기 제공 (삭제된 글은 링크 없음)
   const post = s.postId ? CM.getPost(s.postId) : null;
   const canOpen = s.target === "post" && post && post.status === "hidden";
 
