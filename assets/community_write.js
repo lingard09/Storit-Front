@@ -302,7 +302,8 @@
       sheet.close(null);
     });
     render();
-    setTimeout(() => input.focus(), 50);
+    // 터치 기기는 열자마자 키보드가 목록을 가리므로 자동 포커스하지 않는다
+    if (matchMedia("(hover: hover)").matches) setTimeout(() => input.focus({ preventScroll: true }), 50);
   }
 
   /* 첫 글쓰기 이용 안내 동의 */
