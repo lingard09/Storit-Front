@@ -38,6 +38,52 @@ body:has(.cm-page) {
   --page-fill: var(--cm-bg);
   background: var(--cm-bg);
 }
+
+/* 모달 중 화면 위·아래 가장자리 띠.
+   Safari 26 은 가장자리에 붙은 고정 요소 색을 상태바·주소창 뒤까지 늘려 칠하는데,
+   딤은 프레임 안에 있어 그 영역을 못 덮는다. 지금 보이는 색과 같은 고정 띠(.cm-edge)를 깔아 그 색을 쓰게 한다. */
+html:has(.frame.cm-page.has-open-modal) {
+  --cm-edge-top-base: var(--cm-bg);
+  --cm-edge-bottom-base: var(--cm-bg);
+  --cm-edge-ink: rgb(36 18 8) 62%; /* --cm-dim */
+  --cm-edge-top: color-mix(in srgb, var(--cm-edge-ink), var(--cm-edge-top-base));
+  --cm-edge-bottom: color-mix(in srgb, var(--cm-edge-ink), var(--cm-edge-bottom-base));
+}
+/* 튜토리얼 딤 (community_tutorial.css) */
+html.cm-tutorial-open:has(.frame.cm-page.has-open-modal) {
+  --cm-edge-ink: rgb(0 0 0) 72%;
+}
+html:has(.frame.cm-page.has-open-modal):has(.cmi-page) {
+  --cm-edge-top-base: var(--cm-bg-brand);
+}
+html:has(.frame.cm-page.has-open-modal):has(.mn-nav) {
+  --cm-edge-bottom-base: var(--yellow);
+}
+/* 시트는 바닥에 붙어 있으므로 아래는 시트 색 */
+html.cm-sheet-open:has(.frame.cm-page.has-open-modal) {
+  --cm-edge-bottom: var(--cm-bg);
+}
+.cm-edge {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  /* Safari 는 가상 요소·투명한 띠는 무시한다. 8px 는 헤더 아이콘·네비 표시줄을 가리지 않는 높이 */
+  height: 8px;
+  z-index: 40;
+  pointer-events: none;
+}
+html:has(.frame.cm-page.has-open-modal) .cm-edge {
+  display: block;
+}
+.cm-edge--top {
+  top: 0;
+  background: var(--cm-edge-top);
+}
+.cm-edge--bottom {
+  bottom: 0;
+  background: var(--cm-edge-bottom);
+}
 .frame.cm-page {
   --cm-status: 44px; /* 상태바 영역 */
   background: var(--cm-bg);

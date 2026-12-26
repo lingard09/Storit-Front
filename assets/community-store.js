@@ -599,6 +599,28 @@
     return new URLSearchParams(location.search).get(name);
   }
 
+  /* 모달 중 화면 위·아래 가장자리 띠 (색·표시는 community.css .cm-edge) */
+  function addEdges() {
+    ["top", "bottom"].forEach((pos) => {
+      const el = document.createElement("div");
+      el.className = "cm-edge cm-edge--" + pos;
+      el.setAttribute("aria-hidden", "true");
+      document.body.appendChild(el);
+    });
+    // 시트·튜토리얼이 열렸는지는 클래스로 알린다. Safari 는 :has() 를 요소 추가 때 다시 계산하지 않는다.
+    const frame = document.querySelector(".frame");
+    if (!frame) return;
+    const root = document.documentElement.classList;
+    const sync = () => {
+      root.toggle("cm-sheet-open", !!frame.querySelector(".cm-sheet"));
+      root.toggle("cm-tutorial-open", !!frame.querySelector(".cmt-overlay"));
+    };
+    new MutationObserver(sync).observe(frame, { childList: true });
+    sync();
+  }
+  if (document.body) addEdges();
+  else document.addEventListener("DOMContentLoaded", addEdges);
+
   window.CM = {
     BOARDS, REPORT_REASONS, LIMITS, USERS,
     get state() { return state; },
