@@ -84,6 +84,17 @@ html:has(.frame.cm-page.has-open-modal) .cm-edge:not([hidden]) {
   bottom: 0;
   background: var(--cm-edge-bottom);
 }
+/* 탭바(76)의 표시줄은 바닥 위 6px 에 있어 띠에 가려지므로, 띠 위에 같은 자리·같은 딤 색으로 다시 그린다 */
+html:has(.frame.cm-page.has-open-modal):has(.mn-nav):not(.cm-sheet-open) .cm-edge--bottom {
+  background:
+    linear-gradient(
+        color-mix(in srgb, var(--cm-edge-ink), var(--brown-700)),
+        color-mix(in srgb, var(--cm-edge-ink), var(--brown-700))
+      )
+      center bottom calc(6px * var(--frame-scale, 1)) /
+      calc(72px * var(--frame-scale, 1)) calc(3px * var(--frame-scale, 1)) no-repeat,
+    var(--cm-edge-bottom);
+}
 .frame.cm-page {
   --cm-status: 44px; /* 상태바 영역 */
   background: var(--cm-bg);
@@ -245,7 +256,7 @@ html:has(.frame.cm-page.has-open-modal) .cm-edge:not([hidden]) {
   top: calc(var(--cm-status) + 99px); /* 상태바 + 상단바 52 + 탭 47 */
 }
 .cm-scroll.has-nav {
-  padding-bottom: 140px; /* 탭바(84) + FAB 여유 */
+  padding-bottom: 132px; /* 탭바(76) + FAB 여유 */
 }
 
 /* Chip */
@@ -492,7 +503,7 @@ html:has(.frame.cm-page.has-open-modal) .cm-edge:not([hidden]) {
 .cm-fab {
   position: absolute;
   right: 20px;
-  bottom: calc(84px + 16px - var(--sheet-pull, 0px));
+  bottom: calc(76px + 16px - var(--sheet-pull, 0px));
   z-index: 6;
   height: 48px;
   padding: 0 20px;
@@ -908,10 +919,10 @@ html:has(.frame.cm-page.has-open-modal) .cm-edge:not([hidden]) {
 
 /* 커뮤니티 페이지 토스트 위치: 탭바 바로 위 */
 .cm-page.has-nav {
-  --cm-toast-bottom: 100px;
+  --cm-toast-bottom: 92px;
 }
 .cm-page:has(.cm-fab) {
-  --cm-toast-bottom: 160px; /* 글쓰기 FAB(84+16+48) 위로 */
+  --cm-toast-bottom: 152px; /* 글쓰기 FAB(76+16+48) 위로 */
 }
 
 /* 정렬 텍스트 토글 (최신순 | 인기순 / 등록순 | 최신순) */
@@ -934,4 +945,53 @@ html:has(.frame.cm-page.has-open-modal) .cm-edge:not([hidden]) {
   width: 1px;
   height: 10px;
   background: var(--cm-border-strong);
+}
+
+/* 하단 탭바. 커뮤니티 시안(Bottom Tab Bar)은 높이 76, 글자 11px 라서 앱 공통 네비(base.css)를 커뮤니티에서만 덮는다.
+   평소엔 body 로 옮겨져 --frame-scale 로 키우고, 모달 중엔 프레임 안(이미 스케일됨)이라 px 그대로 쓴다. */
+body:has(.cm-page) > .mn-nav {
+  height: calc(76px * var(--frame-scale, 1));
+}
+body:has(.cm-page) > .mn-nav .mn-nav-items {
+  position: absolute;
+  left: 50%;
+  top: calc(50% - 0.5px * var(--frame-scale, 1));
+  transform: translate(-50%, -50%);
+  width: calc(282px * var(--frame-scale, 1));
+  height: auto;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+body:has(.cm-page) > .mn-nav .mn-nav-indicator {
+  top: calc(67px * var(--frame-scale, 1));
+}
+body:has(.cm-page) > .mn-nav .mn-nav-item {
+  font-family: var(--cm-font);
+  font-size: calc(11px * var(--frame-scale, 1));
+  line-height: calc(14px * var(--frame-scale, 1));
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.frame.cm-page.has-open-modal > .mn-nav {
+  height: 76px;
+}
+.frame.cm-page.has-open-modal > .mn-nav .mn-nav-items {
+  position: absolute;
+  left: 50%;
+  top: calc(50% - 0.5px);
+  transform: translate(-50%, -50%);
+  width: 282px;
+  height: auto;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.frame.cm-page.has-open-modal > .mn-nav .mn-nav-indicator {
+  top: 67px;
+}
+.frame.cm-page.has-open-modal > .mn-nav .mn-nav-item {
+  font-family: var(--cm-font);
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
