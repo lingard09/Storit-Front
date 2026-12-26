@@ -10,13 +10,16 @@
 
   // 관련 웹툰 검색용 목업 카탈로그
   const CATALOG = [
-    { title: "돌아온 S급 헌터", thumb: "assets/cm/sample_1.png", meta: "작가명 · 판타지" },
-    { title: "나만 아는 판타지", thumb: "assets/cm/sample_4.png", meta: "작가명 · 판타지" },
-    { title: "퇴근한 마왕", thumb: "assets/cm/sample_2.png", meta: "작가명 · 판타지" },
-    { title: "오늘도 너에게", thumb: "assets/cm/sample_3.png", meta: "작가명 · 판타지" },
+    { title: "돌아온 S급 헌터", thumb: "assets/cm/sample_1.png", platform: "naver", genres: "판타지 · 액션 · 회귀 · 헌터" },
+    { title: "나만 아는 판타지", thumb: "assets/cm/sample_4.png", platform: "kakaowebtoon", genres: "판타지 · 로맨스 · 이세계" },
+    { title: "퇴근한 마왕", thumb: "assets/cm/sample_2.png", platform: "kakaopage", genres: "로맨스 · 코미디 · 판타지 · 오피스 · 일상" },
+    { title: "오늘도 너에게", thumb: "assets/cm/sample_3.png", platform: "naver", genres: "로맨스 · 학원 · 드라마" },
   ];
+  // 카테고리마다 내용 입력칸 안내 문구가 다름
   const PLACEHOLDER = {
-    work: "재미있게 본 웹툰을 자유롭게 추천해 주세요.",
+    추천해요: "재미있게 본 웹툰을 자유롭게 추천해 주세요.",
+    추천받아요: "추천받고 싶은 장르나 스토리 등을 작성해 보세요.",
+    팬아트: "팬아트를 자유롭게 작성해 주세요.",
     free: "자유롭게 이야기를 나눠보세요.",
   };
 
@@ -79,7 +82,7 @@
       .join("");
     const work = form.board === "work";
     document.querySelectorAll("[data-work-only]").forEach((el) => (el.hidden = !work));
-    bodyInput.placeholder = PLACEHOLDER[form.board];
+    bodyInput.placeholder = (work && PLACEHOLDER[form.cat]) || PLACEHOLDER.free;
   }
 
   function renderWebtoon() {
@@ -264,8 +267,9 @@
       results.innerHTML =
         list.map((w) => `<button type="button" class="cmw-wt${w.title === selected ? " is-selected" : ""}" data-wt="${CM.esc(w.title)}">
             <img class="cmw-wt-thumb" src="${w.thumb}" alt="" />
-            <span class="cmw-wt-text"><b>${CM.esc(w.title)}</b><small>${CM.esc(w.meta)}</small></span>
-            <img class="cmw-wt-check" src="assets/cm/w_icon_check.svg" alt="" />
+            <span class="cmw-wt-text"><b>${CM.esc(w.title)}</b>
+              <small><img class="cmw-wt-platform" src="assets/platform/${w.platform}.png" alt="" />${CM.esc(w.genres)}</small></span>
+            <span class="cmw-wt-check"><img src="assets/cm/w_icon_check_onchip.svg" alt="" /></span>
           </button>`).join("") +
         (q && !exact
           ? `<button type="button" class="cmw-wt cmw-wt-add" data-add="${CM.esc(q)}">
@@ -360,8 +364,24 @@
     tryLeave();
   });
 
+  function setBadWordError(titleBad, bodyBad) {
+    titleInput.classList.toggle("is-error", titleBad);
+    bodyInput.classList.toggle("is-error", bodyBad);
+    $(".cmw-error").hidden = !(titleBad || bodyBad);
+  }
+  titleInput.addEventListener("input", () => setBadWordError(false, bodyInput.classList.contains("is-error")));
+  bodyInput.addEventListener("input", () => setBadWordError(titleInput.classList.contains("is-error"), false));
+
   submit.addEventListener("click", () => {
     if (!valid()) return;
+    // 금칙어가 있으면 등록을 막고 입력한 내용은 그대로 둠
+    const titleBad = CM.hasBadWord(form.title);
+    const bodyBad = CM.hasBadWord(form.body);
+    if (titleBad || bodyBad) {
+      setBadWordError(titleBad, bodyBad);
+      CM.warnBadWord();
+      return;
+    }
     const data = {
       board: form.board,
       cat: form.cat,

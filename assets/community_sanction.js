@@ -80,13 +80,13 @@
       <p class="cms-card-title"><img src="assets/cm/m_icon_report_20.svg" alt="" />조치 내용</p>
       ${rows.map(([k, v]) => `<div class="cms-row"><span class="cms-row-key">${k}</span><p class="cms-row-val">${v}</p></div>`).join("")}
       ${limit ? `<div class="cms-limit">${limit[0]}<br />${limit[1]}</div>` : ""}
-      ${s.type !== "perm" ? '<p class="cms-foot">* 이용 제한은 최근 90일 안에 확정된 위반 횟수에 따라 정해져요. 90일 동안 추가 위반이 없으면 초기화돼요.</p>' : ""}
+      ${s.type !== "perm" ? '<p class="cms-foot">* 이용 제한은 최근 90일 안에 확정된 위반 횟수에 따라 정해져요.<br />90일 동안 추가 위반이 없으면 초기화돼요.</p>' : ""}
     </section>
 
     <section class="cms-card cms-review">
       <p class="cms-card-title"><img src="assets/cm/m_icon_megaphone_20.svg" alt="" />재검토 요청</p>
       <p class="cms-review-desc">조치 내용에 이의가 있다면 재검토를 요청할 수 있어요.<br />결과는 편지함으로 알려 드려요.</p>
-      <button type="button" class="cm-btn cm-btn--l cm-btn--block cms-review-btn"${s.reviewRequested ? " disabled" : ""}>${s.reviewRequested ? "재검토 요청 완료" : "재검토 요청하기"}</button>
+      <button type="button" class="cm-btn cm-btn--l cm-btn--block cms-review-btn">재검토 요청하기</button>
     </section>
 
     <a class="cms-policy" href="community_guide.html">커뮤니티 이용 안내 보기<img src="assets/cm/m_icon_chevron_brand_16.svg" alt="" /></a>
@@ -94,20 +94,9 @@
     <button type="button" class="cm-btn cm-btn--primary cm-btn--block cms-ok">확인</button>
   `;
 
-  box.querySelector(".cms-review-btn").addEventListener("click", async (e) => {
-    const btn = e.currentTarget;
-    const ok = await CM.dialog({
-      icon: "question",
-      title: "재검토를 요청할까요?",
-      desc: "운영팀이 다시 확인한 뒤\n결과를 편지함으로 알려 드려요.",
-      ok: "요청하기",
-    });
-    if (!ok) return;
-    s.reviewRequested = true;
-    CM.save();
-    btn.disabled = true;
-    btn.textContent = "재검토 요청 완료";
-    CM.toast("재검토 요청이 접수됐어요.");
+  // 별도 재검토 기능 없이 서비스 문의하기로 연결
+  box.querySelector(".cms-review-btn").addEventListener("click", () => {
+    location.href = "inquiry.html";
   });
   box.querySelector(".cms-ok").addEventListener("click", goBack);
 })();

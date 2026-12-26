@@ -149,7 +149,7 @@
   gap: 10px;
   padding: 16px;
   border-radius: 16px;
-  background: #ffe0e0;
+  background: var(--cm-bg-warning);
 }
 .cmp-sanction-card > img {
   width: 22px;
@@ -505,10 +505,10 @@
   justify-content: center;
 }
 .cmp-page .cmp-input-send {
-  background: var(--cm-bg-primary);
+  background: var(--cm-bg-brand);
 }
 .cmp-page .cmp-input-send:disabled {
-  background: var(--cm-fill-strong);
+  background: var(--cm-fill);
   cursor: default;
 }
 .cmp-input-send img {
@@ -644,9 +644,6 @@
 .cmp-sheet-btns {
   padding: 16px 20px 0;
 }
-.cmp-page .cm-btn--primary:disabled {
-  color: #f2c98a;
-}
 
 /* 바텀시트: 첫 댓글 이용 안내 동의 */
 .cmp-agree-rules {
@@ -721,8 +718,8 @@
   background: var(--cm-bg);
 }
 .cmp-agree-check.is-on .cmp-checkbox {
-  border-color: var(--cm-bg-primary);
-  background: var(--cm-bg-primary);
+  border-color: var(--cm-bg-inverse);
+  background: var(--cm-bg-inverse);
 }
 .cmp-agree-check.is-on .cmp-checkbox::after {
   content: "";
@@ -731,7 +728,7 @@
   top: 2px;
   width: 6px;
   height: 11px;
-  border: solid #fff;
+  border: solid var(--cm-text-on-chip);
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
 }
