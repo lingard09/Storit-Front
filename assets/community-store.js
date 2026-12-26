@@ -425,7 +425,7 @@
         </div>`).join("")}</div>
       <a class="cmw-agree-more" href="community_guide.html">이용 안내 전체 보기 ›</a>
       <button type="button" class="cmw-agree-check" aria-pressed="false">
-        <span class="cmw-checkbox"><img src="assets/cm/w_icon_check_white.svg" alt="" /></span>
+        <span class="cmw-checkbox"><img src="assets/cm/w_icon_check_onchip.svg" alt="" /></span>
         이용 안내를 확인했고, 지킬게요
       </button>
       <div class="cmw-agree-cta">
@@ -449,7 +449,9 @@
 
   /* 토스트 */
   let toastTimer;
-  function toast(msg) {
+  /* toast(msg, { plain:true, ms:3000 }) — plain: 배지 없이 가운데 정렬(여러 줄 경고용) */
+  function toast(msg, opts) {
+    const o = Object.assign({ plain: false, ms: 2000 }, opts);
     const frame = document.querySelector(".frame");
     if (!frame) return;
     let el = frame.querySelector(".cm-toast");
@@ -460,10 +462,21 @@
       el.innerHTML = '<span class="cm-toast-badge"><img src="assets/cm/icon_check_toast.svg" alt="" /></span><span class="cm-toast-msg"></span>';
       frame.appendChild(el);
     }
+    el.classList.toggle("cm-toast--plain", o.plain);
     el.querySelector(".cm-toast-msg").textContent = msg;
     requestAnimationFrame(() => el.classList.add("is-show"));
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove("is-show"), 2000);
+    toastTimer = setTimeout(() => el.classList.remove("is-show"), o.ms);
+  }
+
+  // TODO: 백엔드 연동 시 서버 금칙어 검사로 교체. 지금은 프론트 화면 확인용 목업 목록
+  const BAD_WORDS = ["시발", "씨발", "ㅅㅂ", "병신", "ㅂㅅ", "개새끼", "새끼", "존나", "좆", "미친놈", "미친년", "꺼져", "닥쳐", "○○"];
+  function hasBadWord(text) {
+    const t = String(text || "").replace(/\s+/g, "");
+    return BAD_WORDS.some((w) => t.includes(w));
+  }
+  function warnBadWord() {
+    toast("사용할 수 없는 표현이 포함되어 있어요.\n내용을 수정한 후 다시 등록해 주세요.", { plain: true, ms: 3000 });
   }
   function flash(msg) {
     try {
@@ -544,7 +557,8 @@
 
   /* 다이얼로그
    * dialog({ icon:"question"|"alert"|"check"|"deleted"|"cookie", title, desc,
-   *          cancel:"취소"|null, ok:"확인", closeX:true }) → Promise<boolean>
+   *          cancel:"취소"|null, ok:"확인", closeX:true, danger:false }) → Promise<boolean>
+   * danger: 되돌릴 수 없는 동작(삭제)이면 확인 버튼을 진갈색으로
    */
   function dialog(cfg) {
     const c = Object.assign({ icon: "alert", ok: "확인", cancel: "취소", closeX: true }, cfg);
@@ -563,7 +577,7 @@
       ${c.desc ? `<p class="cm-dialog-desc">${esc(c.desc)}</p>` : ""}
       <div class="cm-btn-row">
         ${c.cancel ? `<button type="button" class="cm-btn cm-btn--l cm-btn--secondary" data-v="0">${esc(c.cancel)}</button>` : ""}
-        <button type="button" class="cm-btn cm-btn--l cm-btn--primary" data-v="1">${esc(c.ok)}</button>
+        <button type="button" class="cm-btn cm-btn--l ${c.danger ? "cm-btn--inverse" : "cm-btn--primary"}" data-v="1">${esc(c.ok)}</button>
       </div>`;
     frame.appendChild(overlay);
     frame.appendChild(box);
@@ -597,7 +611,7 @@
     reportPost, reportComment, block, unblock,
     fmtDate, fmtDateTime, fmtRelative, edited, esc, boardName,
     avatarHTML, reactHTML, postCardHTML, bindFeed, openPost, openAgreeSheet,
-    toast, flash, consumeFlash, openSheet, dialog, qs,
+    toast, flash, consumeFlash, openSheet, dialog, qs, hasBadWord, warnBadWord,
   };
 
   document.addEventListener("DOMContentLoaded", consumeFlash);

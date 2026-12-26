@@ -90,7 +90,7 @@
   margin-top: 12px;
   padding: 14px 14px 14px 16px;
   border-radius: 14px;
-  background: #ffe0e0;
+  background: var(--cm-bg-warning);
   text-align: left;
 }
 .cmy-restrict[hidden] {
@@ -198,7 +198,7 @@
 
 /* 운영 조치된 내 글/댓글 */
 .cmy-sanctioned {
-  background: #ffe0e0;
+  background: var(--cm-bg-warning);
   padding-bottom: 0;
   border-bottom: 1px solid var(--cm-border);
 }

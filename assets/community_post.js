@@ -18,7 +18,7 @@
     "음란·폭력 등 부적절한 콘텐츠",
     "개인정보·저작권 침해",
     "사칭 및 부적절한 홍보",
-    "스포일러 표기 누락",
+    "부적절한 스포일러 노출",
     "기타",
   ];
   const MAX_COMMENT = CM.LIMITS.comment;
@@ -63,7 +63,7 @@
     const m = {
       deleted: ["icon_trash_brown.svg", "삭제된 댓글입니다."],
       hidden: ["icon_eye_off.svg", "관리자에 의해 숨김 처리된 댓글입니다."],
-      blocked: ["icon_eye_off.svg", "차단한 사용자의 댓글입니다."],
+      blocked: ["icon_eye_off.svg", "볼 수 없는 댓글입니다."],
     }[kind];
     return `<div class="cmp-comment-box-row${isReply ? " is-reply" : ""}"><div class="cmp-comment-box"><img src="assets/cm/${m[0]}" alt="" />${m[1]}</div></div>`;
   }
@@ -362,7 +362,7 @@
     } else if (v === "edit") {
       location.href = `community_write.html?edit=${encodeURIComponent(post.id)}`;
     } else if (v === "delete") {
-      const ok = await CM.dialog({ icon: "alert", title: "게시글을 삭제할까요?", desc: "삭제된 게시글과 댓글은 복구할 수 없어요.", cancel: "취소", ok: "삭제하기" });
+      const ok = await CM.dialog({ icon: "alert", title: "게시글을 삭제할까요?", desc: "삭제된 게시글과 댓글은 복구할 수 없어요.", cancel: "취소", ok: "삭제하기", danger: true });
       if (!ok) return;
       const back = returnUrl();
       CM.deletePost(post.id);
@@ -450,7 +450,7 @@
     if (v === "edit") {
       startEdit(c);
     } else if (v === "delete") {
-      const ok = await CM.dialog({ icon: "alert", title: "댓글을 삭제할까요?", desc: "삭제된 댓글은 복구할 수 없어요.", cancel: "취소", ok: "삭제하기" });
+      const ok = await CM.dialog({ icon: "alert", title: "댓글을 삭제할까요?", desc: "삭제된 댓글은 복구할 수 없어요.", cancel: "취소", ok: "삭제하기", danger: true });
       if (!ok) return;
       if (mode && mode.type === "edit" && mode.id === c.id) clearMode();
       CM.deleteComment(c.id);
@@ -594,6 +594,11 @@
   async function send() {
     if (sendBtn.disabled) return;
     if (!canWrite()) return;
+    // 금칙어가 있으면 등록을 막고 입력한 글은 그대로 남김
+    if (CM.hasBadWord(ta.value)) {
+      CM.warnBadWord();
+      return;
+    }
     if (mode && mode.type === "edit") {
       const c = await guardComment(mode.id);
       if (!c) return clearMode();

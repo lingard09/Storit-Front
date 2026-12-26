@@ -27,7 +27,7 @@
   gap: 8px;
   padding: 18px;
   border-radius: 16px;
-  background: #ffe0e0;
+  background: var(--cm-bg-warning);
 }
 .cms-header-text {
   flex: 1;
@@ -113,7 +113,7 @@
 .cms-limit {
   padding: 10px 12px;
   border-radius: 10px;
-  background: #ffe0e0;
+  background: var(--cm-bg-warning);
   font-size: 12px;
   line-height: 16px;
   font-weight: 500;
@@ -138,12 +138,8 @@
   white-space: nowrap;
 }
 .cms-page .cms-review-btn {
-  background: #fff;
-  color: var(--cm-text-brand);
-}
-.cms-page .cms-review-btn:disabled {
-  color: var(--cm-text-disabled);
-  cursor: default;
+  background: var(--cm-bg-secondary);
+  color: var(--cm-text-on-brand);
 }
 
 .cms-policy {
