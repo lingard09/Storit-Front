@@ -601,19 +601,28 @@
 
   /* 모달 중 화면 위·아래 가장자리 띠 (색·표시는 community.css .cm-edge) */
   function addEdges() {
-    ["top", "bottom"].forEach((pos) => {
+    const edges = ["top", "bottom"].map((pos) => {
       const el = document.createElement("div");
       el.className = "cm-edge cm-edge--" + pos;
       el.setAttribute("aria-hidden", "true");
       document.body.appendChild(el);
+      return el;
     });
     // 시트·튜토리얼이 열렸는지는 클래스로 알린다. Safari 는 :has() 를 요소 추가 때 다시 계산하지 않는다.
     const frame = document.querySelector(".frame");
     if (!frame) return;
     const root = document.documentElement.classList;
     const sync = () => {
-      root.toggle("cm-sheet-open", !!frame.querySelector(".cm-sheet"));
-      root.toggle("cm-tutorial-open", !!frame.querySelector(".cmt-overlay"));
+      const sheet = root.toggle("cm-sheet-open", !!frame.querySelector(".cm-sheet"));
+      const tut = root.toggle("cm-tutorial-open", !!frame.querySelector(".cmt-overlay"));
+      const key = sheet + "/" + tut;
+      // Safari 는 띠 색만 바뀌면 다시 읽지 않으므로, 상태가 바뀌면 띠를 잠깐 숨겼다가 다시 보인다
+      if (key !== sync.key) {
+        sync.key = key;
+        edges.forEach((el) => (el.hidden = true));
+        clearTimeout(sync.t);
+        sync.t = setTimeout(() => edges.forEach((el) => (el.hidden = false)), 100);
+      }
     };
     new MutationObserver(sync).observe(frame, { childList: true });
     sync();

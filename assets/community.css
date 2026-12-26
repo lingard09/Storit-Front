@@ -73,7 +73,7 @@ html.cm-sheet-open:has(.frame.cm-page.has-open-modal) {
   z-index: 40;
   pointer-events: none;
 }
-html:has(.frame.cm-page.has-open-modal) .cm-edge {
+html:has(.frame.cm-page.has-open-modal) .cm-edge:not([hidden]) {
   display: block;
 }
 .cm-edge--top {
